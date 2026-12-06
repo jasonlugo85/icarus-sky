@@ -11,7 +11,7 @@ Windows 11 x64, Windows PowerShell 5.1, 64-bit Python 3.11 or later with Tkinter
 
 ## Try Demo mode
 
-1. Download `Icarus-Sky-Windows.zip` and `Icarus-Sky-Windows.sha256`. Follow the release guide to verify the checksum, then extract the whole ZIP to a local folder. [Download and verification guide](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.2#download-and-verify)
+1. Download `Icarus-Sky-Windows.zip` and `Icarus-Sky-Windows.sha256`. Follow the release guide to verify the checksum, then extract the whole ZIP to a local folder. [Download and verification guide](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.2#install-and-verify)
 2. Open the extracted `IcarusSky` folder and run `Start-Demo.cmd`.
 3. Open **Network** to explore the sample views, or try a **Learning Lab** exercise and export the results to PDF.
 
