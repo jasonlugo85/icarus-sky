@@ -1,17 +1,24 @@
 # Icarus Sky
 
-Icarus Sky is a Windows desktop app for monitoring your PC and the home Wi-Fi you manage. This public preview includes on-device network telemetry, device discovery, offline evidence tools, and a Learning Lab with PDF export.
+Icarus Sky is a Windows 11 desktop app for monitoring your PC and the home Wi‑Fi you manage. Use Demo mode to explore the dashboard, network views, and Learning Lab with fictional data.
 
-## Try the Windows preview
+**[Download the Windows preview and checksum](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.2)** · [Join the tester thread](https://github.com/jasonlugo85/icarus-sky/issues/1)
 
-Download the tested Windows ZIP and its SHA-256 checksum from [the preview release](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.1). The release includes verification commands, setup instructions, and optional integration requirements.
+**Requirements**  
+Windows 11 x64, Windows PowerShell 5.1, 64-bit Python 3.11 or later with Tkinter, and the Microsoft Edge WebView2 Runtime.
 
-1. On Windows 11 x64, verify the checksum and extract the full ZIP to a local folder. The app needs Windows PowerShell 5.1, 64-bit Python 3.11 or later with Tkinter, and the Microsoft Edge WebView2 Runtime.
-2. Open `IcarusSky` and run `Start-Demo.cmd` to try the app with fictional data.
-3. To monitor your home network, connect to the Wi-Fi you manage, run `Start-IcarusSky.cmd`, and select **Set home Wi-Fi** to review and approve its baseline.
+[![Icarus Sky Demo dashboard showing sample Wi-Fi status, traffic, and findings](screenshots/v0.1.0-preview.1/Icarus-Sky-Dashboard.jpg)](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.2#screenshots)
 
-See the README inside the ZIP for operating details. Optional DNS and Docker integrations require separate local setup.
+## Try Demo mode
 
-## Report a problem
+1. Download `Icarus-Sky-Windows.zip` and `Icarus-Sky-Windows.sha256`. Follow the release guide to verify the checksum, then extract the whole ZIP to a local folder. [Download and verification guide](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.2#download-and-verify)
+2. Open the extracted `IcarusSky` folder and run `Start-Demo.cmd`.
+3. Open **Network** to explore the sample views, or try a **Learning Lab** exercise and export the results to PDF.
 
-Include your Windows version, whether you used demo or live mode, and the steps to reproduce the problem. Remove network names, addresses, browsing history, credentials, and personal paths before sharing screenshots or logs. [GitHub Issues](https://github.com/jasonlugo85/icarus-sky/issues)
+## Monitor your home Wi‑Fi
+
+Run `Start-IcarusSky.cmd`, then choose **Set home Wi-Fi** to review and approve the baseline for the network you manage. **Network → Live DNS → Set up Live DNS** offers a PC-only trial, setup for home devices, and a connection to an existing local AdGuard Home resolver. Live DNS shows domain lookups from clients using the resolver. The ZIP includes the operating guide and the optional Docker setup.
+
+## Help test the preview
+
+Start with Demo mode and tell me what opened, which setup step was unclear, and your Windows version. If you already run AdGuard Home, the tester thread also has a second-device Live DNS check. Remove Wi‑Fi names, device addresses, browsing activity, credentials, and personal paths from anything you share. [Tester thread](https://github.com/jasonlugo85/icarus-sky/issues/1) · [Report a bug](https://github.com/jasonlugo85/icarus-sky/issues/new)
