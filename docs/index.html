@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Icarus Sky | Home Wi-Fi Monitoring for Windows 11</title>
+    <meta name="description" content="Icarus Sky is a Windows 11 desktop app for home Wi-Fi monitoring, per-device Live DNS with AdGuard Home, and Docker isolation checks.">
+    <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Icarus Sky">
+    <meta property="og:title" content="Icarus Sky | Home Wi-Fi Monitoring for Windows 11">
+    <meta property="og:description" content="Inspect your home Wi-Fi, try the desktop dashboard in Demo mode, and download the Windows preview with its verified checksum.">
+    <meta property="og:url" content="https://jasonlugo85.github.io/icarus-sky/">
+    <meta property="og:image" content="https://raw.githubusercontent.com/jasonlugo85/icarus-sky/072202a52f4066ab64fd81a3d8542ca5fe37908a/screenshots/v0.1.0-preview.1/Icarus-Sky-Dashboard.jpg">
+    <meta property="og:image:width" content="1142">
+    <meta property="og:image:height" content="792">
+    <meta property="og:image:alt" content="The Icarus Sky dashboard in Demo mode with fictional home network data.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#122723">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="masthead">
+        <div class="frame masthead-inner">
+            <a class="wordmark" href="./">Icarus Sky</a>
+            <nav aria-label="Page navigation">
+                <a href="#verify">Verify download</a>
+                <a href="https://github.com/jasonlugo85/icarus-sky">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="frame" id="main-content" tabindex="-1">
+        <section class="hero" aria-labelledby="product-title">
+            <div class="hero-copy">
+                <p class="release-label">Windows 11 <span aria-hidden="true">/</span> Preview 3</p>
+                <h1 id="product-title">Icarus Sky</h1>
+                <p class="lead">Home Wi-Fi monitoring for Windows 11.</p>
+                <p class="summary">Review devices, traffic observations, and DNS activity on the home network you manage. Start in Demo mode to explore with fictional data.</p>
+                <div class="downloads">
+                    <a class="primary" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.3/Icarus-Sky-Windows.zip">Download Windows ZIP <span aria-hidden="true">↓</span></a>
+                    <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.3/Icarus-Sky-Windows.sha256">SHA-256 checksum</a>
+                </div>
+            </div>
+
+            <figure class="dashboard">
+                <div class="display">
+                    <img src="https://raw.githubusercontent.com/jasonlugo85/icarus-sky/072202a52f4066ab64fd81a3d8542ca5fe37908a/screenshots/v0.1.0-preview.1/Icarus-Sky-Dashboard.jpg" width="1142" height="792" alt="Icarus Sky's home network dashboard showing fictional Wi-Fi status, connected clients, sampled traffic, and security findings.">
+                </div>
+                <figcaption>Desktop dashboard <span aria-hidden="true">/</span> Demo mode with fictional data</figcaption>
+            </figure>
+        </section>
+
+        <section class="capabilities" aria-labelledby="capabilities-title">
+            <h2 id="capabilities-title">What you can monitor</h2>
+            <dl>
+                <div>
+                    <dt>Home Wi-Fi</dt>
+                    <dd>Review observed devices, network changes, and sampled TCP peers on this PC.</dd>
+                </div>
+                <div>
+                    <dt>Live DNS</dt>
+                    <dd>See domain lookups by device when the device uses your configured AdGuard Home resolver.</dd>
+                </div>
+                <div>
+                    <dt>Docker isolation</dt>
+                    <dd>Check isolation and health for the app’s managed Docker workloads.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <div class="getting-started">
+            <section id="verify" aria-labelledby="verification-title">
+                <h2 id="verification-title">Verify the download</h2>
+                <ol>
+                    <li>Download the Windows ZIP and its matching SHA-256 file.</li>
+                    <li>Open the <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.3-signed">signed Preview 3 tag</a> and check its <strong>Verified</strong> badge.</li>
+                    <li>Open PowerShell in your downloads folder and run this command.</li>
+                </ol>
+                <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Windows.zip -Algorithm SHA256).Hash</code></pre>
+                <p>Compare the result with the checksum file and the hash in the signed tag. Extract the ZIP when the values match.</p>
+            </section>
+
+            <section aria-labelledby="demo-title">
+                <h2 id="demo-title">Start in Demo mode</h2>
+                <ol>
+                    <li>Open the extracted <code>IcarusSky</code> folder and run <code>Start-Demo.cmd</code>.</li>
+                    <li>Open Network for sample activity or try a Learning Lab exercise and export its report.</li>
+                </ol>
+                <p class="requirements"><strong>Requirements</strong><br>Windows 11 x64, Windows PowerShell 5.1, 64-bit Python 3.11 or newer with Tkinter, and Microsoft Edge WebView2 Runtime.</p>
+                <p><a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.3">Read the full release guide</a></p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="frame site-footer">
+        <span>Icarus Sky</span>
+        <a href="https://github.com/jasonlugo85/icarus-sky/issues/new">Report a bug</a>
+    </footer>
+</body>
+</html>

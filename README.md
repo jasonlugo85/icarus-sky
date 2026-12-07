@@ -2,7 +2,7 @@
 
 Icarus Sky is a Windows 11 desktop app for monitoring your PC and the home Wi‑Fi you manage. Use Demo mode to explore the dashboard, network views, and Learning Lab with fictional data.
 
-**[Download the Windows preview and checksum](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.3)**
+**[Download the Windows preview and checksum](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.3)** · [Project website](https://jasonlugo85.github.io/icarus-sky/)
 
 **Requirements**  
 Windows 11 x64, Windows PowerShell 5.1, 64-bit Python 3.11 or later with Tkinter, and the Microsoft Edge WebView2 Runtime.
