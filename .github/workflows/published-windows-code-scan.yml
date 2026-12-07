@@ -1,0 +1,102 @@
+name: Scan the published Windows release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/published-windows-code-scan.yml
+      - .github/scripts/scan-release.py
+  schedule:
+    - cron: '23 13 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: published-windows-code-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the scanner configuration
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Prepare the pinned Ruff scanner
+        env:
+          RUFF_SHA256: 94b33791f48cd54ab35ad673a443a5c001d3e6d87effeaba9899070b700d45f3
+          RUFF_URL: https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-unknown-linux-gnu.tar.gz
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/icarus-security"
+          mkdir -- "$work"
+          curl --fail --silent --show-error --location --proto '=https' \
+            --max-time 120 --max-filesize 20000000 --output "$work/ruff.tar.gz" "$RUFF_URL"
+          printf '%s  %s\n' "$RUFF_SHA256" "$work/ruff.tar.gz" | sha256sum --check --strict
+          tar --extract --gzip --file "$work/ruff.tar.gz" --directory "$work" \
+            --strip-components=1 --no-same-owner --no-same-permissions \
+            -- ruff-x86_64-unknown-linux-gnu/ruff
+          "$work/ruff" --version
+
+      - name: Download a published Windows ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/icarus-security"
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" \
+            --jq '[.[] | select(.draft == false and .published_at != null) |
+                   select([.assets[] | select(.name == "Icarus-Sky-Windows.zip")] | length == 1)] |
+                   sort_by(.published_at) | last |
+                   {tag: .tag_name, asset: (.assets[] | select(.name == "Icarus-Sky-Windows.zip"))}' \
+            > "$work/release.json"
+          tag=$(jq --exit-status --raw-output '.tag' "$work/release.json")
+          digest=$(jq --exit-status --raw-output '.asset.digest' "$work/release.json")
+          size=$(jq --exit-status --raw-output '.asset.size' "$work/release.json")
+          [[ "$tag" =~ ^v[0-9][A-Za-z0-9.-]{0,63}$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          [[ "$size" =~ ^[0-9]+$ ]] && (( size > 0 && size <= 25000000 ))
+          if [[ "$tag" == 'v0.1.0-preview.2' ]]; then
+            [[ "$digest" == 'sha256:a2d0ae94ed61f2346ac78f9a9f1c45cedcc9885815321f3edf6b60ba4f0aa2b6' ]]
+          fi
+          curl --fail --silent --show-error --location --proto '=https' \
+            --max-time 120 --max-filesize "$size" --output "$work/release.zip" \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/Icarus-Sky-Windows.zip"
+          printf '%s\n' "${digest#sha256:}" > "$work/release.sha256"
+          printf 'Scanning the public Windows asset for %s.\n' "$tag"
+
+      - name: Scan the verified Python source without running the application
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/icarus-security"
+          python3 -I -B .github/scripts/scan-release.py \
+            --archive "$work/release.zip" --sha256 "$(cat "$work/release.sha256")" \
+            --source-dir "$work/source" --ruff "$work/ruff" \
+            --sarif-out "$work/ruff.sarif" --upload-out "$work/upload.json" \
+            --commit-sha "$GITHUB_SHA" --ref "$GITHUB_REF"
+
+      - name: Submit the findings to GitHub Code Scanning
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/icarus-security"
+          upload=$(gh api --method POST "repos/$GITHUB_REPOSITORY/code-scanning/sarifs" \
+            --input "$work/upload.json" --jq '.id')
+          [[ "$upload" =~ ^[A-Za-z0-9-]{1,120}$ ]]
+          for attempt in {1..24}; do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/code-scanning/sarifs/$upload" --jq '.processing_status')
+            case "$status" in
+              complete) echo 'GitHub Code Scanning processed the results.'; exit 0 ;;
+              pending) sleep 5 ;;
+              *) echo 'GitHub did not process the results. See the code scanning tools status.'; exit 1 ;;
+            esac
+          done
+          echo 'GitHub did not finish processing within two minutes.'
+          exit 1
