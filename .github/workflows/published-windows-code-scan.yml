@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/published-windows-code-scan.yml
       - .github/scripts/scan-release.py
+      - .github/scripts/scan-powershell.ps1
+      - .github/scripts/javascript/**
   schedule:
     - cron: '23 13 * * 2'
   workflow_dispatch:
@@ -29,10 +31,22 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Prepare the pinned Ruff scanner
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install pinned ESLint dependencies
+        working-directory: .github/scripts/javascript
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Prepare the pinned Ruff and PowerShell scanners
         env:
           RUFF_SHA256: 94b33791f48cd54ab35ad673a443a5c001d3e6d87effeaba9899070b700d45f3
           RUFF_URL: https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-unknown-linux-gnu.tar.gz
+          PSSA_SHA256: 14e634c828eb98efb9f40b2918ba90f139ed5eccdf663a2a747736d996995d60
+          PSSA_URL: https://www.powershellgallery.com/api/v2/package/PSScriptAnalyzer/1.25.0
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/icarus-security"
@@ -44,6 +58,9 @@ jobs:
             --strip-components=1 --no-same-owner --no-same-permissions \
             -- ruff-x86_64-unknown-linux-gnu/ruff
           "$work/ruff" --version
+          curl --fail --silent --show-error --location --proto '=https' \
+            --max-time 120 --max-filesize 16000000 --output "$work/psscriptanalyzer.nupkg" "$PSSA_URL"
+          printf '%s  %s\n' "$PSSA_SHA256" "$work/psscriptanalyzer.nupkg" | sha256sum --check --strict
 
       - name: Download a published Windows ZIP
         env:
@@ -71,15 +88,36 @@ jobs:
           printf '%s\n' "${digest#sha256:}" > "$work/release.sha256"
           printf 'Scanning the public Windows asset for %s.\n' "$tag"
 
-      - name: Scan the verified Python source without running the application
+      - name: Verify and extract the runtime source files
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/icarus-security"
-          python3 -I -B .github/scripts/scan-release.py \
+          python3 -I -B .github/scripts/scan-release.py extract \
             --archive "$work/release.zip" --sha256 "$(cat "$work/release.sha256")" \
+            --source-dir "$work/source"
+
+      - name: Scan the Python source
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/icarus-security"
+          python3 -I -B .github/scripts/scan-release.py python \
             --source-dir "$work/source" --ruff "$work/ruff" \
-            --sarif-out "$work/ruff.sarif" --upload-out "$work/upload.json" \
-            --commit-sha "$GITHUB_SHA" --ref "$GITHUB_REF"
+            --sarif-out "$work/python.sarif"
+
+      - name: Scan the JavaScript dashboard
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/icarus-security"
+          node .github/scripts/javascript/scan_javascript.mjs \
+            --source-dir "$work/source" --sarif-out "$work/javascript.sarif"
+
+      - name: Scan the PowerShell scripts
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/icarus-security"
+          pwsh -NoProfile -NonInteractive -File .github/scripts/scan-powershell.ps1 \
+            -SourceRoot "$work/source" -AnalyzerPackage "$work/psscriptanalyzer.nupkg" \
+            -SarifOut "$work/powershell.sarif"
 
       - name: Submit the findings to GitHub Code Scanning
         env:
@@ -87,16 +125,25 @@ jobs:
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/icarus-security"
-          upload=$(gh api --method POST "repos/$GITHUB_REPOSITORY/code-scanning/sarifs" \
-            --input "$work/upload.json" --jq '.id')
-          [[ "$upload" =~ ^[A-Za-z0-9-]{1,120}$ ]]
-          for attempt in {1..24}; do
-            status=$(gh api "repos/$GITHUB_REPOSITORY/code-scanning/sarifs/$upload" --jq '.processing_status')
-            case "$status" in
-              complete) echo 'GitHub Code Scanning processed the results.'; exit 0 ;;
-              pending) sleep 5 ;;
-              *) echo 'GitHub did not process the results. See the code scanning tools status.'; exit 1 ;;
-            esac
+          for language in python javascript powershell; do
+            python3 -I -B .github/scripts/scan-release.py prepare-upload --language "$language" \
+              --source-dir "$work/source" --sarif-in "$work/$language.sarif" \
+              --upload-out "$work/$language.json" --commit-sha "$GITHUB_SHA" --ref "$GITHUB_REF"
+            upload=$(gh api --method POST "repos/$GITHUB_REPOSITORY/code-scanning/sarifs" \
+              --input "$work/$language.json" --jq '.id')
+            [[ "$upload" =~ ^[A-Za-z0-9-]{1,120}$ ]]
+            status=pending
+            for attempt in {1..24}; do
+              status=$(gh api "repos/$GITHUB_REPOSITORY/code-scanning/sarifs/$upload" --jq '.processing_status')
+              case "$status" in
+                complete) break ;;
+                pending) sleep 5 ;;
+                *) echo "GitHub did not process the $language results."; exit 1 ;;
+              esac
+            done
+            if [[ "$status" != 'complete' ]]; then
+              echo "GitHub did not finish processing the $language results within two minutes."
+              exit 1
+            fi
+            echo "GitHub Code Scanning processed the $language results."
           done
-          echo 'GitHub did not finish processing within two minutes.'
-          exit 1

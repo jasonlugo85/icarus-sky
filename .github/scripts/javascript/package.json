@@ -1,0 +1,12 @@
+{
+  "name": "icarus-sky-release-security-scans",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static analysis tooling for the published Icarus Sky Windows ZIP",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "devDependencies": {
+    "eslint": "10.16.0"
+  }
+}
