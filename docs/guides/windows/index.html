@@ -34,12 +34,12 @@
 
     <main class="guide-page frame" id="main-content" tabindex="-1">
         <div class="guide-intro">
-            <p class="eyebrow">Windows 11 x64 · Preview 4</p>
+            <p class="eyebrow">Windows 11 x64 · Preview 5</p>
             <h1>Set up Icarus Sky on Windows</h1>
             <p>Verify the download and open Demo mode with fictional records. When you’re ready, enroll the home Wi-Fi you manage.</p>
             <div class="guide-actions">
                 <a class="button button-warm" href="../../#download">Get the Windows ZIP <span aria-hidden="true">↓</span></a>
-                <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.4">Preview 4 release notes <span aria-hidden="true">↗</span></a>
+                <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.5">Preview 5 release notes <span aria-hidden="true">↗</span></a>
             </div>
         </div>
 
@@ -69,11 +69,11 @@
                 <section id="verify" aria-labelledby="verify-heading">
                     <h2 id="verify-heading">Verify the download</h2>
                     <ol>
-                        <li>Download <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.4/Icarus-Sky-Preview4-Windows.zip">Icarus-Sky-Preview4-Windows.zip</a> and its <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.4/Icarus-Sky-Preview4-Windows.sha256">SHA-256 checksum file</a> from the release.</li>
+                        <li>Download <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.5/Icarus-Sky-Preview5-Windows.zip">Icarus-Sky-Preview5-Windows.zip</a> and its <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.5/Icarus-Sky-Preview5-Windows.sha256">SHA-256 checksum file</a> from the release.</li>
                         <li>Open PowerShell in the folder with the ZIP and run the following command.</li>
                     </ol>
-                    <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview4-Windows.zip -Algorithm SHA256).Hash</code></pre>
-                    <p>Compare the output with the checksum file and the <strong>Windows ZIP SHA-256</strong> value in the verified <code>v0.1.0-preview.4</code> tag. The Windows package itself is unsigned. <a href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 4 under Tags</a></p>
+                    <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview5-Windows.zip -Algorithm SHA256).Hash</code></pre>
+                    <p>Compare the output with the checksum file and the <strong>Windows ZIP SHA-256</strong> value in the verified <code>v0.1.0-preview.5</code> tag. The Windows package itself is unsigned. <a href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 5 under Tags</a></p>
                 </section>
 
                 <section id="start-demo" aria-labelledby="demo-heading">
@@ -110,7 +110,7 @@
                         <p>Restore the prior DNS settings on any devices using the app-managed resolver before stopping it or closing Icarus Sky.</p>
                     </div>
                     <p>The optional dedicated Docker engine uses WSL 2. Follow the package’s <code>engine/README.md</code>, then use <strong>Containment → Dedicated Docker engine → Run isolation check</strong> to verify its managed workload.</p>
-                    <p>The Android DNS guide covers testing across providers and shows Xfinity as a tested example.</p>
+                    <p>The Android DNS guide covers testing across providers and includes the Preview 4 test on Xfinity.</p>
                     <div class="guide-actions">
                         <a class="utility-link" href="../android/">Verify Android Live DNS <span aria-hidden="true">↗</span></a>
                         <a class="utility-link" href="../../coverage/">Review sensor coverage <span aria-hidden="true">↗</span></a>
