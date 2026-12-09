@@ -48,7 +48,7 @@
                     <p class="hero-description">See devices your PC has observed, spot changes to your Wi-Fi, and review domain lookups from devices that use your AdGuard Home resolver.</p>
                     <div class="actions">
                         <a class="button button-warm" href="#product">Explore the demo <span aria-hidden="true">↓</span></a>
-                        <a class="utility-link hero-download" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.3/Icarus-Sky-Windows.zip">Download for Windows <span aria-hidden="true">↗</span></a>
+                        <a class="utility-link hero-download" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.4/Icarus-Sky-Preview4-Windows.zip">Download for Windows <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
                 <figure class="flight-art">
@@ -217,20 +217,20 @@
         <section class="release" id="download" aria-labelledby="download-heading">
             <div class="frame release-inner">
                 <div class="release-copy">
-                    <p class="eyebrow">v0.1.0-preview.3 · 3.4 MB ZIP</p>
+                    <p class="eyebrow">v0.1.0-preview.4 · 3.4 MB ZIP</p>
                     <h2 id="download-heading">Download Icarus Sky.</h2>
                     <div class="actions">
-                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.3/Icarus-Sky-Windows.zip">Download Windows preview <span aria-hidden="true">↓</span></a>
-                        <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.3">View release notes <span aria-hidden="true">↗</span></a>
+                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.4/Icarus-Sky-Preview4-Windows.zip">Download Windows preview <span aria-hidden="true">↓</span></a>
+                        <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.4">View release notes <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
                 <div class="requirements">
                     <h3>Windows requirements</h3>
                     <ul>
                         <li>Windows 11 x64</li>
-                        <li>Windows PowerShell 5.1</li>
+                        <li>Windows PowerShell 5.1 for live monitoring</li>
                         <li>64-bit Python 3.11 or newer with Tkinter</li>
-                        <li>Microsoft Edge WebView2 Runtime</li>
+                        <li>Microsoft Edge WebView2 Runtime for the embedded dashboard</li>
                     </ul>
                 </div>
             </div>
@@ -241,13 +241,13 @@
                 <h2 id="verify-heading">Verify your download</h2>
                 <p>The Windows preview is unsigned. The signed Git tag records the expected ZIP hash so you can check the file before opening it.</p>
                 <div class="actions">
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.3/Icarus-Sky-Windows.sha256">SHA-256 checksum file</a>
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.3-signed">Signed Preview 3 tag</a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.4/Icarus-Sky-Preview4-Windows.sha256">SHA-256 checksum file</a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/tags">Signed Preview 4 tag</a>
                 </div>
             </div>
             <div class="verification-steps">
                 <p>From the download folder, run this in PowerShell.</p>
-                <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Windows.zip -Algorithm SHA256).Hash</code></pre>
+                <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview4-Windows.zip -Algorithm SHA256).Hash</code></pre>
                 <p>Extract the ZIP once the result matches both the checksum file and the signed tag.</p>
             </div>
         </section>

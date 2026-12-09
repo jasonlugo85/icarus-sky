@@ -69,22 +69,27 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/icarus-security"
           gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" \
-            --jq '[.[] | select(.draft == false and .published_at != null) |
-                   select([.assets[] | select(.name == "Icarus-Sky-Windows.zip")] | length == 1)] |
+            --jq 'def windows_zip: .name == "Icarus-Sky-Windows.zip" or
+                     (.name | test("^Icarus-Sky-Preview[0-9]{1,4}-Windows\\.zip$"));
+                   [.[] | select(.draft == false and .published_at != null) |
+                     {tag: .tag_name, published_at, candidates: [.assets[] | select(windows_zip)]} |
+                     select(.candidates | length == 1)] |
                    sort_by(.published_at) | last |
-                   {tag: .tag_name, asset: (.assets[] | select(.name == "Icarus-Sky-Windows.zip"))}' \
+                   {tag, asset: .candidates[0]}' \
             > "$work/release.json"
           tag=$(jq --exit-status --raw-output '.tag' "$work/release.json")
+          filename=$(jq --exit-status --raw-output '.asset.name' "$work/release.json")
           digest=$(jq --exit-status --raw-output '.asset.digest' "$work/release.json")
           size=$(jq --exit-status --raw-output '.asset.size' "$work/release.json")
           [[ "$tag" =~ ^v[0-9][A-Za-z0-9.-]{0,63}$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          [[ "$filename" == 'Icarus-Sky-Windows.zip' || "$filename" =~ ^Icarus-Sky-Preview[0-9]{1,4}-Windows\.zip$ ]]
           [[ "$size" =~ ^[0-9]+$ ]] && (( size > 0 && size <= 25000000 ))
           if [[ "$tag" == 'v0.1.0-preview.2' ]]; then
             [[ "$digest" == 'sha256:a2d0ae94ed61f2346ac78f9a9f1c45cedcc9885815321f3edf6b60ba4f0aa2b6' ]]
           fi
           curl --fail --silent --show-error --location --proto '=https' \
             --max-time 120 --max-filesize "$size" --output "$work/release.zip" \
-            "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/Icarus-Sky-Windows.zip"
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$filename"
           printf '%s\n' "${digest#sha256:}" > "$work/release.sha256"
           printf 'Scanning the public Windows asset for %s.\n' "$tag"
 
