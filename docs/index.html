@@ -12,7 +12,7 @@
     <meta property="og:title" content="Icarus Sky | Home Wi-Fi Monitoring for Windows 11">
     <meta property="og:description" content="See the actual Icarus Sky interface, check what it monitors, and try the Windows 11 preview in Demo mode.">
     <meta property="og:url" content="https://jasonlugo85.github.io/icarus-sky/">
-    <meta property="og:image" content="https://raw.githubusercontent.com/jasonlugo85/icarus-sky/072202a52f4066ab64fd81a3d8542ca5fe37908a/screenshots/v0.1.0-preview.1/Icarus-Sky-Dashboard.jpg">
+    <meta property="og:image" content="https://jasonlugo85.github.io/icarus-sky/assets/dashboard.jpg">
     <meta property="og:image:width" content="1142">
     <meta property="og:image:height" content="792">
     <meta property="og:image:alt" content="The Icarus Sky dashboard in Demo mode with fictional home network data.">
@@ -33,7 +33,7 @@
             </a>
             <nav aria-label="Main navigation">
                 <a href="#product">Product tour</a>
-                <a href="#start">Setup</a>
+                <a href="coverage/">Coverage</a>
                 <a class="nav-download" href="#download">Download <span aria-hidden="true">↓</span></a>
             </nav>
         </div>
@@ -47,16 +47,16 @@
                     <h1 id="product-title">Your Wi-Fi,<br><em>in clear view.</em></h1>
                     <p class="hero-description">See devices your PC has observed, spot changes to your Wi-Fi, and review domain lookups from devices that use your AdGuard Home resolver.</p>
                     <div class="actions">
-                        <a class="button button-warm" href="#product">Explore the demo <span aria-hidden="true">↓</span></a>
-                        <a class="utility-link hero-download" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.4/Icarus-Sky-Preview4-Windows.zip">Download for Windows <span aria-hidden="true">↗</span></a>
+                        <a class="button button-warm" href="#download">Download for Windows <span aria-hidden="true">↓</span></a>
+                        <a class="utility-link hero-tour" href="#product">Explore the browser demo <span aria-hidden="true">↓</span></a>
                     </div>
+                    <p class="hero-platform">Windows 11 x64 · Preview 4 · 3.4 MB ZIP</p>
                 </div>
                 <figure class="flight-art">
                     <div class="flight-board" aria-hidden="true">
                         <img data-flight-fallback src="assets/paper-flight.webp" width="820" height="620" alt="">
                         <canvas data-flight-canvas width="820" height="620" hidden></canvas>
                     </div>
-                    <button class="motion-control" type="button" data-flight-motion hidden>Pause flight animation</button>
                 </figure>
             </div>
         </section>
@@ -158,7 +158,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <a class="utility-link" href="https://adguard-dns.io/kb/adguard-home/getting-started/">Read the AdGuard Home setup guide <span aria-hidden="true">↗</span></a>
+                    <a class="utility-link" href="guides/android/">Set up Live DNS on Android <span aria-hidden="true">↗</span></a>
                 </div>
             </section>
 
@@ -202,38 +202,41 @@
             </div>
         </section>
 
-        <section class="getting-started frame" id="start" aria-labelledby="start-heading">
-            <div class="section-heading">
-                <h2 id="start-heading">Try it on your PC.</h2>
-                <p>Open Demo mode to learn what each view shows before enrolling the Wi-Fi you manage.</p>
-            </div>
-            <ol class="steps">
-                <li><h3>Verify the ZIP</h3><p>Compare its SHA-256 with the release checksum and the signed tag.</p><a class="utility-link" href="#verify">Verify your download <span aria-hidden="true">↗</span></a></li>
-                <li><h3>Extract the download</h3><p>Open the extracted <code>IcarusSky</code> folder on your Windows PC.</p></li>
-                <li><h3>Start Demo mode</h3><p>Run <code>Start-Demo.cmd</code> to explore Network or try an exercise in Learning Lab.</p></li>
-            </ol>
-        </section>
-
         <section class="release" id="download" aria-labelledby="download-heading">
             <div class="frame release-inner">
                 <div class="release-copy">
-                    <p class="eyebrow">v0.1.0-preview.4 · 3.4 MB ZIP</p>
-                    <h2 id="download-heading">Download Icarus Sky.</h2>
+                    <p class="eyebrow">Preview 4 · Windows 11 x64</p>
+                    <h2 id="download-heading">Download Icarus Sky</h2>
+                    <p class="release-description">Start with fictional data in the desktop Demo. When you’re ready to go live, enroll the Wi-Fi you manage. Icarus Sky works across internet providers.</p>
                     <div class="actions">
-                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.4/Icarus-Sky-Preview4-Windows.zip">Download Windows preview <span aria-hidden="true">↓</span></a>
-                        <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.4">View release notes <span aria-hidden="true">↗</span></a>
+                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.4/Icarus-Sky-Preview4-Windows.zip">Download Windows ZIP <span aria-hidden="true">↓</span></a>
+                        <a class="utility-link" href="#verify">Verify the ZIP <span aria-hidden="true">↓</span></a>
                     </div>
+                    <p class="release-artifact">v0.1.0-preview.4 · 3.4 MB <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.4">Release notes <span aria-hidden="true">↗</span></a></p>
                 </div>
                 <div class="requirements">
                     <h3>Windows requirements</h3>
                     <ul>
                         <li>Windows 11 x64</li>
+                        <li>64-bit Python 3.11 or newer with Tcl/Tk</li>
                         <li>Windows PowerShell 5.1 for live monitoring</li>
-                        <li>64-bit Python 3.11 or newer with Tkinter</li>
-                        <li>Microsoft Edge WebView2 Runtime for the embedded dashboard</li>
+                        <li>Microsoft Edge WebView2 for the embedded dashboard, with a native dashboard available as a fallback</li>
                     </ul>
+                    <p><a class="utility-link" href="guides/windows/">Full Windows setup guide <span aria-hidden="true">↗</span></a></p>
                 </div>
             </div>
+        </section>
+
+        <section class="getting-started frame" id="start" aria-labelledby="start-heading">
+            <div class="section-heading">
+                <h2 id="start-heading">Run your first Demo</h2>
+                <p>Explore the desktop dashboard and Learning Lab with fictional records before switching to live monitoring.</p>
+            </div>
+            <ol class="steps">
+                <li><h3>Verify the ZIP</h3><p>Compare its SHA-256 with the published checksum and the signed release tag.</p></li>
+                <li><h3>Extract all files</h3><p>Open the extracted <code>IcarusSky</code> folder and keep the files together.</p></li>
+                <li><h3>Start Demo mode</h3><p>Run <code>Start-Demo.cmd</code>. Open Network to explore sample devices or Learning Lab to try an exercise.</p></li>
+            </ol>
         </section>
 
         <section class="verification frame" id="verify" aria-labelledby="verify-heading">
@@ -248,7 +251,31 @@
             <div class="verification-steps">
                 <p>From the download folder, run this in PowerShell.</p>
                 <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview4-Windows.zip -Algorithm SHA256).Hash</code></pre>
-                <p>Extract the ZIP once the result matches both the checksum file and the signed tag.</p>
+                <p>Extract the ZIP when the result matches both the checksum file and the tag’s <strong>Windows ZIP SHA-256</strong> value. Letter case can differ.</p>
+            </div>
+        </section>
+
+        <section class="setup-paths frame" aria-labelledby="setup-heading">
+            <div class="section-heading">
+                <h2 id="setup-heading">Set up live monitoring</h2>
+                <p>Use any internet provider. Live DNS coverage depends on which resolver each device uses and what your device or router lets you configure.</p>
+            </div>
+            <div class="setup-index">
+                <article>
+                    <p class="setup-label">Windows 11</p>
+                    <h3><a href="guides/windows/">Windows setup guide <span aria-hidden="true">↗</span></a></h3>
+                    <p>Check prerequisites, run the startup diagnostic, and enroll your home Wi-Fi.</p>
+                </article>
+                <article>
+                    <p class="setup-label">Android &amp; home Wi-Fi</p>
+                    <h3><a href="guides/android/">Android Live DNS guide <span aria-hidden="true">↗</span></a></h3>
+                    <p>Connect AdGuard Home and verify an Android phone’s normal DNS path. <a href="guides/android/#xfinity-test">See the Xfinity test result</a>.</p>
+                </article>
+                <article>
+                    <p class="setup-label">Interactive checker</p>
+                    <h3><a href="coverage/">What can I monitor? <span aria-hidden="true">↗</span></a></h3>
+                    <p>Compare what Windows, Live DNS, and Docker can show for the setup you select.</p>
+                </article>
             </div>
         </section>
     </main>
@@ -257,6 +284,8 @@
         <div class="frame footer-inner">
             <a class="wordmark" href="./">Icarus Sky</a>
             <div class="footer-links">
+                <a href="guides/windows/">Windows setup</a>
+                <a href="guides/android/">Android Live DNS</a>
                 <a href="https://github.com/jasonlugo85/icarus-sky">GitHub repository</a>
                 <a href="https://github.com/jasonlugo85/icarus-sky/issues/new">Report a bug</a>
             </div>

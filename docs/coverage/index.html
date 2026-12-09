@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What can I monitor? | Icarus Sky</title>
+    <meta name="description" content="Check what Icarus Sky can show about your Windows PC, home Wi-Fi, AdGuard Home DNS, and managed Docker workloads.">
+    <meta name="theme-color" content="#142823">
+    <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/coverage/">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="coverage.css">
+    <script src="coverage.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="masthead coverage-masthead">
+        <div class="frame masthead-inner">
+            <a class="wordmark" href="../">
+                <img src="../favicon.ico" width="32" height="32" alt="">
+                <span>Icarus Sky</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="../#product">Product tour</a>
+                <a href="./" aria-current="page">Coverage</a>
+                <a class="nav-download" href="../#download">Download <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="coverage-hero" aria-labelledby="coverage-title">
+            <div class="frame coverage-hero-inner">
+                <div>
+                    <p class="eyebrow">Coverage checker</p>
+                    <h1 id="coverage-title">What can I monitor?</h1>
+                    <p class="coverage-intro">See which readings Icarus Sky can provide with your setup. Use it with any internet provider. Your PC, router, and device settings determine the visibility you get.</p>
+                </div>
+                <img class="coverage-art" src="../assets/paper-flight.webp" width="820" height="620" alt="">
+            </div>
+        </section>
+
+        <div class="frame coverage-workbench">
+            <noscript>
+                <p class="coverage-noscript">The checker needs JavaScript to update your results. The reference on this page explains Windows monitoring, Live DNS, and Docker scope.</p>
+            </noscript>
+            <form class="coverage-form" data-coverage-form autocomplete="off" hidden>
+                <h2>Your setup</h2>
+                <p class="coverage-note" id="coverage-privacy">This page explains what your selections mean. The live app performs the checks. Selections stay in this tab.</p>
+
+                <label for="coverage-mode">Which mode are you using?</label>
+                <select id="coverage-mode">
+                    <option value="live" selected>Windows 11 · live monitoring</option>
+                    <option value="demo">Windows 11 · desktop Demo</option>
+                    <option value="browser">Web browser · product tour</option>
+                </select>
+
+                <fieldset class="coverage-live-inputs" data-coverage-live-inputs>
+                    <legend class="sr-only">Live monitoring setup</legend>
+                    <label for="coverage-dns">What have you verified in Live DNS?</label>
+                    <select id="coverage-dns" aria-describedby="coverage-dns-hint">
+                        <option value="unconfigured" selected>AdGuard Home is not configured</option>
+                        <option value="trial">PC-only trial succeeded</option>
+                        <option value="unverified">Resolver is running · device untested</option>
+                        <option value="direct">Device direct test matched</option>
+                        <option value="normal">Device normal DNS test matched</option>
+                        <option value="gateway">Requests show the gateway as the client</option>
+                    </select>
+                    <p class="coverage-field-hint" id="coverage-dns-hint">Choose the result you saw in Icarus Sky for the device you want to monitor.</p>
+
+                    <label for="coverage-docker">Which managed Docker setup do you use?</label>
+                    <select id="coverage-docker">
+                        <option value="none" selected>Docker checks are not set up</option>
+                        <option value="desktop">Local Docker Desktop compatibility kit</option>
+                        <option value="dedicated">Dedicated Icarus Sky engine · WSL 2</option>
+                    </select>
+                </fieldset>
+                <div class="coverage-form-actions">
+                    <button type="reset" class="coverage-reset">Reset choices</button>
+                    <a class="utility-link" href="#coverage-result">View results <span aria-hidden="true">↓</span></a>
+                </div>
+            </form>
+
+            <section class="coverage-result" id="coverage-result" aria-labelledby="coverage-result-title" data-coverage-result>
+                <header class="coverage-result-header">
+                    <h2 id="coverage-result-title">Your visibility</h2>
+                    <p data-coverage-summary>Windows 11 live monitoring</p>
+                </header>
+                <dl class="coverage-readings">
+                    <div>
+                        <dt>Wi-Fi and devices</dt>
+                        <dd>
+                            <strong data-coverage-title="monitor">Available on this PC</strong>
+                            <p data-coverage-detail="monitor">After you enroll your Wi-Fi, Icarus Sky shows connection and security details, Windows neighbor-cache sightings, and sampled established TCP peers from this PC. Neighbor-cache sightings can omit devices.</p>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Live DNS</dt>
+                        <dd>
+                            <strong data-coverage-title="dns">Setup required</strong>
+                            <p data-coverage-detail="dns">Use a local AdGuard Home resolver with its query log enabled. Start with the PC-only trial or connect an existing resolver on this PC.</p>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Docker isolation</dt>
+                        <dd>
+                            <strong data-coverage-title="docker">Optional setup</strong>
+                            <p data-coverage-detail="docker">You can monitor Wi-Fi without Docker. The optional Docker checks cover the managed workloads you set up.</p>
+                        </dd>
+                    </div>
+                </dl>
+                <div class="coverage-next">
+                    <a class="button" data-coverage-next href="../guides/windows/"><span data-coverage-next-text>Open the Windows setup guide</span> <span aria-hidden="true">→</span></a>
+                </div>
+                <p class="sr-only" role="status" aria-atomic="true" data-coverage-status></p>
+            </section>
+        </div>
+
+        <section class="coverage-reference" aria-labelledby="coverage-reference-title">
+            <div class="frame coverage-reference-inner">
+                <h2 id="coverage-reference-title">How to read the evidence</h2>
+                <dl>
+                    <div>
+                        <dt>A direct DNS test</dt>
+                        <dd>You supplied the resolver address on the device. A matching lookup confirms that the device could reach that resolver during the test.</dd>
+                    </div>
+                    <div>
+                        <dt>A normal DNS test</dt>
+                        <dd>The device’s lookup tool used its System or Default option. A match confirms the path used by that test at that time. Browser Secure DNS, Private DNS, VPNs, or other resolvers can use a different path.</dd>
+                    </div>
+                    <div>
+                        <dt>Domains and devices</dt>
+                        <dd>Live DNS shows domain requests the configured resolver receives, including requests from background apps. If requests arrive through the router and the log identifies only the gateway, the original device stays unknown.</dd>
+                    </div>
+                    <div>
+                        <dt>Docker check scope</dt>
+                        <dd>Inspection reports managed workload settings. A successful runtime test confirms the result for the tested workload. Windows and other devices use their own network policies.</dd>
+                    </div>
+                </dl>
+                <div class="coverage-reference-links">
+                    <a class="utility-link" href="../guides/windows/">Windows setup and Live DNS <span aria-hidden="true">↗</span></a>
+                    <a class="utility-link" href="../guides/android/">Android Live DNS setup <span aria-hidden="true">↗</span></a>
+                    <a class="utility-link" href="../#product">Try the browser product tour <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="frame footer-inner">
+            <a class="wordmark" href="../">Icarus Sky</a>
+            <div class="footer-links">
+                <a href="../#download">Windows preview</a>
+                <a href="https://github.com/jasonlugo85/icarus-sky">GitHub repository</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

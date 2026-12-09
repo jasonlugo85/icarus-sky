@@ -1,0 +1,240 @@
+.coverage-hero {
+    overflow: hidden;
+    color: var(--cloud);
+    background: radial-gradient(ellipse at 81% 9%, #42645d, transparent 57%), #10282c;
+}
+
+.coverage-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    min-height: 19rem;
+    padding-block: 2.25rem;
+}
+
+.coverage-hero h1 {
+    max-width: 14ch;
+    margin-top: .75rem;
+    font-size: clamp(2.7rem, 6.4vw, 6rem);
+    letter-spacing: -.06em;
+}
+
+.coverage-intro {
+    max-width: 55ch;
+    margin-top: 1rem;
+    color: var(--mist);
+    font-size: clamp(1rem, 1.5vw, 1.19rem);
+}
+
+.coverage-art {
+    width: 100%;
+    max-width: 31rem;
+    margin: -3.7rem 0 -3.7rem auto;
+}
+
+.coverage-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+    align-items: start;
+    gap: clamp(1.8rem, 4.5vw, 4.5rem);
+    padding-block: clamp(2.3rem, 6vw, 5.5rem);
+}
+
+.coverage-form h2,
+.coverage-result h2,
+.coverage-reference h2 {
+    font-size: clamp(1.9rem, 3.3vw, 3.3rem);
+    letter-spacing: -.045em;
+}
+
+.coverage-note,
+.coverage-field-hint,
+.coverage-noscript {
+    color: var(--muted);
+}
+
+.coverage-note {
+    max-width: 43ch;
+    margin: .6rem 0 1.4rem;
+}
+
+.coverage-form label {
+    display: block;
+    margin: 1rem 0 .33rem;
+    font-weight: 675;
+}
+
+.coverage-form select {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.86rem;
+    padding: .52rem .75rem;
+    border: 1px solid #6b8174;
+    border-radius: 0;
+    color: var(--ink);
+    background: var(--ivory);
+}
+
+.coverage-live-inputs {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.coverage-field-hint {
+    margin-top: .37rem;
+    font-size: .88rem;
+}
+
+.coverage-live-inputs:disabled {
+    display: none;
+}
+
+.coverage-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.coverage-reset {
+    min-height: 2.75rem;
+    padding: .4rem .8rem;
+    border: 1px solid #365947;
+    color: var(--teal);
+    background: var(--ivory);
+}
+
+.coverage-reset:hover {
+    color: var(--ivory);
+    background: var(--teal);
+}
+
+.coverage-result {
+    min-width: 0;
+    padding: clamp(1rem, 4vw, 2.9rem);
+    border-top: 2px solid var(--teal);
+    background: #e6ecdf;
+}
+
+.coverage-result-header {
+    padding-bottom: .9rem;
+}
+
+.coverage-result-header p {
+    margin-top: .45rem;
+    color: var(--teal);
+    font: .87rem/1.5 var(--mono);
+}
+
+.coverage-readings > div,
+.coverage-reference dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, .48fr) minmax(0, 1fr);
+    gap: .45rem 1rem;
+    padding: .95rem 0;
+    border-top: 1px solid #a5b4a6;
+}
+
+.coverage-readings dt,
+.coverage-reference dt {
+    font-weight: 700;
+}
+
+.coverage-readings dd p {
+    margin-top: .3rem;
+    color: var(--muted);
+}
+
+.coverage-next {
+    margin-top: .55rem;
+}
+
+.coverage-next .button {
+    color: var(--cloud);
+    background: var(--teal);
+}
+
+.coverage-next .button:hover {
+    background: #0e453a;
+}
+
+.coverage-next .button:hover > [data-coverage-next-text] {
+    transform: none;
+}
+
+.coverage-reference {
+    border-top: 1px solid var(--line);
+    background: var(--ivory);
+}
+
+.coverage-reference-inner {
+    padding-block: clamp(2.1rem, 5vw, 4rem);
+}
+
+.coverage-reference dl {
+    max-width: 64rem;
+    margin-top: 1.15rem;
+}
+
+.coverage-reference dd {
+    color: var(--muted);
+}
+
+.coverage-reference-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.35rem;
+    margin-top: .9rem;
+}
+
+.coverage-workbench:has(.coverage-form[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 64rem;
+    gap: .8rem;
+}
+
+@media (max-width: 56rem) {
+    .coverage-readings > div {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 45rem) {
+    .coverage-hero-inner,
+    .coverage-workbench {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .coverage-hero-inner {
+        gap: 0;
+        min-height: 0;
+        padding-block: 2.5rem 1.25rem;
+    }
+
+    .coverage-art {
+        max-width: 19rem;
+        margin: -1.65rem 0 -2.1rem auto;
+    }
+}
+
+@media (max-width: 28rem) {
+    .coverage-reference dl > div {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 25rem) {
+    .coverage-masthead .masthead-inner,
+    .coverage-masthead nav {
+        column-gap: .45rem;
+    }
+
+    .coverage-masthead nav .nav-download {
+        gap: .35rem;
+        padding-inline: .43rem;
+    }
+}

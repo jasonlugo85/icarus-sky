@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Set up Icarus Sky on Windows 11</title>
+    <meta name="description" content="Verify the Icarus Sky Windows ZIP, run Demo mode, and troubleshoot startup before enrolling your home Wi-Fi.">
+    <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/guides/windows/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Icarus Sky">
+    <meta property="og:title" content="Set up Icarus Sky on Windows 11">
+    <meta property="og:description" content="Verify the Windows ZIP, open Demo mode, and check the prerequisites for live monitoring.">
+    <meta property="og:url" content="https://jasonlugo85.github.io/icarus-sky/guides/windows/">
+    <meta name="theme-color" content="#142823">
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../guides.css">
+</head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="masthead">
+        <div class="frame masthead-inner">
+            <a class="wordmark" href="../../">
+                <img src="../../favicon.ico" width="32" height="32" alt="">
+                <span>Icarus Sky</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="../../#product">Product tour</a>
+                <a href="../../coverage/">Coverage</a>
+                <a class="nav-download" href="../../#download">Download <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="guide-page frame" id="main-content" tabindex="-1">
+        <div class="guide-intro">
+            <p class="eyebrow">Windows 11 x64 · Preview 4</p>
+            <h1>Set up Icarus Sky on Windows</h1>
+            <p>Verify the download and open Demo mode with fictional records. When you’re ready, enroll the home Wi-Fi you manage.</p>
+            <div class="guide-actions">
+                <a class="button button-warm" href="../../#download">Get the Windows ZIP <span aria-hidden="true">↓</span></a>
+                <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.4">Preview 4 release notes <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+
+        <div class="guide-layout">
+            <nav class="guide-nav" aria-label="On this page">
+                <p>On this page</p>
+                <ul>
+                    <li><a href="#requirements">Check requirements</a></li>
+                    <li><a href="#verify">Verify the download</a></li>
+                    <li><a href="#start-demo">Start Demo mode</a></li>
+                    <li><a href="#live">Start live monitoring</a></li>
+                    <li><a href="#preflight">Troubleshoot startup</a></li>
+                    <li><a href="#optional">Set up Live DNS or Docker</a></li>
+                </ul>
+            </nav>
+
+            <article class="guide-content">
+                <section id="requirements" aria-labelledby="requirements-heading">
+                    <h2 id="requirements-heading">Check requirements</h2>
+                    <ul>
+                        <li><strong>Demo and live</strong> use Windows 11 x64 and 64-bit Python 3.11 or later with Tcl/Tk enabled.</li>
+                        <li><strong>Live monitoring</strong> also uses Windows PowerShell 5.1. Demo can run without PowerShell.</li>
+                        <li><strong>The embedded dashboard</strong> uses Microsoft Edge WebView2. Icarus Sky can open its native dashboard when WebView2 is unavailable.</li>
+                    </ul>
+                </section>
+
+                <section id="verify" aria-labelledby="verify-heading">
+                    <h2 id="verify-heading">Verify the download</h2>
+                    <ol>
+                        <li>Download <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.4/Icarus-Sky-Preview4-Windows.zip">Icarus-Sky-Preview4-Windows.zip</a> and its <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.4/Icarus-Sky-Preview4-Windows.sha256">SHA-256 checksum file</a> from the release.</li>
+                        <li>Open PowerShell in the folder with the ZIP and run the following command.</li>
+                    </ol>
+                    <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview4-Windows.zip -Algorithm SHA256).Hash</code></pre>
+                    <p>Compare the output with the checksum file and the <strong>Windows ZIP SHA-256</strong> value in the verified <code>v0.1.0-preview.4</code> tag. The Windows package itself is unsigned. <a href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 4 under Tags</a></p>
+                </section>
+
+                <section id="start-demo" aria-labelledby="demo-heading">
+                    <h2 id="demo-heading">Start Demo mode</h2>
+                    <ol>
+                        <li>Once all three hashes match, extract the full ZIP to a local folder and keep its files together.</li>
+                        <li>Open the extracted <code>IcarusSky</code> folder and double-click <code>Start-Demo.cmd</code>.</li>
+                        <li>Review sample findings on the dashboard, explore the <strong>Network</strong> views, or try a <strong>Learning Lab</strong> exercise. Demo mode uses fictional records and disables system changes.</li>
+                    </ol>
+                </section>
+
+                <section id="live" aria-labelledby="live-heading">
+                    <h2 id="live-heading">Start live monitoring</h2>
+                    <ol>
+                        <li>Run <code>Start-IcarusSky.cmd</code> and choose <strong>Set home Wi-Fi</strong>. Enter the exact network name and refresh if needed.</li>
+                        <li>Choose <strong>Set home Wi-Fi</strong> again to review and approve the baseline. Check the displayed information against the network you manage before approving it.</li>
+                        <li>Open <strong>Sensor health</strong> to see which checks have a current reading and when they last succeeded. <a href="../../coverage/">See what each sensor can observe</a>.</li>
+                    </ol>
+                </section>
+
+                <section id="preflight" aria-labelledby="preflight-heading">
+                    <h2 id="preflight-heading">Troubleshoot startup</h2>
+                    <p>Open PowerShell in the extracted <code>IcarusSky</code> folder. Run the command for the mode you want to check.</p>
+                    <pre><code>.\Start-Demo.cmd --preflight
+.\Start-IcarusSky.cmd --preflight</code></pre>
+                    <p>Preflight reports Python and Tkinter, Windows PowerShell 5.1, and WebView2 without starting the monitor. If Windows blocks a verified script under its execution policy, see the extracted <code>README.md</code> for the archive-unblocking steps. Keep the existing execution policy in place.</p>
+                </section>
+
+                <section id="optional" aria-labelledby="optional-heading">
+                    <h2 id="optional-heading">Set up Live DNS or Docker</h2>
+                    <p>In the live app, go to <strong>Network → Live DNS → Set up Live DNS</strong>. Try a local lookup with <strong>Try on this PC</strong>, enroll devices with <strong>Enable for home devices</strong>, or connect an AdGuard Home instance already running on this PC with its query log enabled.</p>
+                    <div class="guide-note">
+                        <p><strong>Windows Firewall.</strong> Dismiss any prompt during the PC-only trial. For home-device DNS, allow <strong>Private networks</strong> only when the prompt identifies <strong>AdGuard Home</strong> and you intend to accept those requests. Cancel prompts for Python or Public networks.</p>
+                        <p>Restore the prior DNS settings on any devices using the app-managed resolver before stopping it or closing Icarus Sky.</p>
+                    </div>
+                    <p>The optional dedicated Docker engine uses WSL 2. Follow the package’s <code>engine/README.md</code>, then use <strong>Containment → Dedicated Docker engine → Run isolation check</strong> to verify its managed workload.</p>
+                    <p>The Android DNS guide covers testing across providers and shows Xfinity as a tested example.</p>
+                    <div class="guide-actions">
+                        <a class="utility-link" href="../android/">Verify Android Live DNS <span aria-hidden="true">↗</span></a>
+                        <a class="utility-link" href="../../coverage/">Review sensor coverage <span aria-hidden="true">↗</span></a>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="frame footer-inner">
+            <a class="wordmark" href="../../">Icarus Sky</a>
+            <div class="footer-links">
+                <a href="https://github.com/jasonlugo85/icarus-sky">GitHub repository</a>
+                <a href="https://github.com/jasonlugo85/icarus-sky/issues/new">Report a bug</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
