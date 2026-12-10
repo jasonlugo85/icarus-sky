@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Try the browser demo | Icarus Sky</title>
+    <meta name="description" content="Try Icarus Sky with a fictional home network. Review a new device, explore DNS coverage, and run a sample Docker isolation check in your browser.">
+    <meta name="theme-color" content="#142823">
+    <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/demo/">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="demo.css">
+    <script src="demo.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="masthead">
+        <div class="frame masthead-inner">
+            <a class="wordmark" href="../">
+                <img src="../assets/icarus-mark.png" width="32" height="32" alt="">
+                <span>Icarus Sky</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="../#product">Product tour</a>
+                <a href="../guides/windows/">Windows setup</a>
+                <a class="nav-download" href="../#download">Download</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="frame demo-main" id="main-content" tabindex="-1">
+        <section class="demo-intro" aria-labelledby="demo-title">
+            <p class="eyebrow">Browser demo</p>
+            <h1 id="demo-title">Explore a sample home network</h1>
+            <p>Try three tasks with fictional data. Everything on this page runs in your browser without connecting to your Wi-Fi.</p>
+        </section>
+
+        <section class="demo-walkthrough" aria-labelledby="demo-walkthrough-title">
+            <div class="demo-walkthrough-heading">
+                <h2 id="demo-walkthrough-title">Take the guided walkthrough</h2>
+                <div class="demo-actions" data-demo-walkthrough-controls hidden>
+                    <p class="demo-progress" data-demo-walkthrough-progress>0 of 3 tasks complete</p>
+                    <button class="demo-action demo-action-primary" type="button" data-demo-walkthrough-next>Start walkthrough</button>
+                </div>
+            </div>
+            <ol class="demo-steps">
+                <li><h3>Review a new device</h3><p>Add the fictional Guest phone and mark it reviewed.</p></li>
+                <li><h3>Check what DNS can see</h3><p>Compare requests from Demo laptop and Guest tablet.</p></li>
+                <li><h3>Run an isolation check</h3><p>Try both Docker workloads and compare the results.</p></li>
+            </ol>
+        </section>
+
+        <section class="demo-console" aria-label="Sample network dashboard">
+            <div class="demo-window-bar">
+                <span class="demo-window-title">Icarus Sky</span>
+                <span class="demo-sample">Sample data</span>
+                <button class="demo-reset" type="button" data-demo-reset hidden>Reset demo</button>
+            </div>
+            <div class="demo-workspace">
+                <div class="demo-tabs" role="tablist" aria-label="Dashboard views" aria-orientation="vertical" data-demo-tabs hidden>
+                    <button id="demo-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="demo-overview">Overview</button>
+                    <button id="demo-tab-devices" type="button" role="tab" aria-selected="false" aria-controls="demo-devices" tabindex="-1">Devices</button>
+                    <button id="demo-tab-dns" type="button" role="tab" aria-selected="false" aria-controls="demo-dns" tabindex="-1">DNS coverage</button>
+                    <button id="demo-tab-docker" type="button" role="tab" aria-selected="false" aria-controls="demo-docker" tabindex="-1">Docker</button>
+                </div>
+
+                <div class="demo-panels">
+                    <section class="demo-panel" id="demo-overview" role="tabpanel" aria-labelledby="demo-tab-overview" tabindex="0">
+                        <h2>Home network</h2>
+                        <dl class="demo-readouts" aria-label="Sample network snapshot">
+                            <div><dt>Devices seen</dt><dd data-demo-device-count>4</dd></div>
+                            <div><dt>Sending DNS to AdGuard</dt><dd data-demo-dns-count>2 of 4</dd></div>
+                            <div><dt>Docker isolation</dt><dd data-demo-docker-status>Check ready</dd></div>
+                        </dl>
+                        <div class="demo-overview-art">
+                            <figure class="demo-flight-study" aria-hidden="true">
+                                <img src="../assets/dashboard.jpg" width="1142" height="792" alt="">
+                            </figure>
+                            <div class="demo-finding">
+                                <h3>Findings</h3>
+                                <span class="demo-pill" data-demo-finding-label>Coverage gap</span>
+                                <p data-demo-finding>Guest tablet has no sample requests in AdGuard Home.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="demo-panel" id="demo-devices" role="tabpanel" aria-labelledby="demo-tab-devices" tabindex="0" hidden>
+                        <h2>Devices</h2>
+                        <p class="demo-panel-intro">Select <strong>Simulate a new device</strong>. Find Guest phone in the list, then choose <strong>Mark reviewed</strong>.</p>
+                        <div class="demo-actions">
+                            <button class="demo-action demo-action-primary" type="button" data-demo-simulate>Simulate a new device</button>
+                            <button class="demo-action" type="button" data-demo-review hidden>Mark reviewed</button>
+                        </div>
+                        <p class="demo-feedback" data-demo-device-feedback>Four devices have already been reviewed.</p>
+                        <table class="demo-table">
+                            <caption class="sr-only">Fictional devices and review status</caption>
+                            <thead><tr><th scope="col">Device</th><th scope="col">Type</th><th scope="col">Review status</th></tr></thead>
+                            <tbody data-demo-devices></tbody>
+                        </table>
+                        <div class="demo-debrief">
+                            <h3>What the result means</h3>
+                            <p>A device can appear when it joins the network or wakes up. Check your router’s device list or ask who just joined. The review label helps you keep track of what you’ve checked.</p>
+                        </div>
+                    </section>
+
+                    <section class="demo-panel" id="demo-dns" role="tabpanel" aria-labelledby="demo-tab-dns" tabindex="0" hidden>
+                        <h2>DNS coverage</h2>
+                        <p class="demo-panel-intro">DNS looks up the address behind a name such as <code>weather.example</code>. AdGuard Home can record the lookups it receives. Use the menu to view <strong>Demo laptop</strong>, then <strong>Guest tablet</strong>.</p>
+                        <ul class="demo-coverage" aria-label="AdGuard coverage by device" data-demo-coverage></ul>
+                        <div class="demo-dns-controls">
+                            <label for="demo-dns-device">Show requests from</label>
+                            <select id="demo-dns-device" data-demo-dns-device></select>
+                        </div>
+                        <p class="demo-feedback" data-demo-empty-dns hidden></p>
+                        <table class="demo-table" data-demo-dns-results>
+                            <caption class="sr-only">Fictional DNS requests</caption>
+                            <thead><tr><th scope="col">Device</th><th scope="col">Domain requested</th></tr></thead>
+                            <tbody data-demo-requests></tbody>
+                        </table>
+                        <div class="demo-debrief">
+                            <h3>What the result means</h3>
+                            <p>Using AdGuard means it received a request from the device. A device marked Not reporting may use another resolver or have made no recent requests. Apps can also request domains in the background. <a href="../coverage/">Explore monitoring coverage</a>.</p>
+                        </div>
+                    </section>
+
+                    <section class="demo-panel" id="demo-docker" role="tabpanel" aria-labelledby="demo-tab-docker" tabindex="0" hidden>
+                        <h2>Docker isolation</h2>
+                        <p class="demo-panel-intro">Docker runs applications in containers. An isolation check reviews settings that affect who can reach a container and what it can change. Run both sample settings to see the difference.</p>
+                        <div class="demo-docker-controls">
+                            <label for="demo-docker-scenario">Choose a sample container</label>
+                            <select id="demo-docker-scenario" data-demo-docker-scenario>
+                                <option value="limited">Local access only</option>
+                                <option value="exposed">Access from other devices</option>
+                            </select>
+                            <button class="demo-action demo-action-primary" type="button" data-demo-docker-check>Run sample check</button>
+                        </div>
+                        <p class="demo-feedback" data-demo-docker-feedback>Choose a workload and run the sample check.</p>
+                        <table class="demo-table" data-demo-docker-details hidden>
+                            <caption class="sr-only">Simulated Docker isolation checks</caption>
+                            <thead><tr><th scope="col">Check</th><th scope="col">Sample result</th></tr></thead>
+                            <tbody data-demo-docker-rows></tbody>
+                        </table>
+                        <div class="demo-debrief">
+                            <h3>What the result means</h3>
+                            <p>The passing sample represents a managed container with no port exposed to other devices. The second example allows other devices to connect if the firewall permits it. Check who should have access.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <p class="sr-only" role="status" aria-atomic="true" data-demo-announcement></p>
+        </section>
+        <noscript><p class="demo-note">Enable JavaScript to try the sample controls. You can also read the <a href="../guides/windows/">Windows setup guide</a>.</p></noscript>
+
+        <section class="demo-next" aria-labelledby="demo-next-title">
+            <div>
+                <h2 id="demo-next-title">Ready to try the Windows app?</h2>
+                <p>Start with the free Windows preview, then follow the setup guide when you’re ready to monitor your own network.</p>
+            </div>
+            <div class="demo-actions">
+                <a class="demo-action demo-action-primary" href="../#download">Get the Windows preview</a>
+                <a href="../guides/windows/">Read the setup guide</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="frame footer-inner">
+            <a class="wordmark" href="../">Icarus Sky</a>
+            <div class="footer-links">
+                <a href="../coverage/">Monitoring coverage</a>
+                <a href="../guides/windows/">Windows setup</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

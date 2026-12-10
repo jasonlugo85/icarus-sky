@@ -1,4 +1,5 @@
 https://jasonlugo85.github.io/icarus-sky/
+https://jasonlugo85.github.io/icarus-sky/demo/
 https://jasonlugo85.github.io/icarus-sky/guides/windows/
 https://jasonlugo85.github.io/icarus-sky/guides/android/
 https://jasonlugo85.github.io/icarus-sky/coverage/

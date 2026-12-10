@@ -1,8 +1,8 @@
 # Icarus Sky
 
-Icarus Sky is a Windows 11 desktop app for monitoring your PC and the home Wi‑Fi you manage. Use Demo mode to explore the dashboard, network views, and Learning Lab with fictional data.
+Icarus Sky is a Windows 11 app that shows devices your PC has seen on home Wi‑Fi and flags changes worth checking. Start with the interactive browser demo to see how it works on a fictional home network.
 
-**[Download free Preview 6 for Windows](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.6)** · [Project website](https://jasonlugo85.github.io/icarus-sky/)
+**[Try the demo in your browser](https://jasonlugo85.github.io/icarus-sky/demo/)** · [Download free Preview 6 for Windows](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.6) · [Project website](https://jasonlugo85.github.io/icarus-sky/)
 
 **Requirements**  
 Windows 11 x64 and 64-bit Python 3.11 or later with Tkinter. Live monitoring uses Windows PowerShell 5.1. Microsoft Edge WebView2 enables the embedded dashboard. The native dashboard is available when WebView2 cannot load.
@@ -22,6 +22,8 @@ Windows 11 x64 and 64-bit Python 3.11 or later with Tkinter. Live monitoring use
 Extract the ZIP once all three values match.
 
 ## Try Demo mode
+
+[Open the browser demo](https://jasonlugo85.github.io/icarus-sky/demo/) to explore sample devices, DNS requests, and a Docker check without installing anything. Follow these steps to try the Windows app’s Demo mode.
 
 1. [Verify the download](#verify-the-windows-download) and extract the entire ZIP to a local folder.
 2. Open the extracted `IcarusSky` folder and run `Start-Demo.cmd`.
