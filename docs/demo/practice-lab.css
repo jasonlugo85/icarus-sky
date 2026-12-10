@@ -1,0 +1,29 @@
+/* The guided lab is kept separate from the existing sandbox. */
+.lab { margin-block: 1.5rem 3rem; color:#eff7f1; background:#142823; border:1px solid #3a6054; border-radius:1rem; overflow:hidden; }
+.lab [hidden] { display:none !important; }
+.lab-head { display:flex; gap:1rem; justify-content:space-between; align-items:flex-start; padding:clamp(1rem,3vw,2rem); }
+.lab-head h2 { color:inherit; margin:.25rem 0; font-size:clamp(1.5rem,3vw,2.35rem); }
+.lab-head p { margin:.5rem 0; color:#d2e9dc; }
+.lab-workspace { display:grid; grid-template-columns:minmax(12rem,1fr) minmax(0,2fr); border-top:1px solid #3a6054; }
+.lab-brief, .lab-console { padding:clamp(1rem,3vw,1.75rem); min-width:0; }
+.lab-brief { background:#203b33; border-right:1px solid #3a6054; }
+.lab-overline { color:#b8e5cc; font:700 .85rem/1.5 system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; margin-top:0; }
+.lab-overline span { font-size:.75rem; display:inline-block; margin-left:.6rem; color:#e0c17a; }
+.lab-objectives { padding-left:1.45rem; }
+.lab-objectives li { margin:.6rem 0; padding:.3rem; }
+.lab-objectives [aria-current="step"] { background:#305648; border-radius:.25rem; font-weight:700; }
+.lab-objectives [data-complete] { color:#b8e5cc; }
+.lab progress { width:100%; accent-color:#8ad5ac; }
+.lab-console h3 { color:#eff7f1; margin:.3rem 0; }
+.lab-console pre { margin:1rem 0 0; padding:1rem; min-height:8rem; border-radius:.55rem; background:#091713; color:#b8e5cc; border:1px solid #3a6054; white-space:pre-wrap; overflow-wrap:anywhere; font: .9rem/1.55 ui-monospace,monospace; }
+.lab-actions { display:flex; gap:.55rem; flex-wrap:wrap; }
+.lab button { cursor:pointer; border:1px solid #77aa95; background:#294b3e; color:#fff; border-radius:.45rem; padding:.65rem .85rem; min-height:2.75rem; font:600 .9rem/1.3 system-ui,sans-serif; }
+.lab button:hover:not(:disabled) { background:#396b54; }
+.lab button:disabled { opacity:.55; cursor:not-allowed; }
+.lab :focus-visible { outline:3px solid #f2d687; outline-offset:3px; }
+.lab-feedback { min-height:1.6em; color:#f2d687; margin-bottom:0; }
+@media(max-width:47rem) {
+    .lab-workspace { grid-template-columns:minmax(0,1fr); }
+    .lab-brief { border-right:0; border-bottom:1px solid #3a6054; }
+    .lab-head { flex-wrap:wrap; }
+}
