@@ -96,4 +96,71 @@
     form.addEventListener("submit", event => event.preventDefault());
     render(false);
     form.hidden = false;
+
+    const receipt = document.querySelector("[data-coverage-receipt]");
+    const scenario = receipt.querySelector("#receipt-scenario");
+    const download = receipt.querySelector("[data-receipt-download]");
+    const expiryRow = receipt.querySelector("[data-receipt-expiry-row]");
+    const announcement = receipt.querySelector("[data-receipt-announcement]");
+    const receiptFields = Object.fromEntries(["status", "scope", "observed", "expires", "limitation"]
+        .map(key => [key, receipt.querySelector(`[data-receipt-${key}]`)]));
+    const samples = {
+        direct_only: {
+            status: "Direct lookup verified",
+            scope: "One device’s direct test to the configured resolver",
+            observed: "2030-04-12 18:04",
+            expires: "2030-04-12 18:19",
+            limitation: "This confirms reachability for one direct lookup. Run a normal DNS test to check the device’s default path."
+        },
+        normal_verified: {
+            status: "Normal DNS verified",
+            scope: "One device’s normal DNS test",
+            observed: "2030-04-12 18:05",
+            expires: "2030-04-12 18:20",
+            limitation: "This confirms one test lookup. Apps and browsers can use a different resolver."
+        },
+        expired: {
+            status: "Retest required",
+            scope: "An earlier normal DNS test",
+            observed: "2030-04-12 17:25",
+            expires: "2030-04-12 17:40 (passed)",
+            limitation: "The evidence has expired. Run a new direct test, then a normal DNS test."
+        },
+        gateway_only: {
+            status: "Gateway attribution only",
+            scope: "Requests reported under the gateway",
+            observed: "Not recorded",
+            limitation: "The resolver saw the gateway as the client. The originating device is unknown."
+        },
+        no_evidence: {
+            status: "No verification evidence",
+            scope: "No verified device DNS path",
+            observed: "Not recorded",
+            limitation: "Run a direct test to check resolver reachability. Follow it with a normal DNS test."
+        }
+    };
+
+    function renderReceipt(announce) {
+        const sample = Object.hasOwn(samples, scenario.value) ? samples[scenario.value] : samples.no_evidence;
+        for (const [key, element] of Object.entries(receiptFields)) {
+            element.textContent = sample[key] ?? "";
+        }
+        expiryRow.hidden = !sample.expires;
+
+        const lines = [
+            "Icarus Sky · DNS coverage receipt",
+            "Mode: Fictional sample",
+            `Status: ${sample.status}`,
+            `Scope: ${sample.scope}`,
+            `Observed (UTC): ${sample.observed}`
+        ];
+        if (sample.expires) lines.push(`Expires (UTC): ${sample.expires}`);
+        lines.push(`Limitation / next check: ${sample.limitation}`);
+        download.href = "data:text/plain;charset=utf-8," + encodeURIComponent(lines.join("\r\n") + "\r\n");
+        if (announce) announcement.textContent = `${sample.status}. ${sample.limitation}`;
+    }
+
+    scenario.addEventListener("change", () => renderReceipt(true));
+    renderReceipt(false);
+    receipt.querySelector("[data-receipt-controls]").hidden = false;
 })();

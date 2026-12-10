@@ -50,7 +50,7 @@
                         <a class="button button-warm" href="#download">Download for Windows <span aria-hidden="true">↓</span></a>
                         <a class="utility-link hero-tour" href="#product">Explore the browser demo <span aria-hidden="true">↓</span></a>
                     </div>
-                    <p class="hero-platform">Windows 11 x64 · Preview 5 · 3.4 MB ZIP</p>
+                    <p class="hero-platform">Windows 11 x64 · Preview 6 · 3.4 MB ZIP</p>
                 </div>
                 <figure class="flight-art">
                     <div class="flight-board" aria-hidden="true">
@@ -205,14 +205,14 @@
         <section class="release" id="download" aria-labelledby="download-heading">
             <div class="frame release-inner">
                 <div class="release-copy">
-                    <p class="eyebrow">Preview 5 · Windows 11 x64</p>
+                    <p class="eyebrow">Preview 6 · Windows 11 x64</p>
                     <h2 id="download-heading">Download Icarus Sky</h2>
                     <p class="release-description">Start with fictional data in the desktop Demo. When you’re ready to go live, enroll the Wi-Fi you manage. Icarus Sky works across internet providers.</p>
                     <div class="actions">
-                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.5/Icarus-Sky-Preview5-Windows.zip">Download Windows ZIP <span aria-hidden="true">↓</span></a>
+                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.6/Icarus-Sky-Preview6-Windows.zip">Download Windows ZIP <span aria-hidden="true">↓</span></a>
                         <a class="utility-link" href="#verify">Verify the ZIP <span aria-hidden="true">↓</span></a>
                     </div>
-                    <p class="release-artifact">v0.1.0-preview.5 · 3.4 MB <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.5">Release notes <span aria-hidden="true">↗</span></a></p>
+                    <p class="release-artifact">v0.1.0-preview.6 · 3.4 MB <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.6">Release notes <span aria-hidden="true">↗</span></a></p>
                 </div>
                 <div class="requirements">
                     <h3>Windows requirements</h3>
@@ -237,6 +237,9 @@
                 <li><h3>Extract all files</h3><p>Open the extracted <code>IcarusSky</code> folder and keep the files together.</p></li>
                 <li><h3>Start Demo mode</h3><p>Run <code>Start-Demo.cmd</code>. Open Network to explore sample devices or Learning Lab to try an exercise.</p></li>
             </ol>
+            <div class="actions">
+                <a class="utility-link" href="guides/windows/#test-feedback">Share Windows test results <span aria-hidden="true">↗</span></a>
+            </div>
         </section>
 
         <section class="verification frame" id="verify" aria-labelledby="verify-heading">
@@ -244,13 +247,13 @@
                 <h2 id="verify-heading">Verify your download</h2>
                 <p>The Windows preview is unsigned. The signed Git tag records the expected ZIP hash so you can check the file before opening it.</p>
                 <div class="actions">
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.5/Icarus-Sky-Preview5-Windows.sha256">SHA-256 checksum file</a>
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 5 under Tags</a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.6/Icarus-Sky-Preview6-Windows.sha256">SHA-256 checksum file</a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 6 under Tags</a>
                 </div>
             </div>
             <div class="verification-steps">
                 <p>From the download folder, run this in PowerShell.</p>
-                <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview5-Windows.zip -Algorithm SHA256).Hash</code></pre>
+                <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview6-Windows.zip -Algorithm SHA256).Hash</code></pre>
                 <p>Extract the ZIP when the result matches both the checksum file and the tag’s <strong>Windows ZIP SHA-256</strong> value. Letter case can differ.</p>
             </div>
         </section>
@@ -275,6 +278,7 @@
                     <p class="setup-label">Interactive checker</p>
                     <h3><a href="coverage/">What can I monitor? <span aria-hidden="true">↗</span></a></h3>
                     <p>Compare what Windows, Live DNS, and Docker can show for the setup you select.</p>
+                    <p>Preview 6 lets you export a DNS verification result with <strong>Coverage receipt</strong>. <a href="coverage/#receipt">Try a fictional sample <span aria-hidden="true">↗</span></a></p>
                 </article>
             </div>
         </section>

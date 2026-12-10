@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security review focuses on the current Windows preview, [Preview 5](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.5). Older previews are superseded. If you found an issue in an older build, include its version and say whether the issue also occurs in Preview 5.
+Security review focuses on the current Windows preview, [Preview 6](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.6). Older previews are superseded. If you found an issue in an older build, include its version and say whether the issue also occurs in Preview 6.
 
 ## Report a vulnerability privately
 

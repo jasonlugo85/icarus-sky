@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/jasonlugo85/icarus-sky/security/advisories/new
+    about: Send a private report for suspected security or privacy issues.

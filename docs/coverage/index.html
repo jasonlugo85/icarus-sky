@@ -42,7 +42,7 @@
 
         <div class="frame coverage-workbench">
             <noscript>
-                <p class="coverage-noscript">The checker needs JavaScript to update your results. The reference on this page explains Windows monitoring, Live DNS, and Docker scope.</p>
+                <p class="coverage-noscript">Enable JavaScript to change the checker choices or download a sample receipt. The fixed receipt and coverage reference are available below.</p>
             </noscript>
             <form class="coverage-form" data-coverage-form autocomplete="off" hidden>
                 <h2>Your setup</h2>
@@ -113,6 +113,39 @@
                     <a class="button" data-coverage-next href="../guides/windows/"><span data-coverage-next-text>Open the Windows setup guide</span> <span aria-hidden="true">→</span></a>
                 </div>
                 <p class="sr-only" role="status" aria-atomic="true" data-coverage-status></p>
+            </section>
+
+            <section class="coverage-receipt" id="receipt" aria-labelledby="receipt-title" data-coverage-receipt>
+                <div class="coverage-receipt-intro">
+                    <p class="coverage-receipt-kicker">Preview 6 browser sample</p>
+                    <h2 id="receipt-title">Coverage receipt</h2>
+                    <p>A receipt summarizes the evidence for a DNS path and tells you when to retest. These examples use fictional evidence. The checker never probes your network or reads DNS logs.</p>
+                    <p class="coverage-receipt-clock">Example clock · 2030-04-12 18:10 UTC</p>
+                    <div class="coverage-receipt-controls" data-receipt-controls hidden>
+                        <label for="receipt-scenario">Sample evidence</label>
+                        <select id="receipt-scenario">
+                            <option value="direct_only">Direct lookup verified</option>
+                            <option value="normal_verified" selected>Normal DNS verified</option>
+                            <option value="expired">Retest required</option>
+                            <option value="gateway_only">Gateway attribution only</option>
+                            <option value="no_evidence">No verification evidence</option>
+                        </select>
+                        <a class="button" data-receipt-download download="Icarus-Sky-Sample-Coverage-Receipt.txt">Download sample .txt <span aria-hidden="true">↓</span></a>
+                    </div>
+                </div>
+
+                <article class="coverage-receipt-paper" aria-labelledby="receipt-document-title">
+                    <h3 id="receipt-document-title">Icarus Sky · DNS coverage receipt</h3>
+                    <p class="coverage-receipt-mode">Fictional sample</p>
+                    <dl>
+                        <div><dt>Status</dt><dd><strong data-receipt-status>Normal DNS verified</strong></dd></div>
+                        <div><dt>Scope</dt><dd data-receipt-scope>One device’s normal DNS test</dd></div>
+                        <div><dt>Observed (UTC)</dt><dd data-receipt-observed>2030-04-12 18:05</dd></div>
+                        <div data-receipt-expiry-row><dt>Expires (UTC)</dt><dd data-receipt-expires>2030-04-12 18:20</dd></div>
+                    </dl>
+                    <p class="coverage-receipt-limit" data-receipt-limitation>This confirms one test lookup. Apps and browsers can use a different resolver.</p>
+                </article>
+                <p class="sr-only" role="status" aria-atomic="true" data-receipt-announcement></p>
             </section>
         </div>
 

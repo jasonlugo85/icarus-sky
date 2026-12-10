@@ -1,0 +1,74 @@
+name: Windows preview test
+description: Report whether you verified the ZIP, reached the Demo dashboard, and optionally checked Live DNS.
+title: "[Windows preview] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow the [Windows setup guide](https://jasonlugo85.github.io/icarus-sky/guides/windows/) and tell us how far you got. Successful runs are welcome.
+
+        This issue is public. Leave out Wi-Fi names, device names, MAC and IP addresses, domain history, credentials, personal paths, and full logs or screenshots. Report a suspected security or privacy issue through [private vulnerability reporting](https://github.com/jasonlugo85/icarus-sky/security/advisories/new).
+
+  - type: dropdown
+    id: release
+    attributes:
+      label: Icarus Sky version
+      options:
+        - Preview 6
+        - Preview 5
+        - Another version or unsure
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Run winver to find the version and OS build.
+      placeholder: Windows 11 24H2, build 26100
+    validations:
+      required: true
+
+  - type: dropdown
+    id: verification
+    attributes:
+      label: ZIP verification
+      options:
+        - Hash matched the checksum file and signed tag
+        - Hash matched the checksum file only
+        - Hash mismatch
+        - Could not verify the download
+        - Did not check
+    validations:
+      required: true
+
+  - type: dropdown
+    id: demo
+    attributes:
+      label: Demo startup
+      options:
+        - Reached the sample dashboard
+        - Windows blocked the launcher
+        - Launcher ran but the dashboard did not open
+        - Did not attempt to launch
+    validations:
+      required: true
+
+  - type: textarea
+    id: blocker
+    attributes:
+      label: First blocked or confusing step
+      description: If you got stuck, tell us what you expected and what happened. Include only brief error text with private information removed.
+      placeholder: I ran Start-Demo.cmd and expected the dashboard. The launcher reported that Tcl/Tk was unavailable.
+
+  - type: dropdown
+    id: second-device
+    attributes:
+      label: Live DNS result for a second device
+      description: Optional. If you already use Live DNS, run Device coverage on another device you manage and choose the result shown.
+      options:
+        - Normal DNS verified
+        - Direct reachability only
+        - Router shown as the source
+        - Retest required
+        - No result for the device
