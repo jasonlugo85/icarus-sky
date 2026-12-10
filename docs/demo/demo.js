@@ -419,6 +419,18 @@ find("walkthrough-controls").hidden = false;
 find("tabs").hidden = false;
 find("reset").hidden = false;
 
+function revealSamplePackets() {
+    if (window.location.hash !== "#sample-packets") return;
+    const example = document.getElementById("sample-packets");
+    focusTab(panels.indexOf(example.closest("[role='tabpanel']")), null);
+    example.focus({ preventScroll: true });
+    example.scrollIntoView();
+}
+
+window.addEventListener("hashchange", revealSamplePackets);
+document.querySelector('a[href="#sample-packets"]').addEventListener("click", revealSamplePackets);
+revealSamplePackets();
+
 const proChangeResults = {
     normal: {
         time: "After · 18:32 UTC",

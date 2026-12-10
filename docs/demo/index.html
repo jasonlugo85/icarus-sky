@@ -18,7 +18,7 @@
     <header class="masthead">
         <div class="frame masthead-inner">
             <a class="wordmark" href="../">
-                <img src="../assets/icarus-mark.png" width="32" height="32" alt="">
+                <img class="wordmark-plane" src="../assets/paper-plane-wordmark.png" width="96" height="32" alt="">
                 <span>Icarus Sky</span>
             </a>
             <nav aria-label="Main navigation">
@@ -35,7 +35,7 @@
             <h1 id="demo-title">Explore a sample home network</h1>
             <p><strong>No download or install required.</strong> Try the demo in Google Chrome or Microsoft Edge. Add an iPad, a Fire TV Stick, or a Windows or Linux laptop and see what Icarus Sky can show about it.</p>
             <p>Everything here is made up. The demo leaves your own Wi-Fi, devices, and DNS settings alone.</p>
-            <p class="demo-difference" id="why-icarus-demo"><strong>Why Icarus Sky?</strong> Add a Fire TV Stick and try the same activity with different ways of looking up addresses. See why the sample DNS log may show the device, the router, or no new request. Under <strong>Live DNS</strong>, inspect a sample packet to see where it went.</p>
+            <p class="demo-difference" id="why-icarus-demo"><strong>Why Icarus Sky?</strong> Add a Fire TV Stick and try the same activity with different ways of looking up addresses. See why the sample DNS log may show the device, the router, or no new request. <a href="#sample-packets">Inspect a sample packet</a> to see where it went.</p>
         </section>
 
         <section class="demo-walkthrough" aria-labelledby="demo-walkthrough-title">
@@ -164,9 +164,16 @@
                             <p>A DNS entry tells you which name was looked up. Apps can ask for addresses in the background, so the log can’t tell you what someone actually watched or which page they opened.</p>
                             <p>On your own Wi-Fi, open <strong>Network → Live DNS → Device coverage</strong> in the Windows app. Run a direct test first to see if a device can reach AdGuard Home, then a default DNS test to see where its usual request goes. <a href="../guides/windows/#second-computer">Test a Windows or Linux computer</a> · <a href="../guides/android/">Test an Android phone</a></p>
                         </div>
-                        <section class="demo-packets" aria-labelledby="demo-packets-title">
-                            <h3 id="demo-packets-title">Inspect a sample packet</h3>
-                            <p>A packet is one message on the network. In this sample, a Fire TV Stick asks for an address, gets a reply, and sends a packet to that address. Compare the three packets and open one below to see its details.</p>
+                        <section class="demo-packets" id="sample-packets" aria-labelledby="demo-packets-title" tabindex="-1">
+                            <h3 id="demo-packets-title">What is a network packet?</h3>
+                            <p>A packet is a small piece of data sent over a network. Your device sends and receives packets when it opens an app, streams a show, or downloads a file.</p>
+                            <dl class="demo-packet-basics">
+                                <div><dt>Header</dt><dd>Delivery information, such as the source and destination addresses and the protocol, or rules, used to send it.</dd></div>
+                                <div><dt>Contents</dt><dd>The data carried inside the packet, such as part of a request, a reply, or a stream. Encryption can make those contents unreadable to the recorder.</dd></div>
+                                <div><dt>Size</dt><dd>The original size is what the recorder saw. The saved size tells you how much of the packet the capture kept.</dd></div>
+                            </dl>
+                            <h4>Inspect a sample packet</h4>
+                            <p>In this example, a Fire TV Stick asks for the address it needs to open an app. The DNS server replies, then the Fire TV Stick uses that address to make a web connection. Open any of the three packets to see its details.</p>
                             <table class="demo-table demo-packet-table">
                                 <caption class="sr-only">Three fictional packets from a Fire TV Stick activity</caption>
                                 <thead><tr><th scope="col">Packet</th><th scope="col">From → To</th><th scope="col">Protocol</th></tr></thead>
@@ -193,7 +200,8 @@
                                     <dl><div><dt>Source port</dt><dd>49220</dd></div><div><dt>Destination port</dt><dd>443</dd></div><div><dt>Saved / original size</dt><dd>128 / 1,514 bytes</dd></div></dl>
                                 </details>
                             </div>
-                            <p class="demo-packet-note">The protocol, such as UDP or TCP, describes how the packet is sent. The saved size is how much of the packet the capture kept. The original size is what the recorder reported on the network. A capture only covers traffic seen where it was recorded.</p>
+                            <p><strong>What a capture shows.</strong> A packet capture records the traffic seen at one place and time, such as a laptop’s Wi-Fi connection or a router. The sample shows addresses, protocols, ports, and sizes.</p>
+                            <p class="demo-packet-note"><strong>Compare the same activity.</strong> To check whether a router or DNS change affected your Fire TV Stick, record the same app launch before and after, from the same place and for about the same length of time. You can then check whether the DNS destination or packet counts changed in those recordings.</p>
                         </section>
                     </section>
 
@@ -266,6 +274,7 @@
             <ul>
                 <li>DNS can reuse an address already saved on a device. <a href="https://www.cloudflare.com/learning/dns/what-is-dns/">Cloudflare’s DNS guide</a></li>
                 <li>AdGuard records the names and clients it sees. <a href="https://adguard-dns.io/kb/adguard-home/clients/">AdGuard Home client guide</a></li>
+                <li>A capture tool can separate packet header details from the recorded bytes. <a href="https://www.wireshark.org/docs/wsug_html_chunked/ChapterWork.html">Wireshark’s guide to captured packets</a></li>
                 <li>Check the device’s DNS path with a test lookup and match it in the resolver’s log. Repeat the check after a setting change. <a href="https://adguard-dns.io/kb/adguard-home/faq/">AdGuard Home testing guide</a> · <a href="https://www.rfc-editor.org/rfc/rfc3512.html#section-2.3">Before-and-after verification guidance</a></li>
                 <li>A home router can forward DNS requests. A browser may use its own DNS service. <a href="https://www.rfc-editor.org/rfc/rfc5625.html">IETF router guidance</a> · <a href="https://support.mozilla.org/en-US/kb/dns-over-https">Firefox DNS settings</a></li>
                 <li>Your device’s private Wi-Fi address can change. <a href="https://support.apple.com/en-us/102509">Apple’s Wi-Fi privacy guide</a></li>

@@ -21,7 +21,7 @@
     <header class="masthead">
         <div class="frame masthead-inner">
             <a class="wordmark" href="../../">
-                <img src="../../favicon.ico" width="32" height="32" alt="">
+                <img class="wordmark-plane" src="../../assets/paper-plane-wordmark.png" width="96" height="32" alt="">
                 <span>Icarus Sky</span>
             </a>
             <nav aria-label="Main navigation">
@@ -53,7 +53,7 @@
             <article class="guide-content" aria-label="Android Live DNS setup instructions">
                 <section id="before-you-start">
                     <h2>Before you start</h2>
-                    <p>Use a network and phone you manage. On Windows, double-click <code>Start-IcarusSky.cmd</code>, choose <strong>Set home Wi-Fi</strong>, and review and approve the network details. Connect your Android phone to the same home Wi-Fi. In the phone’s Wi-Fi settings, open the connected network’s details and find its IPv4 address. You’ll also need a DNS lookup app such as <a href="https://techet.net/netanalyzer/help-android#dns">Network Analyzer</a>.</p>
+                    <p>Use a network and phone you manage. On the Windows PC, <a href="../windows/#live">start Icarus Sky in live mode</a> and approve the network details. Connect your Android phone to the same home Wi-Fi. In the phone’s Wi-Fi settings, open the connected network’s details and find its IPv4 address. You’ll also need a DNS lookup app such as <a href="https://techet.net/netanalyzer/help-android#dns">Network Analyzer</a>.</p>
                     <p>If your router lets you set the DNS address given to devices on your Wi-Fi, use the address shown by AdGuard Home. If that router setting is locked, check whether your phone lets you set a DNS address for this Wi-Fi network. Record your existing settings before making changes. <a href="https://adguard-dns.io/kb/adguard-home/getting-started/#configuring-devices">AdGuard Home device setup</a> · <a href="https://www.xfinity.com/support/articles/xfi-advanced-settings">Xfinity gateway settings</a></p>
                 </section>
                 <section id="choose-resolver">
@@ -81,10 +81,9 @@
                     <h2>Read the results</h2>
                     <p>If the direct test fails, check that you typed the address shown in Icarus Sky, that AdGuard Home records requests, and that Windows Firewall allows AdGuard Home on your Private network. A guest Wi-Fi network may stop the phone from reaching the PC. If only the default test fails, check the phone’s Wi-Fi DNS settings, Android Private DNS, and any VPN. When a router forwards requests under its own address, the log can show the router instead of the phone.</p>
                     <p><strong>Normal DNS verified</strong> applies to the test lookup at that time. Browsers, apps with their own DNS settings, and background activity may produce different results. Live DNS shows requests that reached the configured resolver. <a href="../../coverage/">See what Icarus Sky can monitor</a> · <a href="../windows/#second-computer">Run the same tests from a Windows or Linux computer</a></p>
-                    <p>In Preview 6, select the phone’s row under <strong>Device coverage</strong> to review a <strong>Coverage receipt</strong>. Copy or save the receipt to share the result without device identifiers or raw DNS data. <a href="../../coverage/#receipt">Try a fictional sample receipt</a>.</p>
+                    <p>Select the phone’s row under <strong>Device coverage</strong> to review its <strong>Coverage receipt</strong>. Copy or save the receipt to share the result without device identifiers or raw DNS data. <a href="../../coverage/#receipt">Try a fictional sample receipt</a>.</p>
                     <aside class="guide-note" id="xfinity-test" aria-label="Preview 4 test result">
                         <p><strong>Preview 4 test result.</strong> A physical Android phone on Xfinity Wi-Fi passed both tests using an existing local AdGuard Home resolver. The separate test profile displayed <strong>Normal DNS verified</strong>. <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.4">Read the Preview 4 verification notes</a></p>
-                        <p>The phone test above was performed with Preview 4. Preview 6 has yet to be tested on a second physical device.</p>
                     </aside>
                 </section>
                 <section id="restore-dns">

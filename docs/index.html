@@ -28,7 +28,7 @@
     <header class="masthead">
         <div class="frame masthead-inner">
             <a class="wordmark" href="./">
-                <img src="assets/icarus-mark.png" width="32" height="32" alt="">
+                <img class="wordmark-plane" src="assets/paper-plane-wordmark.png" width="96" height="32" alt="">
                 <span>Icarus Sky</span>
             </a>
             <nav aria-label="Main navigation">
@@ -79,7 +79,7 @@
             <div>
                 <p>Icarus Sky helps you go from spotting a new device to checking what you can see about it. With AdGuard Home set up, two guided tests show whether the device can reach AdGuard Home and whether a lookup gets there using the device’s usual DNS settings.</p>
                 <p>Save the result and the time of the test as a <strong>Coverage receipt</strong>. You can share it when you need help because it leaves out device addresses and DNS history.</p>
-                <p>In the <a href="demo/">browser demo</a>, follow that workflow with fictional devices and pick a sample packet to see the addresses and protocol it records.</p>
+                <p>Follow that workflow with fictional devices in the browser demo. <a href="demo/#sample-packets">Open the packet exercise</a> to learn what a packet shows as a Fire TV Stick opens an app.</p>
                 <a class="utility-link" href="coverage/#receipt">See a sample test report <span aria-hidden="true">↗</span></a>
             </div>
         </section>
@@ -240,25 +240,23 @@
         <section class="release" id="download" aria-labelledby="download-heading">
             <div class="frame release-inner">
                 <div class="release-copy">
-                    <p class="eyebrow">Free Preview 6 · Windows 11 x64</p>
+                    <p class="eyebrow">Free setup preview 7 · Windows 11 x64</p>
                     <h2 id="download-heading">Download Icarus Sky for Windows</h2>
-                    <p class="release-description">Download the Windows app to monitor your own home Wi-Fi or try the desktop Learning Lab. You can use it with any internet provider.</p>
+                    <p class="release-description">Download one setup ZIP to install Icarus Sky. Try the desktop Learning Lab or monitor your home Wi-Fi with any internet provider.</p>
                     <div class="actions">
-                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.6/Icarus-Sky-Preview6-Windows.zip">Download Windows ZIP <span aria-hidden="true">↓</span></a>
-                        <a class="utility-link" href="#verify">Verify the ZIP <span aria-hidden="true">↓</span></a>
+                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.7/Icarus-Sky-Windows-Setup.zip">Download free Windows setup <span aria-hidden="true">↓</span></a>
                     </div>
-                    <p class="release-artifact">v0.1.0-preview.6 · 3.4 MB <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.6">Release notes <span aria-hidden="true">↗</span></a></p>
+                    <p class="release-artifact">18.7 MB <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.7">Release notes <span aria-hidden="true">↗</span></a></p>
                 </div>
                 <div class="requirements">
                     <h3>Windows requirements</h3>
                     <ul>
                         <li>Windows 11 x64</li>
-                        <li>64-bit Python 3.11 or newer with Tcl/Tk</li>
-                        <li>Windows PowerShell 5.1 for live monitoring</li>
+                        <li>Setup includes the Python components the app needs.</li>
+                        <li>Live monitoring uses Windows PowerShell 5.1, included with Windows 11.</li>
                         <li>Microsoft’s WebView2 Runtime displays the dashboard inside the app. You can keep Google Chrome as your default browser. If the runtime is unavailable, the app can use its built-in Windows dashboard.</li>
                     </ul>
                     <p><a class="utility-link" href="guides/windows/">Full Windows setup guide <span aria-hidden="true">↗</span></a></p>
-                    <p><a class="utility-link" href="#guided-setup">Get guided setup <span aria-hidden="true">↓</span></a></p>
                     <p><a class="utility-link" href="#pro">Explore Icarus Pro <span aria-hidden="true">↓</span></a></p>
                 </div>
             </div>
@@ -270,9 +268,9 @@
                 <p>After downloading the Windows app, use Demo mode to explore its dashboard and Learning Lab with fictional data.</p>
             </div>
             <ol class="steps">
-                <li><h3>Check the download</h3><p>Follow <a href="#verify">Verify your download</a> to check that your ZIP matches the file published on GitHub.</p></li>
-                <li><h3>Extract all files</h3><p>Right-click the ZIP and choose <strong>Extract All</strong>. Open the new <code>IcarusSky</code> folder and keep its files together.</p></li>
-                <li><h3>Start Demo mode</h3><p>Double-click <code>Start-Demo.cmd</code>. Select <strong>Network</strong> to see sample devices or <strong>Learning Lab</strong> to try an exercise.</p></li>
+                <li><h3>Extract the ZIP</h3><p>In File Explorer, right-click the downloaded ZIP and select <strong>Extract All</strong>. Open the folder Windows creates.</p></li>
+                <li><h3>Run setup</h3><p>Open <strong>Install Icarus Sky.exe</strong>, choose a setup language, and follow the prompts. Setup takes care of the app files.</p></li>
+                <li><h3>Open Demo</h3><p>On the final screen, choose to open Demo. Select <strong>Network</strong> to see sample devices or <strong>Learning Lab</strong> to try an exercise.</p></li>
             </ol>
             <div class="actions">
                 <a class="utility-link" href="guides/windows/#test-feedback">Share Windows test results <span aria-hidden="true">↗</span></a>
@@ -281,16 +279,16 @@
 
         <section class="verification frame" id="verify" aria-labelledby="verify-heading">
             <div class="verification-copy">
-                <h2 id="verify-heading">Verify your download</h2>
-                <p>The Windows preview is unsigned. You can check the download against the checksum in the signed release tag. A checksum is a code calculated from the contents of a file.</p>
+                <h2 id="verify-heading">Optional download check</h2>
+                <p>You can compare the ZIP’s checksum with a value in the signed GitHub tag. A checksum is a code calculated from the contents of a file. The Windows installer is unsigned.</p>
                 <div class="actions">
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.6/Icarus-Sky-Preview6-Windows.sha256">SHA-256 checksum file</a>
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 6 under Tags</a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.7/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum file</a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 7 under Tags</a>
                 </div>
             </div>
             <div class="verification-steps">
                 <p>Open the folder containing the ZIP in File Explorer. Open PowerShell in that folder and paste this command. The <a href="guides/windows/">Windows setup guide</a> shows each click.</p>
-                <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview6-Windows.zip -Algorithm SHA256).Hash</code></pre>
+                <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash</code></pre>
                 <p>Extract the ZIP when the result matches both the checksum file and the tag’s <strong>Windows ZIP SHA-256</strong> value. Letter case can differ.</p>
             </div>
         </section>
@@ -315,7 +313,7 @@
                     <p class="setup-label">Interactive checker</p>
                     <h3><a href="coverage/">What can I monitor? <span aria-hidden="true">↗</span></a></h3>
                     <p>Compare what Windows, Live DNS, and Docker can show for the setup you select.</p>
-                    <p>In Preview 6, use <strong>Coverage receipt</strong> to save which DNS test passed and when. <a href="coverage/#receipt">See a sample result <span aria-hidden="true">↗</span></a></p>
+                    <p>Use <strong>Coverage receipt</strong> to save which DNS test passed and when. <a href="coverage/#receipt">See a sample result <span aria-hidden="true">↗</span></a></p>
                 </article>
             </div>
         </section>
@@ -345,35 +343,32 @@
             </div>
         </section>
 
-        <section class="verification frame" id="guided-setup" aria-labelledby="guided-setup-heading">
+        <section class="verification frame" aria-labelledby="try-before-install">
             <div class="verification-copy">
-                <h2 id="guided-setup-heading">Guided Setup</h2>
-                <p><strong>$39 USD one time</strong> for a 60-minute session on one Windows 11 PC.</p>
-                <p>If AdGuard Home is already running on your network, the session can also check whether one other device you own sends its DNS requests there. Payment is available after we approve your request.</p>
+                <h2 id="try-before-install">Try it before you install</h2>
+                <p>The free browser demo walks you through adding a device, generating a sample DNS request, and inspecting a packet. It runs with fictional data, so you can get comfortable with the steps before checking your own Wi-Fi.</p>
                 <div class="actions">
-                    <a class="utility-link" href="https://payhip.com/b/1E5kx">Request Guided Setup on Payhip <span aria-hidden="true">↗</span></a>
+                    <a class="utility-link" href="demo/">Start the free walkthrough <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <div class="verification-steps" id="pro">
                 <h3>Icarus Pro for Windows</h3>
                 <p>Available from C4 Industries for <strong>$19.99 USD one time</strong>.</p>
-                <p>Keep a record when you change a DNS setting or troubleshoot a connection. Pro gives you two tools for comparing the evidence and sharing the result.</p>
+                <p>Find out what you can verify after changing a router or DNS setting. Pro brings device tests, packet comparisons, and shareable reports together in one Windows app.</p>
                 <div class="actions">
                     <a class="button button-warm" href="https://payhip.com/b/ZkY5D">Buy Icarus Pro on Payhip <span aria-hidden="true">↗</span></a>
                     <a class="utility-link" href="guides/windows/#pro-setup">Set up Icarus Pro <span aria-hidden="true">↗</span></a>
                 </div>
                 <p><strong>DNS Receipt Comparison.</strong> Put two saved Icarus Sky DNS results side by side. See whether the test outcome changed and when each lookup was recorded.</p>
                 <p><strong>Investigation Reports.</strong> Summarize what Icarus Sky recorded on the PC over 24 hours, 7 days, or 30 days. Share a report with event types and counts.</p>
-                <p>The setup guide covers ZIP verification, activation with your Payhip code, and starting Live mode.</p>
-                <aside class="pro-feature-preview" aria-labelledby="pro-preview-heading">
-                    <p class="eyebrow">Upcoming Pro features</p>
-                    <h4 id="pro-preview-heading">Did your network change help?</h4>
-                    <p><strong>Review a network change.</strong> Compare earlier and later DNS evidence for a device you tested. See whether the latest lookup confirmed the device’s usual DNS route and what to check next.</p>
-                    <p><strong>Capture Comparison.</strong> See new, missing, and changed traffic groups across two saved packet captures, then compare their packet and byte counts.</p>
-                    <p>Add optional packet counts to the report in the same window while keeping addresses and query history private.</p>
-                    <p>These tools are in Windows preview testing. The Payhip download includes DNS Receipt Comparison and Investigation Reports.</p>
+                <aside class="pro-feature-preview" aria-labelledby="pro-change-heading">
+                    <h4 id="pro-change-heading">Did your network change help?</h4>
+                    <p><strong>Review a network change.</strong> Test the same device before and after a change. See whether its usual DNS lookup reached AdGuard Home and what to test next.</p>
+                    <p><strong>Packet Viewer and Capture Comparison.</strong> A packet is a small piece of data sent across a network. Open a saved capture to inspect addresses, protocols, and sizes. Compare two captures to see which traffic groups appeared, disappeared, or changed in size or count.</p>
+                    <p>Add optional packet counts to your change report and share it without device addresses or raw DNS history. <a href="demo/#sample-packets">Learn about packets in the browser</a>.</p>
                     <a class="utility-link" href="demo/#pro-change-example">Try a fictional Pro example <span aria-hidden="true">↗</span></a>
                 </aside>
+                <p>Extract the setup ZIP from Payhip and double-click <strong>Install Icarus Pro.exe</strong>. Choose your setup language and open Demo to try the features. Activate with the code from your Payhip receipt.</p>
                 <p><strong>Free Icarus Sky</strong> includes Windows monitoring, Demo mode, Learning Lab PDF reports, and individual Live DNS coverage receipts.</p>
             </div>
         </section>

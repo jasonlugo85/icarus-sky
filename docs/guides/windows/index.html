@@ -21,7 +21,7 @@
     <header class="masthead">
         <div class="frame masthead-inner">
             <a class="wordmark" href="../../">
-                <img src="../../favicon.ico" width="32" height="32" alt="">
+                <img class="wordmark-plane" src="../../assets/paper-plane-wordmark.png" width="96" height="32" alt="">
                 <span>Icarus Sky</span>
             </a>
             <nav aria-label="Main navigation">
@@ -34,13 +34,13 @@
 
     <main class="guide-page frame" id="main-content" tabindex="-1">
         <div class="guide-intro">
-            <p class="eyebrow">Windows 11 x64 · Preview 6</p>
+            <p class="eyebrow">Windows 11 x64 · Setup preview 7</p>
             <h1>Set up Icarus Sky on Windows</h1>
-            <p>Try the browser demo in Google Chrome or Microsoft Edge. To monitor your own home Wi-Fi, check the Windows download, try the app with sample data, then tell Icarus Sky which network to monitor.</p>
+            <p>Download one setup ZIP, extract it, and open the installer. The setup wizard installs the app and creates Start menu shortcuts. You can also try the browser demo in Google Chrome or Microsoft Edge without installing anything.</p>
             <div class="guide-actions">
-                <a class="button button-warm" href="../../#download">Get the Windows ZIP <span aria-hidden="true">↓</span></a>
+                <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.7/Icarus-Sky-Windows-Setup.zip">Download free Windows setup <span aria-hidden="true">↓</span></a>
                 <a class="utility-link" href="../../demo/">Try the browser demo <span aria-hidden="true">↗</span></a>
-                <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.6">Preview 6 release notes <span aria-hidden="true">↗</span></a>
+                <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.7">Preview 7 release notes <span aria-hidden="true">↗</span></a>
             </div>
         </div>
 
@@ -49,9 +49,9 @@
                 <p>On this page</p>
                 <ul>
                     <li><a href="#requirements">Check requirements</a></li>
-                    <li><a href="#verify">Verify the download</a></li>
+                    <li><a href="#start-demo">Install Icarus Sky and open Demo</a></li>
+                    <li><a href="#verify">Optional download check</a></li>
                     <li><a href="#pro-setup">Set up Icarus Pro</a></li>
-                    <li><a href="#start-demo">Start Demo mode</a></li>
                     <li><a href="#test-feedback">Share test results</a></li>
                     <li><a href="#live">Start live monitoring</a></li>
                     <li><a href="#preflight">Troubleshoot startup</a></li>
@@ -64,51 +64,55 @@
                 <section id="requirements" aria-labelledby="requirements-heading">
                     <h2 id="requirements-heading">Check requirements</h2>
                     <ul>
-                        <li><strong>Demo and live</strong> require Windows 11 x64 (for 64-bit Intel or AMD PCs) and 64-bit Python 3.11 or later. Include the Tcl/Tk option in the Python installer so the app can open its Windows interface.</li>
-                        <li><strong>Live monitoring</strong> also uses Windows PowerShell 5.1. Demo can run without PowerShell.</li>
+                        <li><strong>Both editions</strong> run on Windows 11 x64, for 64-bit Intel or AMD PCs. The setup wizard includes the Python components needed to run the app.</li>
+                        <li><strong>Live monitoring</strong> also uses Windows PowerShell 5.1, included with Windows 11.</li>
                         <li><strong>The Windows dashboard</strong> uses Microsoft’s WebView2 Runtime to display the dashboard inside Icarus Sky. You can keep Google Chrome as your default browser. If WebView2 is unavailable, Icarus Sky can open its built-in Windows dashboard. <a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution">About WebView2</a></li>
                     </ul>
                 </section>
 
-                <section id="verify" aria-labelledby="verify-heading">
-                    <h2 id="verify-heading">Verify the download</h2>
+                <section id="start-demo" aria-labelledby="demo-heading">
+                    <h2 id="demo-heading">Install Icarus Sky and open Demo</h2>
                     <ol>
-                        <li>Download <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.6/Icarus-Sky-Preview6-Windows.zip">Icarus-Sky-Preview6-Windows.zip</a> (3.4 MB) and its <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.6/Icarus-Sky-Preview6-Windows.sha256">SHA-256 checksum file</a> from the release.</li>
+                        <li>In File Explorer, right-click <strong>Icarus-Sky-Windows-Setup.zip</strong> and choose <strong>Extract All</strong>. Open the folder Windows creates and double-click <strong>Install Icarus Sky.exe</strong>.</li>
+                        <li>Choose a language and follow the setup prompts. Setup is available in English, Spanish, French, German, Brazilian Portuguese, and Japanese. Icarus Sky itself opens in English.</li>
+                        <li>On the last screen, leave <strong>Open the demo when I finish</strong> selected and click <strong>Finish</strong>. Use <strong>Network</strong> to explore sample devices or <strong>Learning Lab</strong> to try an exercise. Demo mode uses fictional records and disables system changes.</li>
+                    </ol>
+                </section>
+
+                <section id="verify" aria-labelledby="verify-heading">
+                    <h2 id="verify-heading">Optional download check</h2>
+                    <ol>
+                        <li>Save the <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.7/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum file</a> alongside the setup ZIP.</li>
                         <li>Open the folder with the ZIP in File Explorer. Click the address bar, type <code>powershell</code>, and press <kbd>Enter</kbd>. Paste the command below into the PowerShell window and press <kbd>Enter</kbd>.</li>
                     </ol>
-                    <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview6-Windows.zip -Algorithm SHA256).Hash</code></pre>
-                    <p>The command displays a long set of letters and numbers called a checksum. It should match both the downloaded checksum file and the <strong>Windows ZIP SHA-256</strong> value in the verified <code>v0.1.0-preview.6</code> tag. The Windows package itself is unsigned. <a href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 6 under Tags</a></p>
+                    <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash</code></pre>
+                    <p>The command displays a series of letters and numbers called a checksum. It should match both the downloaded checksum file and the <strong>Windows ZIP SHA-256</strong> value in the verified <code>v0.1.0-preview.7</code> tag. <a href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 7 under Tags</a></p>
                 </section>
 
                 <section id="pro-setup" aria-labelledby="pro-setup-heading">
                     <h2 id="pro-setup-heading">Set up Icarus Pro</h2>
-                    <p>After buying Icarus Pro, download <code>Icarus-Pro-Activation-Review-Windows.zip</code> and <code>Icarus-Pro-Activation-Review-Windows.sha256</code> from Payhip. Keep the activation code from the download page and your Payhip receipt. Check the <a href="#requirements">Windows requirements</a> before opening the app.</p>
+                    <p>Download <strong>Icarus-Pro-Windows-Setup.zip</strong> from Payhip on your Windows 11 x64 PC. Keep the activation code on your download page and the link in your Payhip receipt. The installer includes the Python runtime.</p>
 
-                    <h3>Verify the paid ZIP</h3>
-                    <p>Save both files in the same folder and open it in File Explorer. Click the address bar, type <code>powershell</code>, and press <kbd>Enter</kbd>. Run the lines below one at a time. The first prints the ZIP’s checksum and the second prints the expected checksum in the same window.</p>
-                    <pre><code>(Get-FileHash -LiteralPath .\Icarus-Pro-Activation-Review-Windows.zip -Algorithm SHA256).Hash
-Get-Content -LiteralPath .\Icarus-Pro-Activation-Review-Windows.sha256</code></pre>
-                    <p>Compare the first result with the letters and numbers at the start of the second result. If the values match, right-click the ZIP and choose <strong>Extract All</strong>. Keep all the extracted files together.</p>
+                    <details class="guide-note">
+                        <summary>Verify the setup ZIP</summary>
+                        <p>Download its <code>Icarus-Pro-Windows-Setup.sha256</code> file from Payhip and save the two files in the same folder. In File Explorer, click that folder’s address bar, type <code>powershell</code>, and press <kbd>Enter</kbd>. Run each line below. The first result should match the code at the start of the second.</p>
+                        <pre><code>(Get-FileHash -LiteralPath .\Icarus-Pro-Windows-Setup.zip -Algorithm SHA256).Hash
+Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup.sha256</code></pre>
+                        <p>The setup file is unsigned. Windows can show a publisher warning based on its reputation and your device’s policy. <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft’s SmartScreen guide</a></p>
+                    </details>
 
-                    <h3>Activate in Demo, then open Live mode</h3>
+                    <h3>Install, then open Demo</h3>
                     <ol>
-                        <li>Open the extracted <code>IcarusSky</code> folder and double-click <code>Start-IcarusPro.cmd</code>. It opens Demo with sample data and uses your separate Pro settings.</li>
+                        <li>In File Explorer, right-click the setup ZIP and choose <strong>Extract All</strong>. Open the extracted folder and double-click <strong>Install Icarus Pro.exe</strong>.</li>
+                        <li>Choose a language and click through the setup screens. Setup is available in English, Spanish, French, German, Brazilian Portuguese, and Japanese. Icarus Pro itself opens in English.</li>
+                        <li>On the last screen, leave <strong>Open the demo when I finish</strong> selected and click <strong>Finish</strong>. Try <strong>Security tools → Review a change</strong> or <strong>Compare captures</strong> with sample data.</li>
                         <li>Choose <strong>License</strong> on the dashboard. Paste your Payhip activation code, select <strong>Activate</strong>, and confirm the status reads <strong>Activated</strong>.</li>
-                        <li>Close the Demo window before running <code>Start-IcarusSky.cmd</code> from this same paid folder. Both launchers use the same Pro profile by default, so activation carries into Live mode.</li>
+                        <li>To monitor your own network, close Demo and open <strong>Icarus Pro (Setup Preview)</strong> from the Windows Start menu. Both shortcuts use the Pro profile, so activation carries over.</li>
                     </ol>
-                    <p>Pro uses a separate profile from free Icarus Sky. Follow <a href="#live">Start live monitoring</a> to enroll your Wi-Fi in the Pro profile. For a startup issue, follow <a href="#preflight">Troubleshoot startup</a> from the paid folder.</p>
+                    <p>Follow <a href="#live">Start live monitoring</a> to enroll your Wi-Fi in Pro.</p>
                     <div class="guide-note">
                         <p><strong>Recover your activation code.</strong> Open the download link in your Payhip receipt to find your code. When contacting support, share the step that failed and keep your activation code private.</p>
                     </div>
-                </section>
-
-                <section id="start-demo" aria-labelledby="demo-heading">
-                    <h2 id="demo-heading">Start Demo mode</h2>
-                    <ol>
-                        <li>Once the three checksum values match, right-click the ZIP and choose <strong>Extract All</strong>. Keep the extracted files together.</li>
-                        <li>Open the extracted <code>IcarusSky</code> folder and double-click <code>Start-Demo.cmd</code>.</li>
-                        <li>Review sample findings on the dashboard, explore the <strong>Network</strong> views, or try a <strong>Learning Lab</strong> exercise. Demo mode uses fictional records and disables system changes.</li>
-                    </ol>
                 </section>
 
                 <section id="test-feedback" aria-labelledby="test-feedback-heading">
@@ -123,7 +127,7 @@ Get-Content -LiteralPath .\Icarus-Pro-Activation-Review-Windows.sha256</code></p
                 <section id="live" aria-labelledby="live-heading">
                     <h2 id="live-heading">Start live monitoring</h2>
                     <ol>
-                        <li>Double-click <code>Start-IcarusSky.cmd</code>. In <strong>Overview</strong>, choose <strong>Set home Wi-Fi</strong> and type the Wi-Fi name as it appears in Windows. Choose <strong>Refresh</strong> if the displayed connection is out of date.</li>
+                        <li>Close Demo and open <strong>Icarus Sky (Setup Preview)</strong> or <strong>Icarus Pro (Setup Preview)</strong> from the Windows Start menu. In <strong>Overview</strong>, choose <strong>Set home Wi-Fi</strong> and type the Wi-Fi name as it appears in Windows. Choose <strong>Refresh</strong> if the displayed connection is out of date.</li>
                         <li>Choose <strong>Set home Wi-Fi</strong> again. Compare the displayed details with your home network before approving them. Icarus Sky saves these details so it can flag changes later.</li>
                         <li>Open <strong>Sensor health</strong> to see which checks are reporting and when each last succeeded. <a href="../../coverage/">See what each sensor can observe</a>.</li>
                     </ol>
@@ -131,12 +135,16 @@ Get-Content -LiteralPath .\Icarus-Pro-Activation-Review-Windows.sha256</code></p
 
                 <section id="preflight" aria-labelledby="preflight-heading">
                     <h2 id="preflight-heading">Troubleshoot startup</h2>
-                    <p>Open PowerShell in the extracted <code>IcarusSky</code> folder. Run the command for the mode you want to check.</p>
-                    <pre><code>.\Start-Demo.cmd --preflight
+                    <p>Open the installer from the folder created by <strong>Extract All</strong>. The setup file is unsigned, so Windows may show a publisher warning. If setup cannot run on your PC, use <a href="#test-feedback">the feedback form</a> and include the message Windows shows. <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft’s SmartScreen guide</a></p>
+                    <details class="guide-note">
+                        <summary>Troubleshoot a previous manual ZIP</summary>
+                        <p>The older ZIP requires 64-bit Python 3.11 or later with Tkinter. Open PowerShell in its extracted <code>IcarusSky</code> folder and run the startup check for the mode you want to use.</p>
+                        <pre><code>.\Start-Demo.cmd --preflight
 .\Start-IcarusSky.cmd --preflight</code></pre>
-                    <p>The startup check tells you whether Python, Tkinter, Windows PowerShell 5.1, and WebView2 are available. It leaves live monitoring off. If Windows blocks a verified script under its execution policy, see the extracted <code>README.md</code> for the archive-unblocking steps. Keep the existing execution policy in place.</p>
+                        <p>The check reports whether Python, Tkinter, Windows PowerShell 5.1, and WebView2 are available. For the previous Pro ZIP, <code>Start-IcarusPro.cmd</code> opens Demo.</p>
+                    </details>
                     <div class="guide-note">
-                        <p>For one-on-one help with a Windows 11 PC, <a href="https://payhip.com/b/1E5kx">request a 60-minute Guided Setup session on Payhip</a> for $39 USD. Checkout opens after request approval.</p>
+                        <p>Try the free <a href="../../demo/">browser walkthrough</a> to learn how the dashboard works while you check your Windows setup.</p>
                     </div>
                 </section>
 

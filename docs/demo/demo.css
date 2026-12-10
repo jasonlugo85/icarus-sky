@@ -306,7 +306,18 @@
 
 .demo-packets { margin-top: 1.35rem; padding-top: .9rem; border-top: 1px solid var(--console-line); }
 .demo-packets h3 { font: 740 1.2rem/1.2 var(--body); }
+.demo-packets h4 { margin: .85rem 0 .35rem; font: 680 .97rem/1.3 var(--body); }
 .demo-packets p { max-width: 70ch; margin-block: .38rem .65rem; color: var(--console-muted); font-size: .88rem; }
+.demo-packet-basics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .55rem 1.1rem;
+    margin-block: .65rem;
+    padding: .55rem 0;
+    border-block: 1px solid var(--console-line);
+}
+.demo-packet-basics dt { color: var(--console-teal); font-weight: 700; }
+.demo-packet-basics dd { color: var(--console-muted); font-size: .88rem; }
 .demo-packet-table { table-layout: fixed; }
 .demo-packet-table :is(th,td):first-child { width: 34%; }
 .demo-packet-table :is(th,td):nth-child(2) { width: 43%; }

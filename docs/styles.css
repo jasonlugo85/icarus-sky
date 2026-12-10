@@ -111,7 +111,11 @@ main:focus { outline: none; }
     text-decoration: none;
 }
 
-.wordmark img { flex: none; width: 2rem; }
+.wordmark-plane {
+    flex: none;
+    width: clamp(3.55rem, 7vw, 5.7rem);
+    height: auto;
+}
 
 nav, .footer-links {
     display: flex;
@@ -755,7 +759,6 @@ nav .nav-download {
     nav .nav-download { padding-inline: .55rem; }
     .masthead-inner { padding-block: .28rem; }
     .wordmark { gap: .42rem; font-size: 1.03rem; }
-    .wordmark img { width: 1.53rem; }
     .hero .actions { gap: .35rem .75rem; }
     .hero .button, .hero-tour { font-size: .84rem; }
     .hero .button { padding-inline: .75rem; }
