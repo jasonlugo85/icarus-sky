@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Set up Icarus Sky on Windows 11</title>
-    <meta name="description" content="Verify the Icarus Sky Windows ZIP, run Demo mode, and troubleshoot startup before enrolling your home Wi-Fi.">
+    <meta name="description" content="Check the Icarus Sky Windows download, try Demo mode with sample data, and set up monitoring on your home Wi-Fi.">
     <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/guides/windows/">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Icarus Sky">
     <meta property="og:title" content="Set up Icarus Sky on Windows 11">
-    <meta property="og:description" content="Verify the Windows ZIP, open Demo mode, and check the prerequisites for live monitoring.">
+    <meta property="og:description" content="Check the Windows download, open Demo mode, and find out what your PC needs for live monitoring.">
     <meta property="og:url" content="https://jasonlugo85.github.io/icarus-sky/guides/windows/">
     <meta name="theme-color" content="#142823">
     <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -36,7 +36,7 @@
         <div class="guide-intro">
             <p class="eyebrow">Windows 11 x64 · Preview 6</p>
             <h1>Set up Icarus Sky on Windows</h1>
-            <p>Verify the download and open Demo mode with fictional records. When you’re ready, enroll the home Wi-Fi you manage.</p>
+            <p>Try the browser demo first if you want to see how Icarus Sky works. To monitor your own home Wi-Fi, check the Windows download, try the app with sample data, then tell Icarus Sky which network to monitor.</p>
             <div class="guide-actions">
                 <a class="button button-warm" href="../../#download">Get the Windows ZIP <span aria-hidden="true">↓</span></a>
                 <a class="utility-link" href="../../demo/">Try the browser demo <span aria-hidden="true">↗</span></a>
@@ -63,9 +63,9 @@
                 <section id="requirements" aria-labelledby="requirements-heading">
                     <h2 id="requirements-heading">Check requirements</h2>
                     <ul>
-                        <li><strong>Demo and live</strong> use Windows 11 x64 and 64-bit Python 3.11 or later with Tcl/Tk enabled.</li>
+                        <li><strong>Demo and live</strong> require Windows 11 x64 (for 64-bit Intel or AMD PCs) and 64-bit Python 3.11 or later. Include the Tcl/Tk option in the Python installer so the app can open its Windows interface.</li>
                         <li><strong>Live monitoring</strong> also uses Windows PowerShell 5.1. Demo can run without PowerShell.</li>
-                        <li><strong>The embedded dashboard</strong> uses Microsoft Edge WebView2. Icarus Sky can open its native dashboard when WebView2 is unavailable.</li>
+                        <li><strong>The embedded dashboard</strong> uses Microsoft Edge WebView2 to display its web interface inside the app. If WebView2 is unavailable, Icarus Sky can open its built-in Windows dashboard.</li>
                     </ul>
                 </section>
 
@@ -73,10 +73,10 @@
                     <h2 id="verify-heading">Verify the download</h2>
                     <ol>
                         <li>Download <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.6/Icarus-Sky-Preview6-Windows.zip">Icarus-Sky-Preview6-Windows.zip</a> (3.4 MB) and its <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.6/Icarus-Sky-Preview6-Windows.sha256">SHA-256 checksum file</a> from the release.</li>
-                        <li>Open PowerShell in the folder with the ZIP and run the following command.</li>
+                        <li>Open the folder with the ZIP in File Explorer. Click the address bar, type <code>powershell</code>, and press <kbd>Enter</kbd>. Paste the command below into the PowerShell window and press <kbd>Enter</kbd>.</li>
                     </ol>
                     <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview6-Windows.zip -Algorithm SHA256).Hash</code></pre>
-                    <p>Compare the output with the checksum file and the <strong>Windows ZIP SHA-256</strong> value in the verified <code>v0.1.0-preview.6</code> tag. The Windows package itself is unsigned. <a href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 6 under Tags</a></p>
+                    <p>The command displays a long set of letters and numbers called a checksum. It should match both the downloaded checksum file and the <strong>Windows ZIP SHA-256</strong> value in the verified <code>v0.1.0-preview.6</code> tag. The Windows package itself is unsigned. <a href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 6 under Tags</a></p>
                 </section>
 
                 <section id="pro-setup" aria-labelledby="pro-setup-heading">
@@ -84,14 +84,14 @@
                     <p>After buying Icarus Pro, download <code>Icarus-Pro-Activation-Review-Windows.zip</code> and <code>Icarus-Pro-Activation-Review-Windows.sha256</code> from Payhip. Keep the activation code from the download page and your Payhip receipt. Check the <a href="#requirements">Windows requirements</a> before opening the app.</p>
 
                     <h3>Verify the paid ZIP</h3>
-                    <p>Save both files in the same folder and open PowerShell there. Run these commands to calculate the ZIP’s SHA-256 hash and display the expected value.</p>
+                    <p>Save both files in the same folder and open it in File Explorer. Click the address bar, type <code>powershell</code>, and press <kbd>Enter</kbd>. Run the lines below one at a time. The first prints the ZIP’s checksum and the second prints the expected checksum in the same window.</p>
                     <pre><code>(Get-FileHash -LiteralPath .\Icarus-Pro-Activation-Review-Windows.zip -Algorithm SHA256).Hash
 Get-Content -LiteralPath .\Icarus-Pro-Activation-Review-Windows.sha256</code></pre>
-                    <p>Compare the calculated hash with the first value in the checksum file. If the values match, right-click the ZIP and choose <strong>Extract All</strong>. Keep all the extracted files together.</p>
+                    <p>Compare the first result with the letters and numbers at the start of the second result. If the values match, right-click the ZIP and choose <strong>Extract All</strong>. Keep all the extracted files together.</p>
 
                     <h3>Activate in Demo, then open Live mode</h3>
                     <ol>
-                        <li>Open the extracted <code>IcarusSky</code> folder and run <code>Start-IcarusPro.cmd</code>. It opens Demo in your Pro profile.</li>
+                        <li>Open the extracted <code>IcarusSky</code> folder and double-click <code>Start-IcarusPro.cmd</code>. It opens Demo with sample data and uses your separate Pro settings.</li>
                         <li>Choose <strong>License</strong> on the dashboard. Paste your Payhip activation code, select <strong>Activate</strong>, and confirm the status reads <strong>Activated</strong>.</li>
                         <li>Close the Demo window before running <code>Start-IcarusSky.cmd</code> from this same paid folder. Both launchers use the same Pro profile by default, so activation carries into Live mode.</li>
                     </ol>
@@ -104,7 +104,7 @@ Get-Content -LiteralPath .\Icarus-Pro-Activation-Review-Windows.sha256</code></p
                 <section id="start-demo" aria-labelledby="demo-heading">
                     <h2 id="demo-heading">Start Demo mode</h2>
                     <ol>
-                        <li>Once all three hashes match, extract the full ZIP to a local folder and keep its files together.</li>
+                        <li>Once the three checksum values match, right-click the ZIP and choose <strong>Extract All</strong>. Keep the extracted files together.</li>
                         <li>Open the extracted <code>IcarusSky</code> folder and double-click <code>Start-Demo.cmd</code>.</li>
                         <li>Review sample findings on the dashboard, explore the <strong>Network</strong> views, or try a <strong>Learning Lab</strong> exercise. Demo mode uses fictional records and disables system changes.</li>
                     </ol>
@@ -112,7 +112,7 @@ Get-Content -LiteralPath .\Icarus-Pro-Activation-Review-Windows.sha256</code></p
 
                 <section id="test-feedback" aria-labelledby="test-feedback-heading">
                     <h2 id="test-feedback-heading">Share your test results</h2>
-                    <p>Tell us whether the ZIP verified and Demo reached the dashboard. If you got stuck, share the first step that blocked you. The form also accepts an optional Live DNS result from a second device you manage.</p>
+                    <p>Tell us whether the checksum matched and whether Demo opened the dashboard. If you got stuck, tell us the first step you could not finish. You can also share whether Live DNS detected a test request from a second device you manage.</p>
                     <p>Keep Wi-Fi and device names, addresses, DNS history, credentials, personal paths, and full logs out of public feedback. <a href="https://github.com/jasonlugo85/icarus-sky/security/advisories/new">Report a vulnerability privately</a>.</p>
                     <div class="guide-actions">
                         <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/issues/new?template=windows-preview.yml">Share Windows test results <span aria-hidden="true">↗</span></a>
@@ -122,9 +122,9 @@ Get-Content -LiteralPath .\Icarus-Pro-Activation-Review-Windows.sha256</code></p
                 <section id="live" aria-labelledby="live-heading">
                     <h2 id="live-heading">Start live monitoring</h2>
                     <ol>
-                        <li>Run <code>Start-IcarusSky.cmd</code> and choose <strong>Set home Wi-Fi</strong>. Enter the exact network name and refresh if needed.</li>
-                        <li>Choose <strong>Set home Wi-Fi</strong> again to review and approve the baseline. Check the displayed information against the network you manage before approving it.</li>
-                        <li>Open <strong>Sensor health</strong> to see which checks have a current reading and when they last succeeded. <a href="../../coverage/">See what each sensor can observe</a>.</li>
+                        <li>Double-click <code>Start-IcarusSky.cmd</code>. In <strong>Overview</strong>, choose <strong>Set home Wi-Fi</strong> and type the Wi-Fi name as it appears in Windows. Choose <strong>Refresh</strong> if the displayed connection is out of date.</li>
+                        <li>Choose <strong>Set home Wi-Fi</strong> again. Compare the displayed details with your home network before approving them. Icarus Sky saves these details so it can flag changes later.</li>
+                        <li>Open <strong>Sensor health</strong> to see which checks are reporting and when each last succeeded. <a href="../../coverage/">See what each sensor can observe</a>.</li>
                     </ol>
                 </section>
 
@@ -133,7 +133,7 @@ Get-Content -LiteralPath .\Icarus-Pro-Activation-Review-Windows.sha256</code></p
                     <p>Open PowerShell in the extracted <code>IcarusSky</code> folder. Run the command for the mode you want to check.</p>
                     <pre><code>.\Start-Demo.cmd --preflight
 .\Start-IcarusSky.cmd --preflight</code></pre>
-                    <p>Preflight reports Python and Tkinter, Windows PowerShell 5.1, and WebView2 without starting the monitor. If Windows blocks a verified script under its execution policy, see the extracted <code>README.md</code> for the archive-unblocking steps. Keep the existing execution policy in place.</p>
+                    <p>The startup check tells you whether Python, Tkinter, Windows PowerShell 5.1, and WebView2 are available. It leaves live monitoring off. If Windows blocks a verified script under its execution policy, see the extracted <code>README.md</code> for the archive-unblocking steps. Keep the existing execution policy in place.</p>
                     <div class="guide-note">
                         <p>For one-on-one help with a Windows 11 PC, <a href="https://payhip.com/b/1E5kx">request a 60-minute Guided Setup session on Payhip</a> for $39 USD. Checkout opens after request approval.</p>
                     </div>
@@ -141,17 +141,17 @@ Get-Content -LiteralPath .\Icarus-Pro-Activation-Review-Windows.sha256</code></p
 
                 <section id="optional" aria-labelledby="optional-heading">
                     <h2 id="optional-heading">Set up Live DNS or Docker</h2>
-                    <p>In the live app, go to <strong>Network → Live DNS → Set up Live DNS</strong>. Try a local lookup with <strong>Try on this PC</strong>, enroll devices with <strong>Enable for home devices</strong>, or connect an AdGuard Home instance already running on this PC with its query log enabled.</p>
+                    <p>In the live app, go to <strong>Network → Live DNS → Set up Live DNS</strong>. Try a local lookup with <strong>Try on this PC</strong>, use <strong>Enable for home devices</strong> if you want other devices to send their DNS requests to this PC, or connect to an existing AdGuard Home installation on this PC. For an existing installation, turn on its query log so Icarus Sky can read the requests.</p>
                     <div class="guide-note">
                         <p><strong>Windows Firewall.</strong> Dismiss any prompt during the PC-only trial. For home-device DNS, allow <strong>Private networks</strong> only when the prompt identifies <strong>AdGuard Home</strong> and you intend to accept those requests. Cancel prompts for Python or Public networks.</p>
-                        <p>Restore the prior DNS settings on any devices using the app-managed resolver before stopping it or closing Icarus Sky.</p>
+                        <p>If you told a device to use this PC for DNS, switch that device back to its previous DNS settings before closing Icarus Sky or stopping its AdGuard Home service.</p>
                     </div>
                     <p>Select a row under <strong>Live DNS → Device coverage</strong> to review its <strong>Coverage receipt</strong>. Choose <strong>Copy receipt</strong> or <strong>Save text receipt</strong> to share the result without device identifiers or raw DNS data. <a href="../../coverage/#receipt">Try a fictional sample receipt</a>.</p>
-                    <p>The optional dedicated Docker engine uses WSL 2. Follow the package’s <code>engine/README.md</code>, then use <strong>Containment → Dedicated Docker engine → Run isolation check</strong> to verify its managed workload.</p>
+                    <p>The optional dedicated Docker engine uses Windows Subsystem for Linux (WSL 2). Follow the package’s <code>engine/README.md</code>, then use <strong>Containment → Dedicated Docker engine → Run isolation check</strong> to test the container Icarus Sky manages.</p>
                     <p>The Android DNS guide covers testing across providers and includes the Preview 4 test on Xfinity.</p>
                     <div class="guide-actions">
                         <a class="utility-link" href="../android/">Verify Android Live DNS <span aria-hidden="true">↗</span></a>
-                        <a class="utility-link" href="../../coverage/">Review sensor coverage <span aria-hidden="true">↗</span></a>
+                        <a class="utility-link" href="../../coverage/">See what Icarus Sky can monitor <span aria-hidden="true">↗</span></a>
                     </div>
                 </section>
             </article>

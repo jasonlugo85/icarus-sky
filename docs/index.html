@@ -5,7 +5,7 @@
     <meta name="google-site-verification" content="A5kGTjkSfawsHRABWM7r7Bt_nFyuILifRDCjHEVObic">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Icarus Sky | Home Wi-Fi Monitoring for Windows 11</title>
-    <meta name="description" content="See devices your PC has noticed and changes to your home Wi-Fi with Icarus Sky for Windows 11. Try the free browser demo with fictional data.">
+    <meta name="description" content="Icarus Sky lists the devices your Windows 11 computer can see on your home Wi-Fi and highlights new ones. Try the free browser demo with sample data.">
     <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Icarus Sky">
@@ -45,8 +45,8 @@
             <div class="frame hero-inner">
                 <div class="hero-copy">
                     <p class="eyebrow">Home Wi-Fi monitoring for Windows 11</p>
-                    <h1 id="product-title">See changes on<br><em>your home Wi‑Fi.</em></h1>
-                    <p class="hero-description">Icarus Sky is a Windows 11 app that shows devices your PC has noticed and flags changes worth checking. Use it to review a new device or see what changed after replacing your router.</p>
+                    <h1 id="product-title">See devices on<br><em>your home Wi‑Fi.</em></h1>
+                    <p class="hero-description">Icarus Sky is a Windows 11 app for keeping track of your home Wi-Fi. It lists the phones, laptops, and other devices your computer can see and highlights new devices as they show up.</p>
                     <div class="actions">
                         <a class="button button-warm" href="demo/">Try the demo in your browser <span aria-hidden="true">↗</span></a>
                         <a class="utility-link hero-tour" href="#download">Download the free Windows app <span aria-hidden="true">↓</span></a>
@@ -60,6 +60,18 @@
                     </div>
                 </figure>
             </div>
+        </section>
+
+        <section class="getting-started frame" aria-labelledby="principles-heading">
+            <div class="section-heading">
+                <h2 id="principles-heading">What is Icarus Sky?</h2>
+                <p>Say a guest joins your Wi-Fi. You can look for their phone in Icarus Sky and review the new entry. The browser demo lets you try that example using sample data.</p>
+            </div>
+            <ol class="steps" aria-label="Get started with Icarus Sky">
+                <li><h3>Open the browser demo</h3><p>Choose <a href="demo/">Try the demo in your browser</a>. You can start right here without a download, an account, or typing commands.</p></li>
+                <li><h3>Follow the walkthrough</h3><p>Choose <strong>Start walkthrough</strong>. Try the action shown on each screen, then choose <strong>Next</strong> to move on.</p></li>
+                <li><h3>Check your own Wi-Fi</h3><p>If you want to see changes on your own network, <a href="#download">download the free Windows app</a>. This step is optional.</p></li>
+            </ol>
         </section>
 
         <section class="explorer frame" id="product" aria-labelledby="explore-heading" data-feature-showcase>
@@ -90,12 +102,12 @@
                 </figure>
                 <div class="feature-copy">
                     <h3>See what changed on your Wi-Fi</h3>
-                    <p>Check which Wi-Fi network your PC is using and review changes it detected. This is useful when you replace your router or switch networks.</p>
+                    <p>See the Wi-Fi network your PC is connected to and check whether details such as the router address have changed since you saved them.</p>
                     <details class="sample-module sample-finding">
                         <summary>Open a sample finding</summary>
                         <div class="finding-body">
-                            <strong>Gateway changed</strong>
-                            <p>The app saw a different router address. If you replaced your router, check its address before updating the saved connection.</p>
+                            <strong>Router address changed</strong>
+                            <p>If you replaced your router, confirm the new address before saving it in Icarus Sky for future comparisons.</p>
                         </div>
                     </details>
                     <a class="utility-link" href="#start">Try the desktop Demo <span aria-hidden="true">↗</span></a>
@@ -110,8 +122,8 @@
                     </a>
                 </figure>
                 <div class="feature-copy">
-                    <h3>Review devices your PC noticed</h3>
-                    <p>Check whether Windows noticed a phone, tablet, or speaker. If an address looks unfamiliar, compare it with your router’s device list.</p>
+                    <h3>Check the device list</h3>
+                    <p>Look for a phone, tablet, or speaker in the list. If you don’t recognize an entry, compare its address with your router’s device list.</p>
                     <div class="sample-module" data-sample-interaction hidden>
                         <label for="sample-device">Choose a sample device</label>
                         <select id="sample-device" data-sample-device>
@@ -136,8 +148,8 @@
                     </a>
                 </figure>
                 <div class="feature-copy">
-                    <h3>See which domains a device asks for</h3>
-                    <p>DNS helps devices find services by name. AdGuard Home is an optional tool that runs on your Windows PC. Icarus Sky can show the domain names that devices ask AdGuard Home to look up.</p>
+                    <h3>See website and app address requests</h3>
+                    <p>Devices use DNS to look up addresses for names like <code>weather.example</code>. AdGuard Home is an optional tool that runs on your Windows PC. Icarus Sky shows the names in requests that reach AdGuard Home.</p>
                     <div class="sample-module dns-module">
                         <div class="dns-controls" data-dns-interaction hidden>
                             <label for="sample-dns">Show requests from a sample device</label>
@@ -173,9 +185,9 @@
                     </a>
                 </figure>
                 <div class="feature-copy">
-                    <h3>Check how a container is separated</h3>
+                    <h3>Check a container’s network and file access</h3>
                     <p>Docker runs software in an isolated space called a container. Add Docker if you want to run Icarus Sky’s optional container tools. Everyday Wi-Fi monitoring works on its own.</p>
-                    <p>Once those tools are running, use the isolation check to review the network limits and permissions of the container Icarus Sky manages. <a href="https://docs.docker.com/learn/content/what-is-a-container/">Learn how Docker containers work</a>.</p>
+                    <p>The isolation check reads the network and file settings of a container Icarus Sky manages. It also runs a test to check whether the isolated container can reach a network outside itself. <a href="https://docs.docker.com/learn/content/what-is-a-container/">Learn how Docker containers work</a>.</p>
                 </div>
             </section>
 
@@ -188,27 +200,16 @@
                 </figure>
                 <div class="feature-copy">
                     <h3>Practice in the Learning Lab</h3>
-                    <p>Practice reviewing security settings with fictional records. For example, change a sample setting, check what improved, and save the results to a PDF in the Windows app.</p>
+                    <p>Try security exercises with made-up data. You can review a sample setting, record your answer, and save your results as a PDF from the Windows app.</p>
                     <a class="utility-link" href="#start">Open the desktop Demo to try an exercise <span aria-hidden="true">↗</span></a>
                 </div>
             </section>
         </section>
 
-        <section class="principles" aria-labelledby="principles-heading">
-            <div class="frame principles-inner">
-                <h2 id="principles-heading">Choose where<br><em>to start.</em></h2>
-                <dl>
-                    <div><dt>Free browser demo</dt><dd>Try reviewing a new device, filtering sample domain requests, or checking a fictional Docker result on this site.</dd></div>
-                    <div><dt>Free Windows app</dt><dd>Use Live mode on the Wi-Fi you manage, or open the Windows app in Demo mode for the Learning Lab exercises.</dd></div>
-                    <div><dt>Icarus Pro</dt><dd>Compare saved DNS results before and after a change, or turn recorded findings into a report you can share.</dd></div>
-                </dl>
-            </div>
-        </section>
-
         <section class="verification frame" id="tools-explained" aria-labelledby="tools-explained-heading">
             <div class="verification-copy">
                 <h2 id="tools-explained-heading">AdGuard Home and Docker</h2>
-                <p>Both tools are optional. Start with basic Wi-Fi monitoring if you want to see the devices your Windows PC has noticed and check for changes.</p>
+                    <p>Open the Windows app to see devices and changes to your Wi-Fi. Add either tool below only if you want the extra features it provides.</p>
             </div>
             <div class="verification-steps">
                 <article class="sample-module">
@@ -220,7 +221,7 @@
                 <article class="sample-module">
                     <h3>What is Docker?</h3>
                     <p>Docker runs software in containers. A container gives a program a separate place to run with the files it needs. Its settings control which files and network connections the program can use.</p>
-                    <p>Icarus Sky’s optional Docker tools can check the permissions and network access of a container it manages. For example, a check can show whether that container can be reached by other devices.</p>
+                    <p>Icarus Sky can read the network and file settings of a container it manages. It can also test whether its isolated test container can reach a network outside itself.</p>
                     <p><a href="https://docs.docker.com/learn/content/what-is-a-container/">Docker’s introduction to containers</a> · <a href="https://docs.docker.com/engine/network/drivers/none/">Docker’s network isolation guide</a></p>
                 </article>
             </div>
@@ -244,7 +245,7 @@
                         <li>Windows 11 x64</li>
                         <li>64-bit Python 3.11 or newer with Tcl/Tk</li>
                         <li>Windows PowerShell 5.1 for live monitoring</li>
-                        <li>Microsoft Edge WebView2 for the embedded dashboard, with a native dashboard available as a fallback</li>
+                        <li>Microsoft Edge WebView2 for the main dashboard. If it’s missing, the app opens a simpler Windows dashboard.</li>
                     </ul>
                     <p><a class="utility-link" href="guides/windows/">Full Windows setup guide <span aria-hidden="true">↗</span></a></p>
                     <p><a class="utility-link" href="#guided-setup">Get guided setup <span aria-hidden="true">↓</span></a></p>
@@ -259,9 +260,9 @@
                 <p>After downloading the Windows app, use Demo mode to explore its dashboard and Learning Lab with fictional data.</p>
             </div>
             <ol class="steps">
-                <li><h3>Verify the ZIP</h3><p>Compare its SHA-256 with the published checksum and the signed release tag.</p></li>
-                <li><h3>Extract all files</h3><p>Open the extracted <code>IcarusSky</code> folder and keep the files together.</p></li>
-                <li><h3>Start Demo mode</h3><p>Run <code>Start-Demo.cmd</code>. Open Network to explore sample devices or Learning Lab to try an exercise.</p></li>
+                <li><h3>Check the download</h3><p>Follow <a href="#verify">Verify your download</a> to check that your ZIP matches the file published on GitHub.</p></li>
+                <li><h3>Extract all files</h3><p>Right-click the ZIP and choose <strong>Extract All</strong>. Open the new <code>IcarusSky</code> folder and keep its files together.</p></li>
+                <li><h3>Start Demo mode</h3><p>Double-click <code>Start-Demo.cmd</code>. Select <strong>Network</strong> to see sample devices or <strong>Learning Lab</strong> to try an exercise.</p></li>
             </ol>
             <div class="actions">
                 <a class="utility-link" href="guides/windows/#test-feedback">Share Windows test results <span aria-hidden="true">↗</span></a>
@@ -271,14 +272,14 @@
         <section class="verification frame" id="verify" aria-labelledby="verify-heading">
             <div class="verification-copy">
                 <h2 id="verify-heading">Verify your download</h2>
-                <p>The Windows preview is unsigned. The signed Git tag records the expected ZIP hash so you can check the file before opening it.</p>
+                <p>The Windows preview is unsigned. You can check the download against the checksum in the signed release tag. A checksum is a code calculated from the contents of a file.</p>
                 <div class="actions">
                     <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.6/Icarus-Sky-Preview6-Windows.sha256">SHA-256 checksum file</a>
                     <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 6 under Tags</a>
                 </div>
             </div>
             <div class="verification-steps">
-                <p>From the download folder, run this in PowerShell.</p>
+                <p>Open the folder containing the ZIP in File Explorer. Open PowerShell in that folder and paste this command. The <a href="guides/windows/">Windows setup guide</a> shows each click.</p>
                 <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview6-Windows.zip -Algorithm SHA256).Hash</code></pre>
                 <p>Extract the ZIP when the result matches both the checksum file and the tag’s <strong>Windows ZIP SHA-256</strong> value. Letter case can differ.</p>
             </div>
@@ -287,7 +288,7 @@
         <section class="setup-paths frame" aria-labelledby="setup-heading">
             <div class="section-heading">
                 <h2 id="setup-heading">Set up live monitoring</h2>
-                <p>Start with the Windows guide. If you add Live DNS, coverage depends on whether your devices can use AdGuard Home for their lookups.</p>
+                <p>Start with the Windows guide. If you turn on Live DNS, the app can show address requests from devices that send them to AdGuard Home.</p>
             </div>
             <div class="setup-index">
                 <article>
@@ -304,7 +305,7 @@
                     <p class="setup-label">Interactive checker</p>
                     <h3><a href="coverage/">What can I monitor? <span aria-hidden="true">↗</span></a></h3>
                     <p>Compare what Windows, Live DNS, and Docker can show for the setup you select.</p>
-                    <p>Preview 6 lets you export a DNS verification result with <strong>Coverage receipt</strong>. <a href="coverage/#receipt">Try a fictional sample <span aria-hidden="true">↗</span></a></p>
+                    <p>In Preview 6, use <strong>Coverage receipt</strong> to save which DNS test passed and when. <a href="coverage/#receipt">See a sample result <span aria-hidden="true">↗</span></a></p>
                 </article>
             </div>
         </section>
@@ -317,7 +318,7 @@
             <div class="verification-steps">
                 <details class="sample-module sample-finding">
                     <summary>Will I see every device on my Wi-Fi?</summary>
-                    <p>Windows shows the devices your PC has noticed. Sleeping devices and devices on a separate guest network may be missing. Check your router’s device list for its view of the network.</p>
+                    <p>Icarus Sky lists the devices your Windows computer can see. Devices that are asleep or connected to a separate guest network may be missing. Check your router’s device list to see which devices it can see.</p>
                 </details>
                 <details class="sample-module sample-finding">
                     <summary>Does Live DNS show browsing history?</summary>
@@ -329,7 +330,7 @@
                 </details>
                 <details class="sample-module sample-finding">
                     <summary>Do I need Docker for everyday Wi-Fi monitoring?</summary>
-                    <p>Docker is optional. Its settings and run checks cover a workload Icarus Sky manages inside a container. Windows Firewall handles rules for your PC, and your router handles network-wide rules.</p>
+                    <p>Docker is optional. Icarus Sky checks a container it manages. Windows Firewall controls connections to this PC, and your router controls connections that pass through it.</p>
                 </details>
             </div>
         </section>
@@ -338,7 +339,7 @@
             <div class="verification-copy">
                 <h2 id="guided-setup-heading">Guided Setup</h2>
                 <p><strong>$39 USD one time</strong> for a 60-minute session on one Windows 11 PC.</p>
-                <p>If you already use a local AdGuard Home resolver, the session can include a DNS check for one additional device you own. You can check out after we approve your request.</p>
+                <p>If AdGuard Home is already running on your network, the session can also check whether one other device you own sends its DNS requests there. Payment is available after we approve your request.</p>
                 <div class="actions">
                     <a class="utility-link" href="https://payhip.com/b/1E5kx">Request Guided Setup on Payhip <span aria-hidden="true">↗</span></a>
                 </div>
@@ -350,8 +351,8 @@
                     <a class="button button-warm" href="https://payhip.com/b/ZkY5D">Buy Icarus Pro on Payhip <span aria-hidden="true">↗</span></a>
                     <a class="utility-link" href="guides/windows/#pro-setup">Set up Icarus Pro <span aria-hidden="true">↗</span></a>
                 </div>
-                <p><strong>DNS Receipt Comparison.</strong> Compare two saved Preview 6 receipt text files to see what changed between DNS checks.</p>
-                <p><strong>Investigation Reports.</strong> Review locally recorded findings from the last 24 hours, 7 days, or 30 days and export a redacted summary to share.</p>
+                <p><strong>DNS Receipt Comparison.</strong> Compare two DNS test results saved from Preview 6 to see whether the outcome changed.</p>
+                <p><strong>Investigation Reports.</strong> Review changes recorded on your PC from the last 24 hours, 7 days, or 30 days. Save a summary with sensitive details removed.</p>
                 <p>The setup guide covers ZIP verification, activation with your Payhip code, and starting Live mode.</p>
                 <p><strong>Free Icarus Sky</strong> includes Windows monitoring, Demo mode, Learning Lab PDF reports, and individual Live DNS coverage receipts.</p>
             </div>

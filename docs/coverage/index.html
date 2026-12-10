@@ -34,7 +34,7 @@
                 <div>
                     <p class="eyebrow">Coverage checker</p>
                     <h1 id="coverage-title">What can I monitor?</h1>
-                    <p class="coverage-intro">See which readings Icarus Sky can provide with your setup. Use it with any internet provider. Your PC, router, and device settings determine the visibility you get.</p>
+                    <p class="coverage-intro">Choose how you use Icarus Sky to see what it can show about Wi-Fi devices, website and app requests, and Docker. Your PC, router, and device settings determine what the app can see, regardless of internet provider.</p>
                 </div>
                 <img class="coverage-art" src="../assets/paper-flight.webp" width="820" height="620" alt="">
             </div>
@@ -42,17 +42,17 @@
 
         <div class="frame coverage-workbench">
             <noscript>
-                <p class="coverage-noscript">Enable JavaScript to change the checker choices or download a sample receipt. The fixed receipt and coverage reference are available below.</p>
+                <p class="coverage-noscript">Enable JavaScript to change the checker choices or download a sample receipt. You can still read the example receipt and explanations below.</p>
             </noscript>
             <form class="coverage-form" data-coverage-form autocomplete="off" hidden>
                 <h2>Your setup</h2>
-                <p class="coverage-note" id="coverage-privacy">This page explains what your selections mean. The live app performs the checks. Selections stay in this tab.</p>
+                <p class="coverage-note" id="coverage-privacy">Choose the options that describe your setup. This checker explains what those choices mean. The Windows app runs actual checks, and your choices stay in this tab.</p>
 
                 <label for="coverage-mode">Which mode are you using?</label>
                 <select id="coverage-mode">
                     <option value="live" selected>Windows 11 · live monitoring</option>
                     <option value="demo">Windows 11 · desktop Demo</option>
-                    <option value="browser">Web browser · product tour</option>
+                    <option value="browser">Browser demo · no download</option>
                 </select>
 
                 <fieldset class="coverage-live-inputs" data-coverage-live-inputs>
@@ -61,18 +61,18 @@
                     <select id="coverage-dns" aria-describedby="coverage-dns-hint">
                         <option value="unconfigured" selected>AdGuard Home is not configured</option>
                         <option value="trial">PC-only trial succeeded</option>
-                        <option value="unverified">Resolver is running · device untested</option>
-                        <option value="direct">Device direct test matched</option>
-                        <option value="normal">Device normal DNS test matched</option>
-                        <option value="gateway">Requests show the gateway as the client</option>
+                        <option value="unverified">AdGuard Home is running · device not tested</option>
+                        <option value="direct">Device test worked with the DNS server typed in</option>
+                        <option value="normal">Device test worked with its usual DNS settings</option>
+                        <option value="gateway">The log shows the router instead of the device</option>
                     </select>
                     <p class="coverage-field-hint" id="coverage-dns-hint">Choose the result you saw in Icarus Sky for the device you want to monitor.</p>
 
-                    <label for="coverage-docker">Which managed Docker setup do you use?</label>
+                    <label for="coverage-docker">Which Docker option did you set up for Icarus Sky?</label>
                     <select id="coverage-docker">
                         <option value="none" selected>Docker checks are not set up</option>
-                        <option value="desktop">Local Docker Desktop compatibility kit</option>
-                        <option value="dedicated">Dedicated Icarus Sky engine · WSL 2</option>
+                        <option value="desktop">Docker Desktop on this PC</option>
+                        <option value="dedicated">Icarus Sky’s dedicated engine in WSL 2</option>
                     </select>
                 </fieldset>
                 <div class="coverage-form-actions">
@@ -83,7 +83,7 @@
 
             <section class="coverage-result" id="coverage-result" aria-labelledby="coverage-result-title" data-coverage-result>
                 <header class="coverage-result-header">
-                    <h2 id="coverage-result-title">Your visibility</h2>
+                    <h2 id="coverage-result-title">What Icarus Sky can show</h2>
                     <p data-coverage-summary>Windows 11 live monitoring</p>
                 </header>
                 <dl class="coverage-readings">
@@ -91,21 +91,21 @@
                         <dt>Wi-Fi and devices</dt>
                         <dd>
                             <strong data-coverage-title="monitor">Available on this PC</strong>
-                            <p data-coverage-detail="monitor">After you enroll your Wi-Fi, Icarus Sky shows connection and security details, Windows neighbor-cache sightings, and sampled established TCP peers from this PC. Neighbor-cache sightings can omit devices.</p>
+                            <p data-coverage-detail="monitor">After you select your home Wi-Fi, Icarus Sky shows your Wi-Fi connection, the devices this PC can see, and the connections this PC currently has open. Devices that are asleep or on guest Wi-Fi may be missing.</p>
                         </dd>
                     </div>
                     <div>
                         <dt>Live DNS</dt>
                         <dd>
                             <strong data-coverage-title="dns">Setup required</strong>
-                            <p data-coverage-detail="dns">Use a local AdGuard Home resolver with its query log enabled. Start with the PC-only trial or connect an existing resolver on this PC.</p>
+                            <p data-coverage-detail="dns">Live DNS uses the requests recorded by AdGuard Home on this PC. Start with the PC-only trial or connect to AdGuard Home if you already have it running here.</p>
                         </dd>
                     </div>
                     <div>
                         <dt>Docker isolation</dt>
                         <dd>
                             <strong data-coverage-title="docker">Optional setup</strong>
-                            <p data-coverage-detail="docker">You can monitor Wi-Fi without Docker. The optional Docker checks cover the managed workloads you set up.</p>
+                            <p data-coverage-detail="docker">You can monitor Wi-Fi without Docker. If you set up Docker, Icarus Sky can check the containers it manages.</p>
                         </dd>
                     </div>
                 </dl>
@@ -119,16 +119,16 @@
                 <div class="coverage-receipt-intro">
                     <p class="coverage-receipt-kicker">Preview 6 browser sample</p>
                     <h2 id="receipt-title">Coverage receipt</h2>
-                    <p>A receipt summarizes the evidence for a DNS path and tells you when to retest. These examples use fictional evidence. The checker never probes your network or reads DNS logs.</p>
+                    <p>A coverage receipt records which DNS test succeeded and when to run it again. The examples use fictional data. This web page leaves your network and DNS logs alone.</p>
                     <p class="coverage-receipt-clock">Example clock · 2030-04-12 18:10 UTC</p>
                     <div class="coverage-receipt-controls" data-receipt-controls hidden>
-                        <label for="receipt-scenario">Sample evidence</label>
+                        <label for="receipt-scenario">Choose a sample test result</label>
                         <select id="receipt-scenario">
                             <option value="direct_only">Direct lookup verified</option>
                             <option value="normal_verified" selected>Normal DNS verified</option>
                             <option value="expired">Retest required</option>
-                            <option value="gateway_only">Gateway attribution only</option>
-                            <option value="no_evidence">No verification evidence</option>
+                            <option value="gateway_only">The router appears in the log</option>
+                            <option value="no_evidence">No matching request recorded</option>
                         </select>
                         <a class="button" data-receipt-download download="Icarus-Sky-Sample-Coverage-Receipt.txt">Download sample .txt <span aria-hidden="true">↓</span></a>
                     </div>
@@ -143,7 +143,7 @@
                         <div><dt>Observed (UTC)</dt><dd data-receipt-observed>2030-04-12 18:05</dd></div>
                         <div data-receipt-expiry-row><dt>Expires (UTC)</dt><dd data-receipt-expires>2030-04-12 18:20</dd></div>
                     </dl>
-                    <p class="coverage-receipt-limit" data-receipt-limitation>This confirms one test lookup. Apps and browsers can use a different resolver.</p>
+                <p class="coverage-receipt-limit" data-receipt-limitation>This confirms one test lookup. Other apps and browsers may send requests to a different DNS service.</p>
                 </article>
                 <p class="sr-only" role="status" aria-atomic="true" data-receipt-announcement></p>
             </section>
@@ -151,23 +151,23 @@
 
         <section class="coverage-reference" aria-labelledby="coverage-reference-title">
             <div class="frame coverage-reference-inner">
-                <h2 id="coverage-reference-title">How to read the evidence</h2>
+                <h2 id="coverage-reference-title">What the test results mean</h2>
                 <dl>
                     <div>
                         <dt>A direct DNS test</dt>
-                        <dd>You supplied the resolver address on the device. A matching lookup confirms that the device could reach that resolver during the test.</dd>
+                        <dd>You entered the DNS server address on the device. A matching request in the log shows that the device could reach that server during the test.</dd>
                     </div>
                     <div>
                         <dt>A normal DNS test</dt>
-                        <dd>The device’s lookup tool used its System or Default option. A match confirms the path used by that test at that time. Browser Secure DNS, Private DNS, VPNs, or other resolvers can use a different path.</dd>
+                        <dd>The device’s lookup tool used its System or Default option. A match in the log shows where that one request went. Browsers, Android Private DNS, VPNs, and other apps can use a different DNS server.</dd>
                     </div>
                     <div>
                         <dt>Domains and devices</dt>
-                        <dd>Live DNS shows domain requests the configured resolver receives, including requests from background apps. If requests arrive through the router and the log identifies only the gateway, the original device stays unknown.</dd>
+                        <dd>Live DNS shows the names that apps and browsers ask AdGuard Home to look up, including requests from apps running in the background. A request does not show which web page someone opened. If the log lists only your router, Icarus Sky cannot identify the original device.</dd>
                     </div>
                     <div>
-                        <dt>Docker check scope</dt>
-                        <dd>Inspection reports managed workload settings. A successful runtime test confirms the result for the tested workload. Windows and other devices use their own network policies.</dd>
+                        <dt>What the Docker check covers</dt>
+                        <dd>Icarus Sky can read the network and permissions settings of the containers it manages. A run check applies to the specific container it tests. Windows and other devices follow their own network rules.</dd>
                     </div>
                 </dl>
                 <div class="coverage-reference-links">

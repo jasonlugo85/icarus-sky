@@ -23,13 +23,13 @@
     const scenarios = {
         limited: {
             label: "Passed",
-            detail: "Passed. This sample workload has no port exposed to other devices.",
-            port: "Local access only.",
+            detail: "Passed. This sample container shares no port with the PC.",
+            port: "No port shared with the PC.",
         },
         exposed: {
             label: "Needs review",
-            detail: "Needs review. The example allows other devices to connect if the firewall permits it. Check who should have access.",
-            port: "Other devices can connect if the firewall permits it.",
+            detail: "Needs review. This sample shares a port with the PC. Check whether other devices should be able to connect.",
+            port: "Other devices can connect if the firewall allows it.",
         },
     };
     const dnsExamplesViewed = new Set();
@@ -117,7 +117,7 @@
         find("coverage").replaceChildren(...devices.map((device) => {
             const entry = document.createElement("li");
             const reporting = device.requests.length > 0;
-            const badge = make("span", reporting ? "Using AdGuard" : "Not reporting", "demo-pill");
+            const badge = make("span", reporting ? "Requests recorded" : "No sample requests", "demo-pill");
             badge.classList.toggle("is-positive", reporting);
             entry.append(make("span", device.name), badge);
             return entry;
@@ -128,12 +128,12 @@
     }
 
     function renderDocker() {
-        find("docker-feedback").textContent = dockerResult?.detail ?? "Choose a workload and run the sample check.";
+        find("docker-feedback").textContent = dockerResult?.detail ?? "Choose a container and run the sample check.";
         find("docker-details").hidden = !dockerResult;
         find("docker-rows").replaceChildren(...(dockerResult ? [
-            row(["Published port", dockerResult.port]),
-            row(["Container user", "The container uses a standard account."]),
-            row(["File changes", "The container filesystem is read-only."]),
+            row(["Shared port", dockerResult.port]),
+            row(["Program account", "The program runs without administrator rights inside the container."]),
+            row(["File changes", "The program can read the container’s files. It can’t change them."]),
         ] : []));
     }
 

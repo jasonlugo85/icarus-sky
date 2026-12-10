@@ -33,6 +33,7 @@
             <p class="eyebrow">Browser demo</p>
             <h1 id="demo-title">Explore a sample home network</h1>
             <p><strong>No download or install required.</strong> Try three tasks using a fictional home network right here in your browser.</p>
+            <p>Select <strong>Start walkthrough</strong> below. Each step tells you what to click and explains what you’re seeing.</p>
         </section>
 
         <section class="demo-walkthrough" aria-labelledby="demo-walkthrough-title">
@@ -45,8 +46,8 @@
             </div>
             <ol class="demo-steps">
                 <li><h3>Review a new device</h3><p>Add the fictional Guest phone and mark it reviewed.</p></li>
-                <li><h3>Check what DNS can see</h3><p>Compare requests from Demo laptop and Guest tablet.</p></li>
-                <li><h3>Run an isolation check</h3><p>Try both Docker workloads and compare the results.</p></li>
+                <li><h3>Check address requests</h3><p>Compare the entries for Demo laptop and Guest tablet.</p></li>
+                <li><h3>Run a Docker check</h3><p>Check two sample containers and compare who can connect to them.</p></li>
             </ol>
         </section>
 
@@ -69,7 +70,7 @@
                         <h2>Home network</h2>
                         <dl class="demo-readouts" aria-label="Sample network snapshot">
                             <div><dt>Devices seen</dt><dd data-demo-device-count>4</dd></div>
-                            <div><dt>Sending DNS to AdGuard</dt><dd data-demo-dns-count>2 of 4</dd></div>
+                            <div><dt>Devices in the sample DNS log</dt><dd data-demo-dns-count>2 of 4</dd></div>
                             <div><dt>Docker isolation</dt><dd data-demo-docker-status>Check ready</dd></div>
                         </dl>
                         <div class="demo-overview-art">
@@ -119,23 +120,23 @@
                         </table>
                         <div class="demo-debrief">
                             <h3>What the result means</h3>
-                            <p>Using AdGuard means it received a request from the device. A device marked Not reporting may use another resolver or have made no recent requests. Apps can also request domains in the background.</p>
+                            <p>A log entry shows that AdGuard Home received a request from that device. An empty log can mean the device made no recent requests or used a different DNS service. Apps can also request addresses when you aren’t using them.</p>
                             <p><a href="https://adguard-dns.io/kb/adguard-home/overview/">AdGuard Home overview</a> · <a href="../coverage/">Explore monitoring coverage</a></p>
                         </div>
                     </section>
 
                     <section class="demo-panel" id="demo-docker" role="tabpanel" aria-labelledby="demo-tab-docker" tabindex="0" hidden>
                         <h2>Docker isolation</h2>
-                        <p class="demo-panel-intro">Docker runs software in containers. Icarus Sky offers an optional check of settings that affect who can reach a managed container and what it can change. Run both sample settings to see the difference.</p>
+                        <p class="demo-panel-intro">Docker gives a program a separate place to run, called a container. Choose one sample below and select <strong>Run sample check</strong>. Repeat for the other sample to see how sharing a port, or a connection point, changes who can reach the program.</p>
                         <div class="demo-docker-controls">
                             <label for="demo-docker-scenario">Choose a sample container</label>
                             <select id="demo-docker-scenario" data-demo-docker-scenario>
-                                <option value="limited">Local access only</option>
-                                <option value="exposed">Access from other devices</option>
+                                <option value="limited">No port shared with the PC</option>
+                                <option value="exposed">Port shared with the PC</option>
                             </select>
                             <button class="demo-action demo-action-primary" type="button" data-demo-docker-check>Run sample check</button>
                         </div>
-                        <p class="demo-feedback" data-demo-docker-feedback>Choose a workload and run the sample check.</p>
+                        <p class="demo-feedback" data-demo-docker-feedback>Choose a container and run the sample check.</p>
                         <table class="demo-table" data-demo-docker-details hidden>
                             <caption class="sr-only">Simulated Docker isolation checks</caption>
                             <thead><tr><th scope="col">Check</th><th scope="col">Sample result</th></tr></thead>
@@ -143,7 +144,7 @@
                         </table>
                         <div class="demo-debrief">
                             <h3>What the result means</h3>
-                            <p>The passing sample represents a managed container with no port exposed to other devices. The second example allows other devices to connect if the firewall permits it. Check who should have access.</p>
+                            <p>In the passing sample, the container shares no port with the PC. In the second sample, the container shares a port that other devices can use if the firewall allows it.</p>
                             <p><a href="https://docs.docker.com/learn/content/what-is-a-container/">Docker guide to containers</a></p>
                         </div>
                     </section>

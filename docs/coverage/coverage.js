@@ -19,52 +19,52 @@
 
     const dnsReadings = {
         trial: [
-            "PC-only trial passed",
-            "The test reached the loopback resolver on this PC. To view requests from home devices, enable home-device access on the enrolled Private Wi-Fi and verify each device you manage."
+            "The test worked on this PC",
+            "AdGuard Home received the test request from this PC. To see requests from other devices, enable home-device access for your saved home Wi-Fi in Icarus Sky, then test each device you want to add."
         ],
         unverified: [
-            "Device path unverified",
-            "A running resolver makes a lookup possible. In Device coverage, run a direct test to check reachability and a normal DNS test to check which path the selected device’s lookup used."
+            "This device still needs a test",
+            "Open Device coverage. First, test with the AdGuard Home address entered in your lookup tool. Then use the device’s usual DNS settings to see whether AdGuard Home receives that request too."
         ],
         direct: [
-            "Direct reachability confirmed",
-            "The selected device’s test reached the resolver when you explicitly supplied its address. Run the normal DNS test to see whether the device’s lookup tool uses the resolver on its default path."
+            "The device can reach AdGuard Home",
+            "AdGuard Home received the test when you entered its address. Run the second test with the device’s usual DNS settings to see whether it sends requests there on its own."
         ],
         normal: [
             "Normal DNS verified",
-            "The matching request confirmed the selected device’s normal DNS test reached AdGuard Home at that time. Live DNS can show requests that arrive with that client address. Recheck after its connection or DNS settings change."
+            "AdGuard Home received a test sent using the device’s usual DNS settings. Live DNS can show requests that arrive under that device’s address. Test again if you change Wi-Fi or DNS settings."
         ],
         gateway: [
-            "Gateway attribution only",
-            "The query log shows the router as the client. Treat those requests as gateway traffic. If the device can send DNS directly to the local resolver, run both tests again to see whether the log can identify it."
+            "The router appears in the log",
+            "AdGuard Home received the request under the router’s address. If you set up the device to send requests straight to AdGuard Home, repeat both tests to see whether the device appears by itself."
         ]
     };
 
     const dockerReadings = {
         desktop: [
-            "Local engine checks available",
-            "With the compatibility kit and a ready Linux-container engine, Icarus Sky can inspect its managed workloads and report their isolation test results."
+            "Docker Desktop checks",
+            "With the Icarus Sky compatibility kit and Docker Desktop set to run Linux containers, the Windows app can check the network and file settings of the containers it manages."
         ],
         dedicated: [
-            "Dedicated engine checks available",
-            "With a ready WSL 2 engine, Icarus Sky can read the managed workloads’ isolation settings and verify its monitor. Open Containment to run or review the isolation check."
+            "Checks in Icarus Sky’s dedicated engine",
+            "When the dedicated engine is running in Windows Subsystem for Linux (WSL 2), open Containment to run the test and see how the managed container is separated from the network."
         ]
     };
 
     const sampleModes = {
         demo: {
             title: "Windows 11 desktop Demo",
-            monitor: ["Fictional Windows readings", "The desktop Demo shows sample Wi-Fi, devices, and TCP peers. It runs without enrolling or changing the network."],
+            monitor: ["A sample home network", "The Windows Demo shows a fictional Wi-Fi network, device list, and open connections. It leaves your Wi-Fi settings alone."],
             dns: ["Sample DNS only", "Explore fictional domain requests and client information. To verify a home device, open the desktop app in live mode with AdGuard Home."],
-            docker: ["Sample isolation state", "Use Demo to see how managed workload status is displayed. Live isolation checks require a configured local engine."],
+            docker: ["Sample Docker results", "In Demo mode, you can see what a container check looks like. Start Docker and set it up in Icarus Sky to run the check on your PC."],
             next: ["../guides/windows/", "Start the Windows Demo"]
         },
         browser: {
-            title: "Browser product tour",
-            monitor: ["Website samples", "Explore the Icarus Sky interface using fictional records. Monitoring Wi-Fi and this PC’s connections requires the Windows desktop app."],
-            dns: ["Sample DNS only", "Try the DNS filter in the product tour. Live DNS uses the query log from a configured local resolver in the Windows app."],
-            docker: ["Screenshot and explanation", "The Docker view shows the Windows interface with sample data. The desktop app runs the actual workload checks."],
-            next: ["../#product", "Open the interactive product tour"]
+            title: "Browser demo",
+            monitor: ["A sample home network", "Add a fictional guest phone and mark it reviewed right here in your browser. To see your own devices, use the Windows app."],
+            dns: ["Sample address requests", "Choose a fictional device and see which sample names it looked up. The Windows app uses AdGuard Home to show real requests that reached it."],
+            docker: ["Sample Docker checks", "Try the check with two fictional containers and compare the results. The Windows app runs the check on your PC once Docker is set up."],
+            next: ["../demo/", "Try the browser demo"]
         }
     };
 
@@ -107,36 +107,36 @@
     const samples = {
         direct_only: {
             status: "Direct lookup verified",
-            scope: "One device’s direct test to the configured resolver",
+            scope: "One test sent straight to AdGuard Home",
             observed: "2030-04-12 18:04",
             expires: "2030-04-12 18:19",
-            limitation: "This confirms reachability for one direct lookup. Run a normal DNS test to check the device’s default path."
+            limitation: "AdGuard Home received one request when you entered its address. Repeat the test with the device’s usual DNS settings."
         },
         normal_verified: {
             status: "Normal DNS verified",
             scope: "One device’s normal DNS test",
             observed: "2030-04-12 18:05",
             expires: "2030-04-12 18:20",
-            limitation: "This confirms one test lookup. Apps and browsers can use a different resolver."
+            limitation: "This confirms one test lookup. Other apps and browsers may send requests to a different DNS service."
         },
         expired: {
             status: "Retest required",
             scope: "An earlier normal DNS test",
             observed: "2030-04-12 17:25",
             expires: "2030-04-12 17:40 (passed)",
-            limitation: "The evidence has expired. Run a new direct test, then a normal DNS test."
+            limitation: "The test result has expired. Run a new test with the AdGuard Home address, then another with the device’s usual DNS settings."
         },
         gateway_only: {
-            status: "Gateway attribution only",
-            scope: "Requests reported under the gateway",
+            status: "The router appears in the log",
+            scope: "Requests recorded under the router’s address",
             observed: "Not recorded",
-            limitation: "The resolver saw the gateway as the client. The originating device is unknown."
+            limitation: "AdGuard Home recorded the router’s address. The log cannot tell you which device sent the request."
         },
         no_evidence: {
-            status: "No verification evidence",
-            scope: "No verified device DNS path",
+            status: "No matching request recorded",
+            scope: "No successful test for this device",
             observed: "Not recorded",
-            limitation: "Run a direct test to check resolver reachability. Follow it with a normal DNS test."
+            limitation: "Run a test with the AdGuard Home address, then another with the device’s usual DNS settings."
         }
     };
 

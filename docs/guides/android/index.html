@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Set up Android Live DNS | Icarus Sky</title>
-    <meta name="description" content="Connect Icarus Sky to AdGuard Home on Windows, then test direct and default DNS from an Android phone on your home Wi-Fi.">
+    <meta name="description" content="Use two tests to check whether an Android phone on your Wi-Fi can reach AdGuard Home and whether its usual DNS requests use it.">
     <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/guides/android/">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Icarus Sky">
     <meta property="og:title" content="Set up Android Live DNS | Icarus Sky">
-    <meta property="og:description" content="Verify that your Android phone can reach AdGuard Home and that its default DNS path uses the resolver.">
+    <meta property="og:description" content="Check whether your Android phone can reach AdGuard Home and whether a test using the phone’s usual DNS settings goes there.">
     <meta property="og:url" content="https://jasonlugo85.github.io/icarus-sky/guides/android/">
     <meta name="theme-color" content="#142823">
     <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -35,7 +35,7 @@
         <header class="guide-intro">
             <p class="eyebrow">Android · Home Wi-Fi</p>
             <h1>Set up Live DNS on Android</h1>
-            <p>Use Icarus Sky and AdGuard Home to verify your Android phone’s DNS on home Wi-Fi. These steps apply across internet providers. Your options depend on your router and phone.</p>
+            <p>When your phone needs to reach a site or service by name, it sends a request called a DNS lookup. This guide shows you how to check whether AdGuard Home on your Windows PC receives those requests. Changing where they go depends on your router and phone settings.</p>
             <div class="guide-actions">
                 <a class="button button-warm" href="#verify-phone">Go to the two DNS tests <span aria-hidden="true">↓</span></a>
                 <a class="utility-link" href="#xfinity-test">See the Xfinity test result <span aria-hidden="true">↓</span></a>
@@ -45,7 +45,7 @@
             <nav class="guide-nav" aria-label="On this page">
                 <p>On this page</p>
                 <a href="#before-you-start">Before you start</a>
-                <a href="#choose-resolver">Choose a resolver</a>
+                <a href="#choose-resolver">Choose how to run AdGuard Home</a>
                 <a href="#verify-phone">Verify your phone</a>
                 <a href="#read-results">Read the results</a>
                 <a href="#restore-dns">Restore previous DNS</a>
@@ -53,15 +53,15 @@
             <article class="guide-content" aria-label="Android Live DNS setup instructions">
                 <section id="before-you-start">
                     <h2>Before you start</h2>
-                    <p>Use a network and phone you manage. On Windows, run <code>Start-IcarusSky.cmd</code>, choose <strong>Set home Wi-Fi</strong>, and approve the baseline. Connect your Android phone to the same home Wi-Fi with access to the Windows PC. You’ll need the phone’s current Wi-Fi IPv4 address and a lookup tool such as <a href="https://techet.net/netanalyzer/help-android#dns">Network Analyzer</a>.</p>
-                    <p>Use your router’s local DNS settings if it can hand out the AdGuard Home address directly to devices. If your gateway only displays DNS settings, use the phone’s supported DNS settings where available. Record your existing settings before making changes. <a href="https://adguard-dns.io/kb/adguard-home/getting-started/#configuring-devices">AdGuard Home device setup</a> · <a href="https://www.xfinity.com/support/articles/xfi-advanced-settings">Xfinity gateway settings</a></p>
+                    <p>Use a network and phone you manage. On Windows, double-click <code>Start-IcarusSky.cmd</code>, choose <strong>Set home Wi-Fi</strong>, and review and approve the network details. Connect your Android phone to the same home Wi-Fi. In the phone’s Wi-Fi settings, open the connected network’s details and find its IPv4 address. You’ll also need a DNS lookup app such as <a href="https://techet.net/netanalyzer/help-android#dns">Network Analyzer</a>.</p>
+                    <p>If your router lets you set the DNS address given to devices on your Wi-Fi, use the address shown by AdGuard Home. If that router setting is locked, check whether your phone lets you set a DNS address for this Wi-Fi network. Record your existing settings before making changes. <a href="https://adguard-dns.io/kb/adguard-home/getting-started/#configuring-devices">AdGuard Home device setup</a> · <a href="https://www.xfinity.com/support/articles/xfi-advanced-settings">Xfinity gateway settings</a></p>
                 </section>
                 <section id="choose-resolver">
-                    <h2>Choose a resolver</h2>
+                    <h2>Choose how to run AdGuard Home</h2>
                     <p>In Icarus Sky, open <strong>Network → Live DNS → Set up Live DNS</strong>.</p>
                     <ul>
-                        <li><strong>Connect an existing resolver.</strong> Use this if AdGuard Home already runs on this Windows PC. Enable its query log and enter its local admin port and credentials in Icarus Sky. The phone’s DNS server is the resolver address, which is separate from the admin port.</li>
-                        <li><strong>Enable for home devices.</strong> Use this to start the app-managed resolver on the enrolled Private Wi-Fi. Point your phone or a router you manage at the resolver address shown in Icarus Sky. Keep the Windows PC awake and Icarus Sky running while devices rely on this resolver.</li>
+                        <li><strong>Connect an existing resolver.</strong> Use this if AdGuard Home already runs on this Windows PC. Turn on its query log, which records DNS requests. In Icarus Sky, enter the port number and sign-in details for the AdGuard Home settings page. Use the DNS server address shown by Icarus Sky for the phone test.</li>
+                        <li><strong>Enable for home devices.</strong> Use this to start AdGuard Home on your Windows PC. Windows must mark your selected home Wi-Fi as a Private network. Set the phone or your router to use the DNS server address shown in Icarus Sky. Keep the PC awake and Icarus Sky open while your devices use this service.</li>
                         <li><strong>Try on this PC.</strong> Use this for a local practice lookup. For phone testing, choose one of the home-device options above.</li>
                     </ul>
                     <p class="guide-note">For the PC-only trial, dismiss any Windows Firewall prompt. For home-device access, allow <strong>Private networks</strong> only when the prompt names <strong>AdGuard Home</strong> and you intend the resolver to accept requests from your home devices. Cancel prompts that name Python or request Public network access.</p>
@@ -70,26 +70,26 @@
                     <h2>Verify your phone in two tests</h2>
                     <ol>
                         <li>Open <strong>Network → Live DNS → Device coverage</strong>. Select the phone and choose <strong>Verify selected device</strong>, or choose <strong>Enter another address</strong> and enter its current Wi-Fi IPv4 address.</li>
-                        <li>Choose <strong>Create direct test</strong>. In Network Analyzer on Android, open <strong>Tools → New (+) → DNS</strong> and select record type <strong>A</strong>. Copy the test hostname from Icarus Sky’s displayed <code>nslookup</code> command into the hostname field, then enter the resolver address shown by Icarus Sky in the custom DNS server field.</li>
-                        <li>Run the lookup on the phone, then choose <strong>Check for lookup</strong> in Icarus Sky. A match shows <strong>DNS reachable</strong>. The resolver received the test when you chose it explicitly.</li>
-                        <li>Choose <strong>Create default DNS test</strong>. Enter the <em>new</em> test name in Network Analyzer, leave record type <strong>A</strong> selected, and switch to <strong>System</strong> or <strong>Default</strong> so the tool uses the phone’s normal DNS path.</li>
+                        <li>Choose <strong>Create direct test</strong>. In Network Analyzer on Android, open <strong>Tools → New (+) → DNS</strong> and select record type <strong>A</strong>. Find the test name after <code>nslookup</code> in Icarus Sky. Paste the name into the hostname field and enter the DNS server address shown by Icarus Sky in the custom server field.</li>
+                        <li>Run the lookup on the phone, then choose <strong>Check for lookup</strong> in Icarus Sky. If Icarus Sky finds the request in the AdGuard Home log, it shows <strong>DNS reachable</strong>. This confirms that the phone could reach the server you entered.</li>
+                        <li>Choose <strong>Create default DNS test</strong>. Enter the <em>new</em> test name in Network Analyzer, leave record type <strong>A</strong> selected, and switch to <strong>System</strong> or <strong>Default</strong> so the tool uses the phone’s usual DNS settings.</li>
                         <li>Run the second lookup and choose <strong>Check for lookup</strong> in Icarus Sky. Open <strong>Back to coverage</strong> to see <strong>Normal DNS verified</strong> after a match.</li>
                     </ol>
-                    <p>The test name may return a missing-domain response. Icarus Sky checks for the request in AdGuard Home’s query log. Use a new test name if the app reports that a test expired or the connection changed. <a href="https://techet.net/netanalyzer/help-android#dns">Network Analyzer DNS help</a> · <a href="https://adguard-dns.io/kb/adguard-home/faq/">AdGuard Home query log checks</a></p>
+                    <p>The phone may say it could not find the test name. Icarus Sky looks for the request itself in the AdGuard Home log. Use a new test name if the app reports that a test expired or the connection changed. <a href="https://techet.net/netanalyzer/help-android#dns">Network Analyzer DNS help</a> · <a href="https://adguard-dns.io/kb/adguard-home/faq/">AdGuard Home query log checks</a></p>
                 </section>
                 <section id="read-results">
                     <h2>Read the results</h2>
-                    <p>If the direct test fails, confirm the resolver address, query logging, local network reachability, and the Windows Firewall scope. Guest networks can isolate devices from the Windows PC. If the direct test passes but the default test fails, check the phone’s DNS settings, Android Private DNS, and any active VPN. A gateway can also forward requests under its own address, which limits per-device attribution.</p>
+                    <p>If the direct test fails, check that you typed the address shown in Icarus Sky, that AdGuard Home records requests, and that Windows Firewall allows AdGuard Home on your Private network. A guest Wi-Fi network may stop the phone from reaching the PC. If only the default test fails, check the phone’s Wi-Fi DNS settings, Android Private DNS, and any VPN. When a router forwards requests under its own address, the log can show the router instead of the phone.</p>
                     <p><strong>Normal DNS verified</strong> applies to the test lookup at that time. Browsers, apps with their own DNS settings, and background activity may produce different results. Live DNS shows requests that reached the configured resolver. <a href="../../coverage/">See what Icarus Sky can monitor</a></p>
                     <p>In Preview 6, select the phone’s row under <strong>Device coverage</strong> to review a <strong>Coverage receipt</strong>. Copy or save the receipt to share the result without device identifiers or raw DNS data. <a href="../../coverage/#receipt">Try a fictional sample receipt</a>.</p>
                     <aside class="guide-note" id="xfinity-test" aria-label="Preview 4 test result">
                         <p><strong>Preview 4 test result.</strong> A physical Android phone on Xfinity Wi-Fi passed both tests using an existing local AdGuard Home resolver. The separate test profile displayed <strong>Normal DNS verified</strong>. <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.4">Read the Preview 4 verification notes</a></p>
-                        <p>Physical second-device testing for Preview 6 is pending.</p>
+                        <p>The phone test above was performed with Preview 4. Preview 6 has yet to be tested on a second physical device.</p>
                     </aside>
                 </section>
                 <section id="restore-dns">
                     <h2>Restore previous DNS before stopping the resolver</h2>
-                    <p>If you changed the phone or router DNS settings, restore the settings you saved. Confirm the phone can resolve a normal site before stopping the app-managed resolver or closing Icarus Sky. Manage a separately installed AdGuard Home service through its own controls.</p>
+                    <p>If you changed the phone or router DNS settings, restore the settings you saved. Open a site you normally use on the phone to check that it loads before stopping the AdGuard Home service started by the app or closing Icarus Sky. For a separate AdGuard Home installation, use its own controls.</p>
                 </section>
                 <div class="guide-actions">
                     <a class="utility-link" href="../windows/">Windows setup</a>
