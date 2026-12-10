@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="demo.css">
     <script src="demo.js" type="module"></script>
+    <script src="practice-lab.js" type="module"></script>
+    <link rel="stylesheet" href="practice-lab.css">
 </head>
 <body class="demo-page">
     <a class="skip" href="#main-content">Skip to content</a>
@@ -31,11 +33,41 @@
 
     <main class="frame demo-main" id="main-content" tabindex="-1">
         <section class="demo-intro" aria-labelledby="demo-title">
-            <p class="eyebrow">Browser demo</p>
-            <h1 id="demo-title">Explore a sample home network</h1>
+            <p class="eyebrow">Browser demo · practice lab</p>
+            <h1 id="demo-title">Practice in a sample home network</h1>
             <p><strong>No download or install required.</strong> Try the demo in Google Chrome or Microsoft Edge. Add an iPad, a Fire TV Stick, or a Windows or Linux laptop and see what Icarus Sky can show about it.</p>
             <p>Everything here is made up. The demo leaves your own Wi-Fi, devices, and DNS settings alone.</p>
             <p class="demo-difference" id="why-icarus-demo"><strong>Why Icarus Sky?</strong> Add a Fire TV Stick and try the same activity with different ways of looking up addresses. See why the sample DNS log may show the device, the router, or no new request. <a href="#sample-packets">Inspect a sample packet</a> to see where it went.</p>
+        </section>
+
+        <section class="lab" id="practice-lab" aria-labelledby="lab-title">
+            <header class="lab-head">
+                <div><p class="eyebrow">Interactive browser lab</p><h2 id="lab-title">Investigate a home network</h2><p>Follow the lab brief, run simulated checks, and collect evidence.</p></div>
+                <button type="button" class="lab-reset" data-lab-reset hidden>Reset lab</button>
+            </header>
+            <noscript><p>Enable JavaScript to use the interactive lab. The examples below are still available.</p></noscript>
+            <div class="lab-workspace" data-lab hidden>
+                <aside class="lab-brief" aria-label="Lab objectives">
+                    <div class="lab-overline">Mission brief</div>
+                    <p>A new device appeared after the living-room TV was set up. Identify it, check its DNS route, and leave evidence another person can understand.</p>
+                    <ol class="lab-objectives">
+                        <li data-lab-step="0">Identify the new device</li>
+                        <li data-lab-step="1">Compare two DNS paths</li>
+                        <li data-lab-step="2">Save a coverage receipt</li>
+                        <li data-lab-step="3">Export a redacted report</li>
+                    </ol>
+                    <progress data-lab-progress value="0" max="4" aria-label="Lab progress"></progress>
+                    <p data-lab-progress-text>0 of 4 checkpoints complete</p>
+                </aside>
+                <div class="lab-console">
+                    <p class="lab-overline">Simulation console <span>● Offline scenario</span></p>
+                    <h3 data-lab-task tabindex="-1"></h3>
+                    <p data-lab-instruction></p>
+                    <div class="lab-actions" data-lab-actions></div>
+                    <pre data-lab-output aria-label="Simulated evidence" tabindex="0">Lab session ready. No checks run.</pre>
+                    <p class="lab-feedback" data-lab-feedback role="status"></p>
+                </div>
+            </div>
         </section>
 
         <section class="demo-walkthrough" aria-labelledby="demo-walkthrough-title">
