@@ -5,7 +5,7 @@ Icarus Sky is a Windows 11 app that shows devices your PC has seen on home Wi‑
 **[Try the demo in your browser](https://jasonlugo85.github.io/icarus-sky/demo/)** · [Download free Preview 6 for Windows](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.6) · [Project website](https://jasonlugo85.github.io/icarus-sky/)
 
 **Requirements**  
-Windows 11 x64 and 64-bit Python 3.11 or later with Tkinter. Live monitoring uses Windows PowerShell 5.1. Microsoft Edge WebView2 enables the embedded dashboard. The native dashboard is available when WebView2 cannot load.
+Windows 11 x64 and 64-bit Python 3.11 or later with Tkinter. Live monitoring uses Windows PowerShell 5.1. Microsoft’s WebView2 Runtime displays the dashboard inside the Windows app. You can keep Google Chrome as your default browser. The built-in Windows dashboard is available when WebView2 cannot load.
 
 [![Icarus Sky Demo dashboard showing sample Wi-Fi status, traffic, and findings](screenshots/v0.1.0-preview.1/Icarus-Sky-Dashboard.jpg)](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.2#screenshots)
 
@@ -23,7 +23,7 @@ Extract the ZIP once all three values match.
 
 ## Try Demo mode
 
-[Open the browser demo](https://jasonlugo85.github.io/icarus-sky/demo/) to add fictional household devices, simulate everyday activities, and see what their DNS requests would look like. You can try an optional Docker check in the same browser. Follow these steps to try the Windows app’s Demo mode.
+[Open the browser demo](https://jasonlugo85.github.io/icarus-sky/demo/) in Google Chrome or Microsoft Edge to add fictional household devices, simulate everyday activities, and see what their DNS requests would look like. You can try an optional Docker check in the same browser. Follow these steps to try the Windows app’s Demo mode.
 
 1. [Verify the download](#verify-the-windows-download) and extract the entire ZIP to a local folder.
 2. Open the extracted `IcarusSky` folder and run `Start-Demo.cmd`.
