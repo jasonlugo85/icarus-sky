@@ -22,6 +22,7 @@ if (lab) {
     const receipt = "ICARUS SKY · SIMULATED COVERAGE RECEIPT\nDirect resolver test: reachable\nNormal DNS test: not observed at the resolver\nCoverage: normal DNS not verified\nScope: this simulated lookup only";
     const report = "ICARUS SKY · PRACTICE LAB REPORT\nData source: fictional browser scenario\nInventory: new entry matched the setup note; identity inferred for this exercise.\nFinding: resolver reachable; normal DNS path not verified.\nNext step: check the device’s usual DNS settings and repeat the normal lookup.\nPrivacy: no device addresses, network names, or raw query history included.\n";
     let stage = 0;
+    let activeView = "overview";
     let inventory = false;
     let direct = false;
     let normal = false;
@@ -58,6 +59,7 @@ if (lab) {
     function advance(message) {
         stage += 1;
         render();
+        showStage();
         task.focus();
         feedback.textContent = message;
     }
@@ -180,7 +182,9 @@ if (lab) {
         inventory = direct = normal = selected = false;
         lines = ["Lab session ready. No checks run."];
         output.textContent = lines[0];
+        root.querySelector("[data-demo-reset]")?.click();
         render();
+        showStage();
         feedback.textContent = "Lab reset.";
         task.focus();
     });
@@ -188,38 +192,75 @@ if (lab) {
     const destinations = {
         overview: "Overview",
         network: "Network",
-        practice: "Learning lab",
         evidence: "Evidence",
     };
+    const stageViews = ["overview", "network", "evidence", "evidence", "evidence"];
+    const hint = get("view-hint");
+
+    function setView(view) {
+        activeView = view;
+        const current = stageViews[stage];
+        const onStep = view === current;
+        get("view-title").textContent = destinations[view];
+        actions.hidden = !onStep;
+        hint.hidden = onStep;
+        hint.replaceChildren();
+        if (!onStep) {
+            hint.append("Your next checkpoint is in " + destinations[current] + ". ");
+            const jump = document.createElement("button");
+            jump.type = "button";
+            jump.textContent = "Open " + destinations[current];
+            jump.addEventListener("click", () => {
+                showStage();
+                task.focus();
+            });
+            hint.append(jump);
+        }
+        for (const link of rail) {
+            if (link.dataset.labNav === activeView) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        }
+        tools.hidden = view === "evidence";
+    }
+
+    function showStage() {
+        setView(stageViews[stage]);
+        if (stageViews[stage] === "network") document.getElementById("demo-tab-dns")?.click();
+        if (stageViews[stage] === "overview") document.getElementById("demo-tab-overview")?.click();
+    }
 
     function showView(hash, scroll = false) {
         const id = hash.replace(/^#/, "");
         const target = id && document.getElementById(id);
-        if (target && !root.contains(target)) {
-            if (lab.hidden && tools.hidden) lab.hidden = false;
-            return;
-        }
-        const networkView = Boolean(target && tools.contains(target));
-        const view = networkView ? (id === "demo-console" ? "overview" : "network")
-            : id === "lab-results" ? "evidence" : "practice";
-        lab.hidden = networkView;
-        tools.hidden = !networkView;
-        get("view-title").textContent = destinations[view];
-        for (const link of rail) {
-            if (link.dataset.labNav === view) link.setAttribute("aria-current", "location");
-            else link.removeAttribute("aria-current");
-        }
+        if (target && !root.contains(target)) return;
+        const legacyTarget = Boolean(target && tools.contains(target));
+        const view = legacyTarget ? (id === "demo-console" ? "overview" : "network")
+            : id === "lab-results" ? "evidence" : stageViews[stage];
+        setView(view);
+        if (legacyTarget && id !== "demo-console" && id !== "demo-dns") tools.open = true;
         if (id === "demo-console") document.getElementById("demo-tab-overview")?.click();
         if (id === "demo-dns") document.getElementById("demo-tab-dns")?.click();
-        if (scroll && target) target.scrollIntoView({block:"start"});
+        // Shared app navigation stays on the exercise; older bookmarks still reach their examples.
+        if (scroll && target && id !== "demo-console" && id !== "demo-dns") target.scrollIntoView({block:"start"});
     }
 
     root.addEventListener("click", (event) => {
         const link = event.target.closest("a[href^='#']");
-        if (link) showView(link.hash);
+        if (!link) return;
+        if (link.dataset.labNav) {
+            event.preventDefault();
+            const view = link.dataset.labNav;
+            if (view === "practice") showStage();
+            else setView(view);
+            if (view === "network") document.getElementById("demo-tab-dns")?.click();
+            if (view === "overview") document.getElementById("demo-tab-overview")?.click();
+            if (actions.hidden) hint.firstElementChild?.focus();
+            else task.focus();
+        } else showView(link.hash);
     });
     window.addEventListener("hashchange", () => showView(window.location.hash, true));
     render();
+    lab.hidden = false;
     get("reset").hidden = false;
     showView(window.location.hash, true);
 }
