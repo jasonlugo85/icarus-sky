@@ -205,6 +205,27 @@
             </div>
         </section>
 
+        <section class="verification frame" id="tools-explained" aria-labelledby="tools-explained-heading">
+            <div class="verification-copy">
+                <h2 id="tools-explained-heading">AdGuard Home and Docker</h2>
+                <p>Both tools are optional. Start with basic Wi-Fi monitoring if you want to see the devices your Windows PC has noticed and check for changes.</p>
+            </div>
+            <div class="verification-steps">
+                <article class="sample-module">
+                    <h3>What is AdGuard Home?</h3>
+                    <p>Apps use DNS to look up the names of sites and services they need to reach. AdGuard Home runs on a computer you control. It can record those requests and filter ad and tracking domains based on its settings.</p>
+                    <p>Icarus Sky’s Live DNS view shows requests that your devices send to AdGuard Home. For example, a weather app might ask for <code>weather.example</code> in the background. The log shows domain names. Your browser keeps its own list of pages you visited.</p>
+                    <p><a href="https://adguard-dns.io/kb/adguard-home/overview/">AdGuard Home’s official overview</a> · <a href="https://adguard-dns.io/kb/adguard-home/faq/">AdGuard Home FAQ</a></p>
+                </article>
+                <article class="sample-module">
+                    <h3>What is Docker?</h3>
+                    <p>Docker runs software in containers. A container gives a program a separate place to run with the files it needs. Its settings control which files and network connections the program can use.</p>
+                    <p>Icarus Sky’s optional Docker tools can check the permissions and network access of a container it manages. For example, a check can show whether that container can be reached by other devices.</p>
+                    <p><a href="https://docs.docker.com/learn/content/what-is-a-container/">Docker’s introduction to containers</a> · <a href="https://docs.docker.com/engine/network/drivers/none/">Docker’s network isolation guide</a></p>
+                </article>
+            </div>
+        </section>
+
         <section class="release" id="download" aria-labelledby="download-heading">
             <div class="frame release-inner">
                 <div class="release-copy">

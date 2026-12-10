@@ -105,7 +105,7 @@
 
                     <section class="demo-panel" id="demo-dns" role="tabpanel" aria-labelledby="demo-tab-dns" tabindex="0" hidden>
                         <h2>DNS coverage</h2>
-                        <p class="demo-panel-intro">DNS looks up the address behind a name such as <code>weather.example</code>. AdGuard Home can record the lookups it receives. Use the menu to view <strong>Demo laptop</strong>, then <strong>Guest tablet</strong>.</p>
+                        <p class="demo-panel-intro">DNS looks up the address behind a name such as <code>weather.example</code>. AdGuard Home runs on a computer you control and can record the domain requests it receives. It powers optional Live DNS in the Windows app. Use the menu to view <strong>Demo laptop</strong>, then <strong>Guest tablet</strong>.</p>
                         <ul class="demo-coverage" aria-label="AdGuard coverage by device" data-demo-coverage></ul>
                         <div class="demo-dns-controls">
                             <label for="demo-dns-device">Show requests from</label>
@@ -119,13 +119,14 @@
                         </table>
                         <div class="demo-debrief">
                             <h3>What the result means</h3>
-                            <p>Using AdGuard means it received a request from the device. A device marked Not reporting may use another resolver or have made no recent requests. Apps can also request domains in the background. <a href="../coverage/">Explore monitoring coverage</a>.</p>
+                            <p>Using AdGuard means it received a request from the device. A device marked Not reporting may use another resolver or have made no recent requests. Apps can also request domains in the background.</p>
+                            <p><a href="https://adguard-dns.io/kb/adguard-home/overview/">AdGuard Home overview</a> · <a href="../coverage/">Explore monitoring coverage</a></p>
                         </div>
                     </section>
 
                     <section class="demo-panel" id="demo-docker" role="tabpanel" aria-labelledby="demo-tab-docker" tabindex="0" hidden>
                         <h2>Docker isolation</h2>
-                        <p class="demo-panel-intro">Docker runs applications in containers. An isolation check reviews settings that affect who can reach a container and what it can change. Run both sample settings to see the difference.</p>
+                        <p class="demo-panel-intro">Docker runs software in containers. Icarus Sky offers an optional check of settings that affect who can reach a managed container and what it can change. Run both sample settings to see the difference.</p>
                         <div class="demo-docker-controls">
                             <label for="demo-docker-scenario">Choose a sample container</label>
                             <select id="demo-docker-scenario" data-demo-docker-scenario>
@@ -143,6 +144,7 @@
                         <div class="demo-debrief">
                             <h3>What the result means</h3>
                             <p>The passing sample represents a managed container with no port exposed to other devices. The second example allows other devices to connect if the firewall permits it. Check who should have access.</p>
+                            <p><a href="https://docs.docker.com/learn/content/what-is-a-container/">Docker guide to containers</a></p>
                         </div>
                     </section>
                 </div>
