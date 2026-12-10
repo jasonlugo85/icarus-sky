@@ -42,15 +42,15 @@
                 <nav class="lab-nav" aria-label="Icarus Sky demo navigation">
                     <strong>Icarus Sky</strong>
                     <p>Monitor</p>
-                    <a href="#demo-console">Overview</a>
-                    <a href="#demo-dns" data-lab-open-network>Network</a>
+                    <a href="#demo-console" data-lab-nav="overview">Overview</a>
+                    <a href="#demo-dns" data-lab-nav="network">Network</a>
                     <p>Learn</p>
-                    <a href="#practice-lab" aria-current="location">Learning lab</a>
-                    <a href="#lab-results">Evidence</a>
+                    <a href="#practice-lab" data-lab-nav="practice" aria-current="location">Learning lab</a>
+                    <a href="#lab-results" data-lab-nav="evidence">Evidence</a>
                 </nav>
                 <div class="lab-main">
                     <header class="lab-head">
-                        <h1 id="lab-title">Learning lab</h1>
+                        <h1 id="lab-title" data-lab-view-title>Learning lab</h1>
                         <div class="lab-head-actions"><a class="lab-button" href="#demo-console">Dashboard</a><span>Sample data</span></div>
                     </header>
                     <div class="lab-summary">
@@ -58,7 +58,7 @@
                         <progress data-lab-progress value="0" max="4" aria-label="Lab progress"></progress>
                         <p>Fictional demo. Progress lasts until this page closes or reloads.</p>
                     </div>
-                    <noscript><p>Enable JavaScript to use the interactive lab. The examples below are still available.</p></noscript>
+                    <noscript><p>Enable JavaScript to use the interactive practice controls, or open the Windows setup guide above.</p></noscript>
                     <div class="lab-workspace" data-lab hidden>
                         <div class="lab-tabs" aria-label="Learning lab sections">
                             <a href="#lab-exercise" aria-current="location">Practice and test</a>
@@ -95,10 +95,10 @@
                             </section>
                         </div>
                     </div>
-                    <details class="lab-tools" data-lab-tools id="lab-network-tools">
-                        <summary>More demo tools: dashboard, network, packets and change report</summary>
+                    <div class="lab-tools" data-lab-tools id="lab-network-tools" hidden>
+                        <p class="lab-network-guide"><a href="#practice-lab">Continue the exercise</a> at your current checkpoint.</p>
         <section class="demo-intro" aria-labelledby="demo-title">
-            <p class="eyebrow">Browser demo · practice lab</p>
+            <p class="eyebrow">Network tools</p>
             <h2 id="demo-title">Explore additional network tools</h2>
             <p><strong>No download or install required.</strong> Try the demo in Google Chrome or Microsoft Edge. Try adding a device, generating fictional DNS traffic, or inspecting a sample packet.</p>
             <p>Everything here is made up. The demo leaves your own Wi-Fi, devices, and DNS settings alone.</p>
@@ -349,7 +349,7 @@
             </ul>
         </details>
 
-                    </details>
+                    </div>
                 </div>
             </div>
         </section>
