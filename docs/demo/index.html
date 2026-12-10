@@ -42,62 +42,43 @@
                 <nav class="lab-nav" aria-label="Icarus Sky demo navigation">
                     <strong>Icarus Sky</strong>
                     <p>Monitor</p>
-                    <a href="#demo-console" data-lab-nav="overview" aria-current="location">Overview</a>
-                    <a href="#demo-dns" data-lab-nav="network">Network</a>
+                    <a href="#lab-overview" data-lab-nav="overview">Overview</a>
+                    <a href="#lab-devices" data-lab-nav="devices">Devices</a>
+                    <a href="#lab-network" data-lab-nav="network">Network</a>
                     <p>Learn</p>
                     <a href="#lab-exercise" data-lab-nav="practice">Learning lab</a>
                     <a href="#lab-results" data-lab-nav="evidence">Evidence</a>
+                    <a href="#lab-network-tools">Reference examples</a>
                 </nav>
                 <div class="lab-main">
                     <header class="lab-head">
-                        <h1 id="lab-title" data-lab-view-title>Overview</h1>
-                        <div class="lab-head-actions"><span>Sample data</span><button type="button" class="lab-reset" data-lab-reset hidden>Reset demo</button></div>
+                        <div><p class="lab-eyebrow">Icarus Sky / Demo workspace</p><h1 id="lab-title" data-lab-view-title>Overview</h1></div>
+                        <div class="lab-head-actions"><span class="lab-mode-pill">Offline simulation</span><button type="button" class="lab-reset" data-lab-reset hidden>Reset case</button></div>
                     </header>
-                    <div class="lab-summary">
-                        <p data-lab-progress-text>0 of 4 checkpoints complete</p>
-                        <progress data-lab-progress value="0" max="4" aria-label="Lab progress"></progress>
-                        <p>Fictional demo. Progress lasts until this page closes or reloads.</p>
-                    </div>
-                    <noscript><p>Enable JavaScript to use the interactive practice controls, or open the Windows setup guide above.</p></noscript>
+                    <noscript><p>Enable JavaScript to use the simulation, or open the Windows setup guide above.</p></noscript>
                     <div class="lab-workspace" data-lab hidden>
-                        <div class="lab-tabs" aria-label="Learning lab sections">
-                            <a href="#lab-exercise" aria-current="location">Practice and test</a>
-                            <a href="#lab-results">Results and evidence</a>
+                        <div class="lab-toolbar">
+                            <label>Investigation <select data-lab-case aria-label="Investigation"></select></label>
+                            <span data-lab-progress-text>0 of 4 checkpoints complete</span>
+                            <progress data-lab-progress value="0" max="4" aria-label="Investigation progress"></progress>
+                        </div>
+                        <div class="lab-checkpoints">
+                            <ol data-lab-checkpoints aria-label="Investigation checkpoints"></ol>
                         </div>
                         <div class="lab-panel" id="lab-exercise">
-                            <div class="lab-exercise-header">
-                                <span>Exercise</span>
-                                <h2 data-lab-task tabindex="-1"></h2>
-                            </div>
-                            <p class="lab-case">A new device appeared after the living-room TV was set up. Identify it, check its DNS route, and leave evidence another person can understand.</p>
-                            <p data-lab-instruction></p>
-                            <ol class="lab-objectives" aria-label="Checkpoints">
-                                <li data-lab-step="0">Identify the new device</li>
-                                <li data-lab-step="1">Compare two DNS paths</li>
-                                <li data-lab-step="2">Save a coverage receipt</li>
-                                <li data-lab-step="3">Export a redacted report</li>
-                            </ol>
-                            <div class="lab-console-head"><span>Sample session</span></div>
-                            <pre data-lab-output aria-label="Simulated evidence" tabindex="0">Lab session ready. No checks run.</pre>
-                            <div class="lab-actions" data-lab-actions></div>
-                            <p class="lab-view-hint" data-lab-view-hint hidden></p>
-                            <p class="lab-feedback" data-lab-feedback role="status"></p>
-                            <section id="lab-results" class="lab-results" aria-labelledby="lab-results-title">
-                                <h3 id="lab-results-title">Results</h3>
-                                <table>
-                                    <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Observed</th></tr></thead>
-                                    <tbody>
-                                        <tr><td data-lab-result="0">Pending</td><th scope="row">Inventory</th><td>Match the setup note</td><td data-lab-observed="0">Not checked</td></tr>
-                                        <tr><td data-lab-result="1">Pending</td><th scope="row">DNS path</th><td>Compare both tests</td><td data-lab-observed="1">Not checked</td></tr>
-                                        <tr><td data-lab-result="2">Pending</td><th scope="row">Coverage receipt</th><td>Save a local copy</td><td data-lab-observed="2">Not generated</td></tr>
-                                        <tr><td data-lab-result="3">Pending</td><th scope="row">Handoff report</th><td>Exclude raw history</td><td data-lab-observed="3">Not generated</td></tr>
-                                    </tbody>
-                                </table>
-                            </section>
+                            <div class="lab-view" id="lab-overview" data-lab-panel="overview"></div>
+                            <div class="lab-view" id="lab-devices" data-lab-panel="devices" hidden></div>
+                            <div class="lab-view" id="lab-network" data-lab-panel="network" hidden></div>
+                            <div class="lab-view" id="lab-results" data-lab-panel="evidence" hidden></div>
                         </div>
+                        <p class="lab-feedback" data-lab-feedback role="status" aria-live="polite"></p>
+                        <footer class="lab-statusbar">
+                            <span>● Demo data only · no device or network access</span>
+                            <span>Session data is cleared on reload</span>
+                        </footer>
                     </div>
                     <details class="lab-tools" data-lab-tools id="lab-network-tools" hidden>
-                        <summary>Network tools and reference examples</summary>
+                        <summary>Reference examples and advanced tools</summary>
 
         <section class="demo-intro" aria-labelledby="demo-title">
             <h2 id="demo-title">Network tools</h2>
