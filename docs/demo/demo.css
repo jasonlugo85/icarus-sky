@@ -320,6 +320,38 @@
 .demo-packet-details dd { font: 650 .83rem/1.4 var(--mono); }
 .demo-packets .demo-packet-note { margin-bottom: 0; }
 
+.demo-pro-change {
+    margin-top: clamp(1.4rem, 4vw, 2.6rem);
+    padding: clamp(.95rem, 3vw, 1.75rem);
+}
+.demo-pro-change .eyebrow { color: var(--console-teal); }
+.demo-pro-change h2 { margin-top: .36rem; font-size: clamp(1.55rem, 3vw, 2.3rem); }
+.demo-pro-lead { max-width: 69ch; margin-top: .68rem; color: var(--console-muted); }
+.demo-pro-controls { margin-block: 1rem .75rem; }
+.demo-pro-controls label { display: block; margin-bottom: .28rem; font-weight: 700; }
+.demo-pro-controls select { display: block; width: min(100%, 34rem); }
+.demo-pro-timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: .65rem;
+    margin: .8rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.demo-pro-timeline li {
+    padding: .65rem .8rem;
+    border-block-start: 2px solid var(--console-line);
+    background: #fcf2df;
+}
+.demo-pro-timeline li:last-child { border-color: var(--console-teal); }
+.demo-pro-timeline span { display: block; color: var(--console-muted); font: 650 .8rem/1.35 var(--mono); }
+.demo-pro-timeline strong { display: block; margin-top: .28rem; }
+.demo-pro-report { margin-top: .85rem; padding-inline: .75rem; border-block: 1px solid var(--console-line); }
+.demo-pro-report summary { min-height: 2.75rem; align-content: center; cursor: pointer; font-weight: 700; }
+.demo-pro-report p, .demo-pro-report li { color: var(--console-muted); font-size: .9rem; }
+.demo-pro-report p:last-child { padding-bottom: .75rem; }
+.demo-pro-report ul { margin-block: .3rem; padding-inline-start: 1.28rem; }
+
 .demo-next {
     display: flex;
     flex-wrap: wrap;

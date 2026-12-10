@@ -226,11 +226,47 @@
         </section>
         <noscript><p class="demo-note">Enable JavaScript to try the sample controls. When the sample iPad opens a weather app, it can ask AdGuard Home for <code>forecast.weather.example</code>. If it reuses an address it saved earlier, AdGuard Home receives no new request. <a href="../guides/windows/">Read the Windows setup guide</a>.</p></noscript>
 
+        <section class="demo-pro-change demo-console" id="pro-change-example" aria-labelledby="pro-change-title">
+            <p class="eyebrow">Icarus Pro feature preview · Fictional data</p>
+            <h2 id="pro-change-title">Review a network change</h2>
+            <p class="demo-pro-lead">You replaced a router and tested the same laptop again. Before the change, a lookup reached AdGuard Home when you entered its address. See how different results after the change affect what you can conclude.</p>
+            <div class="demo-pro-controls" data-pro-change-controls hidden>
+                <label for="pro-change-result">Choose the later DNS evidence</label>
+                <select id="pro-change-result" data-pro-change-select>
+                    <option value="normal">The usual DNS lookup reached AdGuard Home</option>
+                    <option value="direct">A direct lookup was confirmed</option>
+                    <option value="gateway">The log showed the router</option>
+                    <option value="expired">The earlier confirmation expired</option>
+                </select>
+            </div>
+            <ol class="demo-pro-timeline" aria-label="Sample DNS test timeline">
+                <li><span>Before · 18:05 UTC</span><strong>Direct lookup verified</strong></li>
+                <li><span>Change · 18:20 UTC</span><strong>Router replaced</strong></li>
+                <li><span data-pro-change-time>After · 18:32 UTC</span><strong data-pro-change-reading>Normal DNS verified</strong></li>
+            </ol>
+            <div class="demo-debrief" role="status" aria-atomic="true">
+                <h3 data-pro-change-title>One normal lookup was confirmed</h3>
+                <p data-pro-change-why>At 18:32 UTC, AdGuard Home recorded one lookup from the laptop using its usual DNS settings. This covers that test and time.</p>
+                <p><strong>Next check.</strong> <span data-pro-change-next>Run the test again if the laptop’s DNS settings or network change.</span></p>
+            </div>
+            <details class="demo-pro-report">
+                <summary>Preview a shareable summary</summary>
+                <p><strong>Fictional router change.</strong> The tester confirmed both records came from the same laptop.</p>
+                <ul>
+                    <li>Before, 18:05 UTC. Direct lookup verified.</li>
+                    <li>Change, 18:20 UTC. Router replaced.</li>
+                    <li data-pro-change-report>After, 18:32 UTC. Normal DNS verified for one lookup.</li>
+                </ul>
+                <p>The summary contains the test outcomes, observation times, and your confirmation that you tested the same device.</p>
+            </details>
+        </section>
+
         <details class="demo-references">
             <summary>Learn how these examples work on real Wi-Fi</summary>
             <ul>
                 <li>DNS can reuse an address already saved on a device. <a href="https://www.cloudflare.com/learning/dns/what-is-dns/">Cloudflare’s DNS guide</a></li>
                 <li>AdGuard records the names and clients it sees. <a href="https://adguard-dns.io/kb/adguard-home/clients/">AdGuard Home client guide</a></li>
+                <li>Check the device’s DNS path with a test lookup and match it in the resolver’s log. Repeat the check after a setting change. <a href="https://adguard-dns.io/kb/adguard-home/faq/">AdGuard Home testing guide</a> · <a href="https://www.rfc-editor.org/rfc/rfc3512.html#section-2.3">Before-and-after verification guidance</a></li>
                 <li>A home router can forward DNS requests. A browser may use its own DNS service. <a href="https://www.rfc-editor.org/rfc/rfc5625.html">IETF router guidance</a> · <a href="https://support.mozilla.org/en-US/kb/dns-over-https">Firefox DNS settings</a></li>
                 <li>Your device’s private Wi-Fi address can change. <a href="https://support.apple.com/en-us/102509">Apple’s Wi-Fi privacy guide</a></li>
                 <li>Names ending in <code>.example</code> are reserved for examples. <a href="https://www.iana.org/domains/root/db/example.html">IANA’s .example entry</a></li>

@@ -418,3 +418,54 @@ updateOrientation();
 find("walkthrough-controls").hidden = false;
 find("tabs").hidden = false;
 find("reset").hidden = false;
+
+const proChangeResults = {
+    normal: {
+        time: "After · 18:32 UTC",
+        reading: "Normal DNS verified",
+        title: "One normal lookup was confirmed",
+        why: "At 18:32 UTC, AdGuard Home recorded one lookup from the laptop using its usual DNS settings. This covers that test and time.",
+        next: "Run the test again if the laptop’s DNS settings or network change.",
+        report: "After, 18:32 UTC. Normal DNS verified for one lookup.",
+    },
+    direct: {
+        time: "After · 18:32 UTC",
+        reading: "Direct lookup verified",
+        title: "The laptop could reach the resolver",
+        why: "A lookup reached AdGuard Home when you entered its address. The laptop’s usual DNS path still needs a check.",
+        next: "Run the default DNS test on the same laptop and leave the DNS server field blank.",
+        report: "After, 18:32 UTC. Direct lookup verified. Default DNS test still needed.",
+    },
+    gateway: {
+        time: "After · 18:32 UTC",
+        reading: "Router shown as the source",
+        title: "Only the router was identified",
+        why: "AdGuard Home recorded the router as the source. The laptop’s usual DNS path is still unverified.",
+        next: "Repeat both tests from the laptop. Check whether the resolver records the laptop as the source.",
+        report: "After, 18:32 UTC. The router was recorded as the source. Laptop unverified.",
+    },
+    expired: {
+        time: "After · observation time unavailable",
+        reading: "Retest required",
+        title: "The earlier result is useful as history",
+        why: "The receipt calls for another check because the earlier result expired. A new lookup is needed to establish the laptop’s current DNS route.",
+        next: "Run fresh direct and default DNS tests on the same laptop, then save the new result.",
+        report: "After. Retest required. Observation time unavailable.",
+    },
+};
+const proChangeSelect = document.querySelector("[data-pro-change-select]");
+const proChangeFields = Object.fromEntries(
+    Object.keys(proChangeResults.normal).map(key => [key, document.querySelector(`[data-pro-change-${key}]`)])
+);
+
+function renderProChange() {
+    const key = proChangeSelect.value;
+    if (!Object.hasOwn(proChangeResults, key)) return;
+    for (const [field, value] of Object.entries(proChangeResults[key])) {
+        proChangeFields[field].textContent = value;
+    }
+}
+
+proChangeSelect.addEventListener("change", renderProChange);
+renderProChange();
+document.querySelector("[data-pro-change-controls]").hidden = false;

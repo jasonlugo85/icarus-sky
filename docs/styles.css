@@ -336,6 +336,18 @@ nav .nav-download {
 .product-difference p + p { margin-top: .65rem; }
 .product-difference .utility-link { margin-top: .7rem; }
 
+.pro-feature-preview {
+    margin-block: 1.15rem;
+    padding: .85rem 1rem 1rem;
+    border-inline-start: 3px solid var(--teal);
+    background: #eaf0e8;
+}
+.pro-feature-preview h4 {
+    margin: .25rem 0 0;
+    font: 700 1.2rem/1.25 var(--body);
+}
+.pro-feature-preview .utility-link { margin-top: .4rem; }
+
 .sample-label {
     margin: .72rem 0 .5rem;
     color: var(--teal);
