@@ -84,6 +84,12 @@
 }
 
 .lab-tools { margin-top:1rem; border:1px solid var(--lab-line); padding:.55rem .65rem; background:var(--lab-sheet); scroll-margin-top:4.5rem; }
-.lab-tools > summary { cursor:pointer; color:#155349; font:600 .77rem/1.4 var(--lab-mono); }
+.lab-network-guide { color:#155349; font:.77rem/1.4 var(--lab-mono); margin:0 0 .5rem; }
+.lab-network-guide a { color:inherit; text-decoration:underline; }
 .lab-tools .demo-intro { padding-top:1rem; }
 .lab-tools .demo-packet-table { overflow:auto; }
+
+/* Keep the existing interactive network widgets in the same Windows shell. */
+.lab-tools .demo-console,.lab-tools .demo-packets,.lab-tools .demo-pro-example { border-radius:0; box-shadow:none; }
+.lab-tools .demo-window-bar { background:var(--lab-nav); }
+.lab-tools .demo-tabs button[aria-selected="true"] { border-color:var(--lab-teal); }
