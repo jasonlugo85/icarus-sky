@@ -32,45 +32,79 @@
     </header>
 
     <main class="frame demo-main" id="main-content" tabindex="-1">
+        <section class="lab" id="practice-lab" aria-labelledby="lab-title">
+            <div class="lab-titlebar">
+                <img src="../assets/icarus-mark.png" alt="" width="16" height="16">
+                <span>Icarus Sky</span>
+                <span class="lab-mode">Browser Demo</span>
+            </div>
+            <div class="lab-shell">
+                <nav class="lab-nav" aria-label="Icarus Sky demo navigation">
+                    <strong>Icarus Sky</strong>
+                    <p>Monitor</p>
+                    <a href="#demo-console" data-lab-nav="overview" aria-current="location">Overview</a>
+                    <a href="#demo-dns" data-lab-nav="network">Network</a>
+                    <p>Learn</p>
+                    <a href="#lab-exercise" data-lab-nav="practice">Learning lab</a>
+                    <a href="#lab-results" data-lab-nav="evidence">Evidence</a>
+                </nav>
+                <div class="lab-main">
+                    <header class="lab-head">
+                        <h1 id="lab-title" data-lab-view-title>Overview</h1>
+                        <div class="lab-head-actions"><span>Sample data</span><button type="button" class="lab-reset" data-lab-reset hidden>Reset demo</button></div>
+                    </header>
+                    <div class="lab-summary">
+                        <p data-lab-progress-text>0 of 4 checkpoints complete</p>
+                        <progress data-lab-progress value="0" max="4" aria-label="Lab progress"></progress>
+                        <p>Fictional demo. Progress lasts until this page closes or reloads.</p>
+                    </div>
+                    <noscript><p>Enable JavaScript to use the interactive practice controls, or open the Windows setup guide above.</p></noscript>
+                    <div class="lab-workspace" data-lab hidden>
+                        <div class="lab-tabs" aria-label="Learning lab sections">
+                            <a href="#lab-exercise" aria-current="location">Practice and test</a>
+                            <a href="#lab-results">Results and evidence</a>
+                        </div>
+                        <div class="lab-panel" id="lab-exercise">
+                            <div class="lab-exercise-header">
+                                <span>Exercise</span>
+                                <h2 data-lab-task tabindex="-1"></h2>
+                            </div>
+                            <p class="lab-case">A new device appeared after the living-room TV was set up. Identify it, check its DNS route, and leave evidence another person can understand.</p>
+                            <p data-lab-instruction></p>
+                            <ol class="lab-objectives" aria-label="Checkpoints">
+                                <li data-lab-step="0">Identify the new device</li>
+                                <li data-lab-step="1">Compare two DNS paths</li>
+                                <li data-lab-step="2">Save a coverage receipt</li>
+                                <li data-lab-step="3">Export a redacted report</li>
+                            </ol>
+                            <div class="lab-console-head"><span>Sample session</span></div>
+                            <pre data-lab-output aria-label="Simulated evidence" tabindex="0">Lab session ready. No checks run.</pre>
+                            <div class="lab-actions" data-lab-actions></div>
+                            <p class="lab-view-hint" data-lab-view-hint hidden></p>
+                            <p class="lab-feedback" data-lab-feedback role="status"></p>
+                            <section id="lab-results" class="lab-results" aria-labelledby="lab-results-title">
+                                <h3 id="lab-results-title">Results</h3>
+                                <table>
+                                    <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Observed</th></tr></thead>
+                                    <tbody>
+                                        <tr><td data-lab-result="0">Pending</td><th scope="row">Inventory</th><td>Match the setup note</td><td data-lab-observed="0">Not checked</td></tr>
+                                        <tr><td data-lab-result="1">Pending</td><th scope="row">DNS path</th><td>Compare both tests</td><td data-lab-observed="1">Not checked</td></tr>
+                                        <tr><td data-lab-result="2">Pending</td><th scope="row">Coverage receipt</th><td>Save a local copy</td><td data-lab-observed="2">Not generated</td></tr>
+                                        <tr><td data-lab-result="3">Pending</td><th scope="row">Handoff report</th><td>Exclude raw history</td><td data-lab-observed="3">Not generated</td></tr>
+                                    </tbody>
+                                </table>
+                            </section>
+                        </div>
+                    </div>
+                    <details class="lab-tools" data-lab-tools id="lab-network-tools" hidden>
+                        <summary>Network tools and reference examples</summary>
+
         <section class="demo-intro" aria-labelledby="demo-title">
-            <p class="eyebrow">Browser demo · practice lab</p>
-            <h1 id="demo-title">Practice in a sample home network</h1>
-            <p><strong>No download or install required.</strong> Try the demo in Google Chrome or Microsoft Edge. Add an iPad, a Fire TV Stick, or a Windows or Linux laptop and see what Icarus Sky can show about it.</p>
-            <p>Everything here is made up. The demo leaves your own Wi-Fi, devices, and DNS settings alone.</p>
+            <h2 id="demo-title">Network tools</h2>
             <p class="demo-difference" id="why-icarus-demo"><strong>Why Icarus Sky?</strong> Add a Fire TV Stick and try the same activity with different ways of looking up addresses. See why the sample DNS log may show the device, the router, or no new request. <a href="#sample-packets">Inspect a sample packet</a> to see where it went.</p>
         </section>
 
-        <section class="lab" id="practice-lab" aria-labelledby="lab-title">
-            <header class="lab-head">
-                <div><p class="eyebrow">Interactive browser lab</p><h2 id="lab-title">Investigate a home network</h2><p>Follow the lab brief, run simulated checks, and collect evidence.</p></div>
-                <button type="button" class="lab-reset" data-lab-reset hidden>Reset lab</button>
-            </header>
-            <noscript><p>Enable JavaScript to use the interactive lab. The examples below are still available.</p></noscript>
-            <div class="lab-workspace" data-lab hidden>
-                <aside class="lab-brief" aria-label="Lab objectives">
-                    <div class="lab-overline">Mission brief</div>
-                    <p>A new device appeared after the living-room TV was set up. Identify it, check its DNS route, and leave evidence another person can understand.</p>
-                    <ol class="lab-objectives">
-                        <li data-lab-step="0">Identify the new device</li>
-                        <li data-lab-step="1">Compare two DNS paths</li>
-                        <li data-lab-step="2">Save a coverage receipt</li>
-                        <li data-lab-step="3">Export a redacted report</li>
-                    </ol>
-                    <progress data-lab-progress value="0" max="4" aria-label="Lab progress"></progress>
-                    <p data-lab-progress-text>0 of 4 checkpoints complete</p>
-                </aside>
-                <div class="lab-console">
-                    <p class="lab-overline">Simulation console <span>● Offline scenario</span></p>
-                    <h3 data-lab-task tabindex="-1"></h3>
-                    <p data-lab-instruction></p>
-                    <div class="lab-actions" data-lab-actions></div>
-                    <pre data-lab-output aria-label="Simulated evidence" tabindex="0">Lab session ready. No checks run.</pre>
-                    <p class="lab-feedback" data-lab-feedback role="status"></p>
-                </div>
-            </div>
-        </section>
-
-        <section class="demo-walkthrough" aria-labelledby="demo-walkthrough-title">
+        <section class="demo-walkthrough" hidden aria-labelledby="demo-walkthrough-title">
             <div class="demo-walkthrough-heading">
                 <h2 id="demo-walkthrough-title">Take the guided walkthrough</h2>
                 <div class="demo-actions" data-demo-walkthrough-controls hidden>
@@ -86,12 +120,8 @@
             </ol>
         </section>
 
-        <section class="demo-console" aria-label="Sample network dashboard">
-            <div class="demo-window-bar">
-                <span class="demo-window-title">Icarus Sky</span>
-                <span class="demo-sample">Sample data</span>
-                <button class="demo-reset" type="button" data-demo-reset hidden>Reset demo</button>
-            </div>
+        <section class="demo-console" id="demo-console" aria-label="Network tools">
+            <button class="demo-reset lab-legacy-reset" type="button" data-demo-reset hidden aria-hidden="true" tabindex="-1">Reset sample activity</button>
             <div class="demo-workspace">
                 <div class="demo-tabs" role="tablist" aria-label="Dashboard views" aria-orientation="vertical" data-demo-tabs hidden>
                     <button id="demo-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="demo-overview">Overview</button>
@@ -313,6 +343,11 @@
                 <li>Names ending in <code>.example</code> are reserved for examples. <a href="https://www.iana.org/domains/root/db/example.html">IANA’s .example entry</a></li>
             </ul>
         </details>
+
+                    </details>
+                </div>
+            </div>
+        </section>
 
         <section class="demo-next" aria-labelledby="demo-next-title">
             <div>
