@@ -2,7 +2,7 @@
 
 Icarus Sky is a Windows 11 desktop app for monitoring your PC and the home Wi‑Fi you manage. Use Demo mode to explore the dashboard, network views, and Learning Lab with fictional data.
 
-**[Download Preview 6 for Windows](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.6)** · [Project website](https://jasonlugo85.github.io/icarus-sky/)
+**[Download free Preview 6 for Windows](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.6)** · [Project website](https://jasonlugo85.github.io/icarus-sky/)
 
 **Requirements**  
 Windows 11 x64 and 64-bit Python 3.11 or later with Tkinter. Live monitoring uses Windows PowerShell 5.1. Microsoft Edge WebView2 enables the embedded dashboard. The native dashboard is available when WebView2 cannot load.
@@ -40,6 +40,17 @@ In Preview 6, select a row in **Device coverage** to view its **Coverage receipt
 Preview 4 passed both lookups on a physical Android phone connected to Xfinity Wi-Fi. The isolated Windows test profile showed **Normal DNS verified** for the phone. See the release guide for the full test procedure and coverage limits. [Preview 4 setup and test results](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.4)
 
 Physical second-device testing for Preview 6 is pending.
+
+## Guided Setup and Icarus Pro
+
+**Guided Setup** costs **$39 USD one time** for a 60-minute session on one Windows 11 PC. If you already use a local AdGuard Home resolver, the session can include a DNS check for one additional device you own. You can check out after the seller approves your request. [Request Guided Setup on Payhip](https://payhip.com/b/1E5kx)
+
+**Free Icarus Sky** includes Windows monitoring, Demo mode, Learning Lab PDF reports, and individual Live DNS coverage receipts.
+
+**Icarus Pro for Windows** is in development. The planned one-time price is **$19.99 USD**.
+
+- **DNS Receipt Comparison.** Compare two saved Preview 6 receipt text files to see what changed between DNS checks.
+- **Investigation Reports.** Review locally recorded findings from the last 24 hours, 7 days, or 30 days and export a redacted summary to share.
 
 ## Help test the preview
 
