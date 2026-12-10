@@ -184,23 +184,42 @@ if (lab) {
         feedback.textContent = "Lab reset.";
         task.focus();
     });
-    function revealTools(hash, scroll = false) {
+    const rail = [...root.querySelectorAll("[data-lab-nav]")];
+    const destinations = {
+        overview: "Overview",
+        network: "Network",
+        practice: "Learning lab",
+        evidence: "Evidence",
+    };
+
+    function showView(hash, scroll = false) {
         const id = hash.replace(/^#/, "");
         const target = id && document.getElementById(id);
-        if (!target || !tools.contains(target)) return;
-        tools.open = true;
+        if (target && !root.contains(target)) {
+            if (lab.hidden && tools.hidden) lab.hidden = false;
+            return;
+        }
+        const networkView = Boolean(target && tools.contains(target));
+        const view = networkView ? (id === "demo-console" ? "overview" : "network")
+            : id === "lab-results" ? "evidence" : "practice";
+        lab.hidden = networkView;
+        tools.hidden = !networkView;
+        get("view-title").textContent = destinations[view];
+        for (const link of rail) {
+            if (link.dataset.labNav === view) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        }
         if (id === "demo-console") document.getElementById("demo-tab-overview")?.click();
         if (id === "demo-dns") document.getElementById("demo-tab-dns")?.click();
-        if (scroll) target.scrollIntoView({block:"start"});
+        if (scroll && target) target.scrollIntoView({block:"start"});
     }
 
     root.addEventListener("click", (event) => {
         const link = event.target.closest("a[href^='#']");
-        if (link) revealTools(link.hash);
+        if (link) showView(link.hash);
     });
-    window.addEventListener("hashchange", () => revealTools(window.location.hash, true));
-    revealTools(window.location.hash, true);
+    window.addEventListener("hashchange", () => showView(window.location.hash, true));
     render();
-    lab.hidden = false;
     get("reset").hidden = false;
+    showView(window.location.hash, true);
 }
