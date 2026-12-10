@@ -42,16 +42,16 @@
                 <nav class="lab-nav" aria-label="Icarus Sky demo navigation">
                     <strong>Icarus Sky</strong>
                     <p>Monitor</p>
-                    <a href="#demo-console" data-lab-nav="overview">Overview</a>
+                    <a href="#demo-console" data-lab-nav="overview" aria-current="location">Overview</a>
                     <a href="#demo-dns" data-lab-nav="network">Network</a>
                     <p>Learn</p>
-                    <a href="#practice-lab" data-lab-nav="practice" aria-current="location">Learning lab</a>
+                    <a href="#lab-exercise" data-lab-nav="practice">Learning lab</a>
                     <a href="#lab-results" data-lab-nav="evidence">Evidence</a>
                 </nav>
                 <div class="lab-main">
                     <header class="lab-head">
-                        <h1 id="lab-title" data-lab-view-title>Learning lab</h1>
-                        <div class="lab-head-actions"><a class="lab-button" href="#demo-console">Dashboard</a><span>Sample data</span></div>
+                        <h1 id="lab-title" data-lab-view-title>Overview</h1>
+                        <div class="lab-head-actions"><span>Sample data</span><button type="button" class="lab-reset" data-lab-reset hidden>Reset demo</button></div>
                     </header>
                     <div class="lab-summary">
                         <p data-lab-progress-text>0 of 4 checkpoints complete</p>
@@ -77,9 +77,10 @@
                                 <li data-lab-step="2">Save a coverage receipt</li>
                                 <li data-lab-step="3">Export a redacted report</li>
                             </ol>
-                            <div class="lab-console-head"><span>Sample session</span><button type="button" class="lab-reset" data-lab-reset hidden>Reset lab</button></div>
+                            <div class="lab-console-head"><span>Sample session</span></div>
                             <pre data-lab-output aria-label="Simulated evidence" tabindex="0">Lab session ready. No checks run.</pre>
                             <div class="lab-actions" data-lab-actions></div>
+                            <p class="lab-view-hint" data-lab-view-hint hidden></p>
                             <p class="lab-feedback" data-lab-feedback role="status"></p>
                             <section id="lab-results" class="lab-results" aria-labelledby="lab-results-title">
                                 <h3 id="lab-results-title">Results</h3>
@@ -95,13 +96,11 @@
                             </section>
                         </div>
                     </div>
-                    <div class="lab-tools" data-lab-tools id="lab-network-tools" hidden>
-                        <p class="lab-network-guide"><a href="#practice-lab">Continue the exercise</a> at your current checkpoint.</p>
+                    <details class="lab-tools" data-lab-tools id="lab-network-tools" hidden>
+                        <summary>Network tools and reference examples</summary>
+
         <section class="demo-intro" aria-labelledby="demo-title">
-            <p class="eyebrow">Network tools</p>
-            <h2 id="demo-title">Explore additional network tools</h2>
-            <p><strong>No download or install required.</strong> Try the demo in Google Chrome or Microsoft Edge. Try adding a device, generating fictional DNS traffic, or inspecting a sample packet.</p>
-            <p>Everything here is made up. The demo leaves your own Wi-Fi, devices, and DNS settings alone.</p>
+            <h2 id="demo-title">Network tools</h2>
             <p class="demo-difference" id="why-icarus-demo"><strong>Why Icarus Sky?</strong> Add a Fire TV Stick and try the same activity with different ways of looking up addresses. See why the sample DNS log may show the device, the router, or no new request. <a href="#sample-packets">Inspect a sample packet</a> to see where it went.</p>
         </section>
 
@@ -121,12 +120,8 @@
             </ol>
         </section>
 
-        <section class="demo-console" id="demo-console" aria-label="Sample network dashboard">
-            <div class="demo-window-bar">
-                <span class="demo-window-title">Icarus Sky</span>
-                <span class="demo-sample">Sample data</span>
-                <button class="demo-reset" type="button" data-demo-reset hidden>Reset demo</button>
-            </div>
+        <section class="demo-console" id="demo-console" aria-label="Network tools">
+            <button class="demo-reset lab-legacy-reset" type="button" data-demo-reset hidden aria-hidden="true" tabindex="-1">Reset sample activity</button>
             <div class="demo-workspace">
                 <div class="demo-tabs" role="tablist" aria-label="Dashboard views" aria-orientation="vertical" data-demo-tabs hidden>
                     <button id="demo-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="demo-overview">Overview</button>
@@ -349,7 +344,7 @@
             </ul>
         </details>
 
-                    </div>
+                    </details>
                 </div>
             </div>
         </section>
