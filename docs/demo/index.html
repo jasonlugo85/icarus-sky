@@ -35,6 +35,7 @@
             <h1 id="demo-title">Explore a sample home network</h1>
             <p><strong>No download or install required.</strong> Add an iPad or Fire TV Stick, try an everyday activity, and see what Icarus Sky can show about it.</p>
             <p>Everything here is made up. The demo leaves your own Wi-Fi, devices, and DNS settings alone.</p>
+            <p class="demo-difference" id="why-icarus-demo"><strong>Why Icarus Sky?</strong> Add a Fire TV Stick and try the same activity with different ways of looking up addresses. See why the sample DNS log may show the device, the router, or no new request. Under <strong>Live DNS</strong>, inspect a sample packet to see where it went.</p>
         </section>
 
         <section class="demo-walkthrough" aria-labelledby="demo-walkthrough-title">
@@ -163,6 +164,37 @@
                             <p>A DNS entry tells you which name was looked up. Apps can ask for addresses in the background, so the log can’t tell you what someone actually watched or which page they opened.</p>
                             <p>On your own Wi-Fi, open <strong>Network → Live DNS → Device coverage</strong> in the Windows app. Run a direct test first to see if a device can reach AdGuard Home, then a default DNS test to see where its usual requests go at that moment. <a href="../guides/android/">See a real setup example</a></p>
                         </div>
+                        <section class="demo-packets" aria-labelledby="demo-packets-title">
+                            <h3 id="demo-packets-title">Inspect a sample packet</h3>
+                            <p>A packet is one message on the network. In this sample, a Fire TV Stick asks for an address, gets a reply, and sends a packet to that address. Compare the three packets and open one below to see its details.</p>
+                            <table class="demo-table demo-packet-table">
+                                <caption class="sr-only">Three fictional packets from a Fire TV Stick activity</caption>
+                                <thead><tr><th scope="col">Packet</th><th scope="col">From → To</th><th scope="col">Protocol</th></tr></thead>
+                                <tbody>
+                                    <tr><td>1. DNS request</td><td><code>192.0.2.14</code> <span aria-hidden="true">→</span><span class="sr-only"> to </span> <code>192.0.2.53</code></td><td>UDP</td></tr>
+                                    <tr><td>2. DNS reply</td><td><code>192.0.2.53</code> <span aria-hidden="true">→</span><span class="sr-only"> to </span> <code>192.0.2.14</code></td><td>UDP</td></tr>
+                                    <tr><td>3. Web connection</td><td><code>192.0.2.14</code> <span aria-hidden="true">→</span><span class="sr-only"> to </span> <code>198.51.100.24</code></td><td>TCP</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="demo-packet-details">
+                                <details name="demo-packet">
+                                    <summary>1. Inspect the DNS request</summary>
+                                    <p>The Fire TV Stick sends a UDP packet to port 53 on the DNS server. A port is a number used to reach a service on a device.</p>
+                                    <dl><div><dt>Source port</dt><dd>53000</dd></div><div><dt>Destination port</dt><dd>53</dd></div><div><dt>Saved / original size</dt><dd>76 / 76 bytes</dd></div></dl>
+                                </details>
+                                <details name="demo-packet">
+                                    <summary>2. Inspect the DNS reply</summary>
+                                    <p>The DNS server sends its reply to the Fire TV Stick. Compare this row with packet 1. The addresses and ports are reversed.</p>
+                                    <dl><div><dt>Source port</dt><dd>53</dd></div><div><dt>Destination port</dt><dd>53000</dd></div><div><dt>Saved / original size</dt><dd>92 / 92 bytes</dd></div></dl>
+                                </details>
+                                <details name="demo-packet">
+                                    <summary>3. Inspect the web connection</summary>
+                                    <p>The Fire TV Stick sends a TCP packet to port 443, commonly used for HTTPS. The port gives you a clue about the service. This recording saved only the start of the packet.</p>
+                                    <dl><div><dt>Source port</dt><dd>49220</dd></div><div><dt>Destination port</dt><dd>443</dd></div><div><dt>Saved / original size</dt><dd>128 / 1,514 bytes</dd></div></dl>
+                                </details>
+                            </div>
+                            <p class="demo-packet-note">The protocol, such as UDP or TCP, describes how the packet is sent. The saved size is how much of the packet the capture kept. The original size is what the recorder reported on the network. A capture only covers traffic seen where it was recorded.</p>
+                        </section>
                     </section>
 
                     <section class="demo-panel" id="demo-docker" role="tabpanel" aria-labelledby="demo-tab-docker" tabindex="0" hidden>

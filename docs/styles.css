@@ -326,6 +326,16 @@ nav .nav-download {
     color: var(--muted);
 }
 
+.product-difference {
+    align-items: start;
+    padding-block: clamp(1.4rem, 3vw, 2.6rem);
+    border-block: 1px solid var(--line);
+    margin-bottom: 0;
+}
+
+.product-difference p + p { margin-top: .65rem; }
+.product-difference .utility-link { margin-top: .7rem; }
+
 .sample-label {
     margin: .72rem 0 .5rem;
     color: var(--teal);
