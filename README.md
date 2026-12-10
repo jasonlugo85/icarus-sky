@@ -35,7 +35,7 @@ Run `Start-Demo.cmd --preflight` from a terminal in the extracted folder to diag
 
 Run `Start-IcarusSky.cmd`, then choose **Set home Wi-Fi** to review and approve the baseline for the network you manage. **Network → Live DNS → Set up Live DNS** offers a PC-only trial, setup for home devices, and a connection to an existing local AdGuard Home resolver. Live DNS shows domain lookups from clients using the resolver. The ZIP includes the operating guide and the optional Docker setup.
 
-Open **Network → Live DNS → Device coverage** to verify a second device. First run the generated lookup with the listed resolver specified. Then run the new lookup using the device's normal DNS settings. The coverage table records the result and the time of the test.
+Open **Network → Live DNS → Device coverage** to verify a second device. First run the generated lookup with the listed resolver specified. Then run the new lookup using the device's normal DNS settings. The coverage table records the result and the time of the test. Follow the [Windows and Linux computer steps](https://jasonlugo85.github.io/icarus-sky/guides/windows/#second-computer) or the [Android steps](https://jasonlugo85.github.io/icarus-sky/guides/android/).
 
 In Preview 6, select a row in **Device coverage** to view its **Coverage receipt**. Copy or save the receipt to share the status, scope, and any recorded observation or expiry times. The export leaves out device identifiers, DNS history, and raw logs. [Try a fictional sample receipt](https://jasonlugo85.github.io/icarus-sky/coverage/#receipt)
 

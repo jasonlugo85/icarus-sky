@@ -61,6 +61,12 @@ export const catalog = {
             { name: "Check for system updates", domains: ["updates.computer.example"] },
         ],
     },
+    "linux-laptop": {
+        name: "Linux laptop", type: "Computer", activities: [
+            { name: "Open a website", domains: ["www.news.example", "images.news.example"] },
+            { name: "Check for software updates", domains: ["packages.linux.example", "mirrors.linux.example"] },
+        ],
+    },
     printer: {
         name: "Wi-Fi printer", type: "Printer", activities: [
             { name: "Check for firmware updates", domains: ["updates.printer.example"] },
