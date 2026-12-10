@@ -149,8 +149,9 @@ nav .nav-download:hover {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: radial-gradient(ellipse at 84% 10%, #3c605a 0%, transparent 50%),
-        radial-gradient(ellipse at 73% 116%, #275151 0%, transparent 63%), #10282c;
+    background: radial-gradient(ellipse at 96% 20%, #385a5a 0%, transparent 54%),
+        radial-gradient(ellipse at 69% 110%, #1c454c 0%, transparent 60%),
+        linear-gradient(112deg, #0d2025 8%, #132d34 66%, #182d34);
 }
 
 .hero-inner {
@@ -276,6 +277,7 @@ nav .nav-download {
     position: absolute;
     inset: 0 0 0 39%;
     min-width: 0;
+    pointer-events: none;
 }
 
 .flight-board {
@@ -283,13 +285,14 @@ nav .nav-download {
     position: absolute;
     inset: 0;
     align-items: center;
-    mask-image: linear-gradient(90deg, transparent, #000 13%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 96%, transparent);
 }
 
 .flight-board > * {
     width: 100%;
     height: auto;
-    aspect-ratio: 820 / 620;
+    aspect-ratio: 3 / 2;
+    mask-image: linear-gradient(180deg, transparent, #000 13%, #000 88%, transparent);
 }
 
 .flight-board canvas { display: block; }
@@ -694,7 +697,7 @@ nav .nav-download {
         inset: auto;
         width: calc(100% + var(--gutter) + var(--gutter));
         margin-inline: calc(0px - var(--gutter));
-        aspect-ratio: 1.85;
+        aspect-ratio: 3 / 2;
     }
     .feature-panel { grid-template: "preview" "copy" / minmax(0, 1fr); }
     .principles dl > div { grid-template-columns: minmax(0, 1fr); }
@@ -710,7 +713,7 @@ nav .nav-download {
     .hero .actions { margin-top: 1.15rem; }
     .hero .eyebrow { font-size: .72rem; }
     .hero .eyebrow::before { flex-basis: 1.05rem; }
-    .flight-art { margin-top: .6rem; aspect-ratio: 1.45; }
+    .flight-art { margin-top: .5rem; }
     .feature-tabs { display: flex; flex-wrap: wrap; gap: .25rem; }
     .feature-tabs button { flex: 1 0 auto; min-height: 2.8rem; padding: .48rem .55rem; font-size: .82rem; }
 
