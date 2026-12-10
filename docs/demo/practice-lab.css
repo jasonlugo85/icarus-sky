@@ -91,5 +91,9 @@
 
 /* Keep the existing interactive network widgets in the same Windows shell. */
 .lab-tools .demo-console,.lab-tools .demo-packets,.lab-tools .demo-pro-example { border-radius:0; box-shadow:none; }
-.lab-tools .demo-window-bar { background:var(--lab-nav); }
+.lab .lab-legacy-reset { display:none !important; }
+.lab-view-hint { margin:.55rem 0; color:#155349; }
+.lab-console-head { min-height:1.65rem; }
 .lab-tools .demo-tabs button[aria-selected="true"] { border-color:var(--lab-teal); }
+
+.lab-tools > summary { cursor:pointer; color:#155349; font:600 .77rem/1.4 var(--lab-mono); }
