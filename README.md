@@ -52,7 +52,7 @@ Physical second-device testing for Preview 6 is pending.
 - **DNS Receipt Comparison.** Compare two saved Preview 6 receipt text files to see what changed between DNS checks.
 - **Investigation Reports.** Review locally recorded findings from the last 24 hours, 7 days, or 30 days and export a redacted summary to share.
 
-After checkout, Payhip provides your activation code on the download page. Verify and extract the Windows ZIP, then run `Start-IcarusPro.cmd`. Open **License**, paste your code, and select **Activate**.
+After checkout, use the Pro setup guide to verify the Windows ZIP, activate with your Payhip code, and switch from Demo to live monitoring. [Set up Icarus Pro on Windows](https://jasonlugo85.github.io/icarus-sky/guides/windows/#pro-setup)
 
 ## Help test the preview
 

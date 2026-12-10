@@ -49,6 +49,7 @@
                 <ul>
                     <li><a href="#requirements">Check requirements</a></li>
                     <li><a href="#verify">Verify the download</a></li>
+                    <li><a href="#pro-setup">Set up Icarus Pro</a></li>
                     <li><a href="#start-demo">Start Demo mode</a></li>
                     <li><a href="#test-feedback">Share test results</a></li>
                     <li><a href="#live">Start live monitoring</a></li>
@@ -75,6 +76,28 @@
                     </ol>
                     <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Preview6-Windows.zip -Algorithm SHA256).Hash</code></pre>
                     <p>Compare the output with the checksum file and the <strong>Windows ZIP SHA-256</strong> value in the verified <code>v0.1.0-preview.6</code> tag. The Windows package itself is unsigned. <a href="https://github.com/jasonlugo85/icarus-sky/tags">Find Preview 6 under Tags</a></p>
+                </section>
+
+                <section id="pro-setup" aria-labelledby="pro-setup-heading">
+                    <h2 id="pro-setup-heading">Set up Icarus Pro</h2>
+                    <p>After buying Icarus Pro, download <code>Icarus-Pro-Activation-Review-Windows.zip</code> and <code>Icarus-Pro-Activation-Review-Windows.sha256</code> from Payhip. Keep the activation code from the download page and your Payhip receipt. Check the <a href="#requirements">Windows requirements</a> before opening the app.</p>
+
+                    <h3>Verify the paid ZIP</h3>
+                    <p>Save both files in the same folder and open PowerShell there. Run these commands to calculate the ZIP’s SHA-256 hash and display the expected value.</p>
+                    <pre><code>(Get-FileHash -LiteralPath .\Icarus-Pro-Activation-Review-Windows.zip -Algorithm SHA256).Hash
+Get-Content -LiteralPath .\Icarus-Pro-Activation-Review-Windows.sha256</code></pre>
+                    <p>Compare the calculated hash with the first value in the checksum file. If the values match, right-click the ZIP and choose <strong>Extract All</strong>. Keep all the extracted files together.</p>
+
+                    <h3>Activate in Demo, then open Live mode</h3>
+                    <ol>
+                        <li>Open the extracted <code>IcarusSky</code> folder and run <code>Start-IcarusPro.cmd</code>. It opens Demo in your Pro profile.</li>
+                        <li>Choose <strong>License</strong> on the dashboard. Paste your Payhip activation code, select <strong>Activate</strong>, and confirm the status reads <strong>Activated</strong>.</li>
+                        <li>Close the Demo window before running <code>Start-IcarusSky.cmd</code> from this same paid folder. Both launchers use the same Pro profile by default, so activation carries into Live mode.</li>
+                    </ol>
+                    <p>Pro uses a separate profile from free Icarus Sky. Follow <a href="#live">Start live monitoring</a> to enroll your Wi-Fi in the Pro profile. For a startup issue, follow <a href="#preflight">Troubleshoot startup</a> from the paid folder.</p>
+                    <div class="guide-note">
+                        <p><strong>Recover your activation code.</strong> Open the download link in your Payhip receipt to find your code. When contacting support, share the step that failed and keep your activation code private.</p>
+                    </div>
                 </section>
 
                 <section id="start-demo" aria-labelledby="demo-heading">
