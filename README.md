@@ -47,10 +47,12 @@ Physical second-device testing for Preview 6 is pending.
 
 **Free Icarus Sky** includes Windows monitoring, Demo mode, Learning Lab PDF reports, and individual Live DNS coverage receipts.
 
-**Icarus Pro for Windows** is in development. The planned one-time price is **$19.99 USD**.
+**Icarus Pro for Windows** is available from C4 Industries for **$19.99 USD one time**. [Buy Icarus Pro on Payhip](https://payhip.com/b/ZkY5D)
 
 - **DNS Receipt Comparison.** Compare two saved Preview 6 receipt text files to see what changed between DNS checks.
 - **Investigation Reports.** Review locally recorded findings from the last 24 hours, 7 days, or 30 days and export a redacted summary to share.
+
+After checkout, Payhip provides your activation code on the download page. Verify and extract the Windows ZIP, then run `Start-IcarusPro.cmd`. Open **License**, paste your code, and select **Activate**.
 
 ## Help test the preview
 
