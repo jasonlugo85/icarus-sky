@@ -23,7 +23,7 @@ Extract the ZIP once all three values match.
 
 ## Try Demo mode
 
-[Open the browser demo](https://jasonlugo85.github.io/icarus-sky/demo/) to explore sample devices, DNS requests, and a Docker check without installing anything. Follow these steps to try the Windows app’s Demo mode.
+[Open the browser demo](https://jasonlugo85.github.io/icarus-sky/demo/) to add fictional household devices, simulate everyday activities, and see what their DNS requests would look like. You can try an optional Docker check in the same browser. Follow these steps to try the Windows app’s Demo mode.
 
 1. [Verify the download](#verify-the-windows-download) and extract the entire ZIP to a local folder.
 2. Open the extracted `IcarusSky` folder and run `Start-Demo.cmd`.

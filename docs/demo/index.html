@@ -4,15 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Try the browser demo | Icarus Sky</title>
-    <meta name="description" content="Try Icarus Sky with a fictional home network. Review a new device, explore DNS coverage, and run a sample Docker isolation check in your browser.">
+    <meta name="description" content="Add an iPad, Fire TV Stick, or other household device to a sample network. Simulate everyday activity and see how Icarus Sky would show its DNS requests.">
     <meta name="theme-color" content="#142823">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/demo/">
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="demo.css">
-    <script src="demo.js" defer></script>
+    <script src="demo.js" type="module"></script>
 </head>
-<body>
+<body class="demo-page">
     <a class="skip" href="#main-content">Skip to content</a>
     <header class="masthead">
         <div class="frame masthead-inner">
@@ -32,22 +33,23 @@
         <section class="demo-intro" aria-labelledby="demo-title">
             <p class="eyebrow">Browser demo</p>
             <h1 id="demo-title">Explore a sample home network</h1>
-            <p><strong>No download or install required.</strong> Try three tasks using a fictional home network right here in your browser.</p>
-            <p>Select <strong>Start walkthrough</strong> below. Each step tells you what to click and explains what you’re seeing.</p>
+            <p><strong>No download or install required.</strong> Add an iPad or Fire TV Stick, try an everyday activity, and see what Icarus Sky can show about it.</p>
+            <p>Everything here is made up. The demo leaves your own Wi-Fi, devices, and DNS settings alone.</p>
         </section>
 
         <section class="demo-walkthrough" aria-labelledby="demo-walkthrough-title">
             <div class="demo-walkthrough-heading">
                 <h2 id="demo-walkthrough-title">Take the guided walkthrough</h2>
                 <div class="demo-actions" data-demo-walkthrough-controls hidden>
-                    <p class="demo-progress" data-demo-walkthrough-progress>0 of 3 tasks complete</p>
+                    <p class="demo-progress" data-demo-walkthrough-progress>0 of 4 tasks complete</p>
                     <button class="demo-action demo-action-primary" type="button" data-demo-walkthrough-next>Start walkthrough</button>
                 </div>
             </div>
-            <ol class="demo-steps">
-                <li><h3>Review a new device</h3><p>Add the fictional Guest phone and mark it reviewed.</p></li>
-                <li><h3>Check address requests</h3><p>Compare the entries for Demo laptop and Guest tablet.</p></li>
-                <li><h3>Run a Docker check</h3><p>Check two sample containers and compare who can connect to them.</p></li>
+            <ol class="demo-steps" data-demo-steps>
+                <li><h3>Add a device</h3><p>Choose a household device, then review the new entry.</p></li>
+                <li><h3>Make a DNS request</h3><p>Try an activity and see the website or app names it looks up.</p></li>
+                <li><h3>See why a request is missing</h3><p>Try the same activity with a different DNS route.</p></li>
+                <li><h3>Check Docker <small>Optional</small></h3><p>Compare two examples of how a program can accept connections.</p></li>
             </ol>
         </section>
 
@@ -61,16 +63,16 @@
                 <div class="demo-tabs" role="tablist" aria-label="Dashboard views" aria-orientation="vertical" data-demo-tabs hidden>
                     <button id="demo-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="demo-overview">Overview</button>
                     <button id="demo-tab-devices" type="button" role="tab" aria-selected="false" aria-controls="demo-devices" tabindex="-1">Devices</button>
-                    <button id="demo-tab-dns" type="button" role="tab" aria-selected="false" aria-controls="demo-dns" tabindex="-1">DNS coverage</button>
+                    <button id="demo-tab-dns" type="button" role="tab" aria-selected="false" aria-controls="demo-dns" tabindex="-1">Live DNS</button>
                     <button id="demo-tab-docker" type="button" role="tab" aria-selected="false" aria-controls="demo-docker" tabindex="-1">Docker</button>
                 </div>
 
                 <div class="demo-panels">
                     <section class="demo-panel" id="demo-overview" role="tabpanel" aria-labelledby="demo-tab-overview" tabindex="0">
-                        <h2>Home network</h2>
+                        <h2 tabindex="-1">Home network</h2>
                         <dl class="demo-readouts" aria-label="Sample network snapshot">
-                            <div><dt>Devices seen</dt><dd data-demo-device-count>4</dd></div>
-                            <div><dt>Devices in the sample DNS log</dt><dd data-demo-dns-count>2 of 4</dd></div>
+                            <div><dt>Devices seen</dt><dd data-demo-device-count>3</dd></div>
+                            <div><dt>Devices in the sample DNS log</dt><dd data-demo-dns-count>0 of 3</dd></div>
                             <div><dt>Docker isolation</dt><dd data-demo-docker-status>Check ready</dd></div>
                         </dl>
                         <div class="demo-overview-art">
@@ -79,54 +81,92 @@
                             </figure>
                             <div class="demo-finding">
                                 <h3>Findings</h3>
-                                <span class="demo-pill" data-demo-finding-label>Coverage gap</span>
-                                <p data-demo-finding>Guest tablet has no sample requests in AdGuard Home.</p>
+                                <span class="demo-pill" data-demo-finding-label>Ready to explore</span>
+                                <p data-demo-finding>Add a device to see a new-device finding here.</p>
                             </div>
                         </div>
                     </section>
 
                     <section class="demo-panel" id="demo-devices" role="tabpanel" aria-labelledby="demo-tab-devices" tabindex="0" hidden>
-                        <h2>Devices</h2>
-                        <p class="demo-panel-intro">Select <strong>Simulate a new device</strong>. Find Guest phone in the list, then choose <strong>Mark reviewed</strong>.</p>
-                        <div class="demo-actions">
-                            <button class="demo-action demo-action-primary" type="button" data-demo-simulate>Simulate a new device</button>
-                            <button class="demo-action" type="button" data-demo-review hidden>Mark reviewed</button>
+                        <h2 tabindex="-1">Devices</h2>
+                        <p class="demo-panel-intro">Choose a device and select <strong>Add device</strong>. Icarus Sky will show a new entry. Select <strong>Mark reviewed</strong> when you’ve checked it.</p>
+                        <form class="demo-device-form" data-demo-device-form>
+                            <label for="demo-device-type">Household device</label>
+                            <select id="demo-device-type" data-demo-device-type></select>
+                            <button class="demo-action demo-action-primary" type="submit" data-demo-simulate>Add device</button>
+                        </form>
+                        <p class="demo-feedback" data-demo-device-feedback>Add a device or use one already on the sample network.</p>
+                        <ul class="demo-device-list" aria-label="Fictional devices and review status" data-demo-devices></ul>
+                        <div class="demo-step-next" data-demo-device-next hidden>
+                            <button class="demo-action demo-action-primary" type="button" data-demo-panel-next="dns">Next: Make a DNS request</button>
                         </div>
-                        <p class="demo-feedback" data-demo-device-feedback>Four devices have already been reviewed.</p>
-                        <table class="demo-table">
-                            <caption class="sr-only">Fictional devices and review status</caption>
-                            <thead><tr><th scope="col">Device</th><th scope="col">Type</th><th scope="col">Review status</th></tr></thead>
-                            <tbody data-demo-devices></tbody>
-                        </table>
                         <div class="demo-debrief">
                             <h3>What the result means</h3>
-                            <p>A device can appear when it joins the network or wakes up. Check your router’s device list or ask who just joined. The review label helps you keep track of what you’ve checked.</p>
+                            <p>An IP address, such as <code>192.0.2.14</code> here, is the number a device uses on the network. A new entry could be a guest’s device or a familiar device using a different address. Compare it with your router’s device list or ask who just joined. Marking it reviewed records that you checked the entry.</p>
                         </div>
                     </section>
 
                     <section class="demo-panel" id="demo-dns" role="tabpanel" aria-labelledby="demo-tab-dns" tabindex="0" hidden>
-                        <h2>DNS coverage</h2>
-                        <p class="demo-panel-intro">DNS looks up the address behind a name such as <code>weather.example</code>. AdGuard Home runs on a computer you control and can record the domain requests it receives. It powers optional Live DNS in the Windows app. Use the menu to view <strong>Demo laptop</strong>, then <strong>Guest tablet</strong>.</p>
-                        <ul class="demo-coverage" aria-label="AdGuard coverage by device" data-demo-coverage></ul>
-                        <div class="demo-dns-controls">
-                            <label for="demo-dns-device">Show requests from</label>
-                            <select id="demo-dns-device" data-demo-dns-device></select>
+                        <h2 tabindex="-1">Live DNS</h2>
+                        <p class="demo-panel-intro">DNS looks up the address for a name like <code>weather.example</code>. AdGuard Home can keep a list of the lookups it receives. Icarus Sky displays that list, including the device when the log can identify it.</p>
+                        <form class="demo-request-form" data-demo-request-form>
+                            <div>
+                                <label for="demo-source">Device</label>
+                                <select id="demo-source" data-demo-source></select>
+                            </div>
+                            <div>
+                                <label for="demo-activity">What is it doing?</label>
+                                <select id="demo-activity" data-demo-activity></select>
+                            </div>
+                            <div>
+                                <label for="demo-dns-route">Where does it look up addresses?</label>
+                                <select id="demo-dns-route" data-demo-dns-route></select>
+                            </div>
+                            <button class="demo-action demo-action-primary" type="submit" data-demo-generate>Generate sample requests</button>
+                        </form>
+                        <p class="demo-feedback" data-demo-dns-feedback>Choose a device and activity, then generate sample requests. Start with <strong>Send to AdGuard Home</strong>.</p>
+                        <ol class="demo-dns-path" aria-label="What happened to the latest sample request" data-demo-dns-path hidden>
+                            <li><strong>Device activity</strong><span data-demo-path-activity></span></li>
+                            <li><strong>Where it looked up addresses</strong><span data-demo-path-route></span></li>
+                            <li><strong>What Icarus Sky can show</strong><span data-demo-path-result></span></li>
+                        </ol>
+                        <div class="demo-step-next" data-demo-route-next hidden>
+                            <button class="demo-action" type="button" data-demo-panel-next="route">Try another DNS route</button>
                         </div>
-                        <p class="demo-feedback" data-demo-empty-dns hidden></p>
-                        <table class="demo-table" data-demo-dns-results>
-                            <caption class="sr-only">Fictional DNS requests</caption>
-                            <thead><tr><th scope="col">Device</th><th scope="col">Domain requested</th></tr></thead>
-                            <tbody data-demo-requests></tbody>
-                        </table>
+                        <details class="demo-run-history" data-demo-run-history hidden>
+                            <summary>Compare your latest activities</summary>
+                            <ul data-demo-run-list></ul>
+                        </details>
+                        <section class="demo-log" aria-labelledby="demo-log-title">
+                            <h3 id="demo-log-title">Sample AdGuard Home log</h3>
+                            <p>Look for the name requested and the device shown in the log. <strong>Blocked</strong> means a sample AdGuard Home rule stopped that lookup. All names ending in <code>.example</code> are made up.</p>
+                            <div class="demo-log-filters">
+                                <div><label for="demo-dns-device">Show requests from</label><select id="demo-dns-device" data-demo-dns-device></select></div>
+                                <div><label for="demo-dns-result">Result</label><select id="demo-dns-result" data-demo-dns-result>
+                                    <option value="all">Any result</option><option value="allowed">Allowed</option><option value="blocked">Blocked</option>
+                                </select></div>
+                                <div><label for="demo-dns-search">Find a name</label><input id="demo-dns-search" type="search" placeholder="Example: weather" maxlength="80" data-demo-dns-search></div>
+                            </div>
+                            <p class="demo-log-count" data-demo-log-count></p>
+                            <p class="demo-feedback" data-demo-empty-dns>No sample DNS requests yet.</p>
+                            <table class="demo-table demo-query-table" data-demo-dns-results hidden>
+                                <caption class="sr-only">Most recent fictional DNS requests</caption>
+                                <thead><tr><th scope="col">Requested name</th><th scope="col">Shown in log as</th><th scope="col">Result</th></tr></thead>
+                                <tbody data-demo-requests></tbody>
+                            </table>
+                        </section>
+                        <div class="demo-step-next" data-demo-docker-next hidden>
+                            <button class="demo-action" type="button" data-demo-panel-next="docker">Try the optional Docker check</button>
+                        </div>
                         <div class="demo-debrief">
                             <h3>What the result means</h3>
-                            <p>A log entry shows that AdGuard Home received a request from that device. An empty log can mean the device made no recent requests or used a different DNS service. Apps can also request addresses when you aren’t using them.</p>
-                            <p><a href="https://adguard-dns.io/kb/adguard-home/overview/">AdGuard Home overview</a> · <a href="../coverage/">Explore monitoring coverage</a></p>
+                            <p>A DNS entry tells you which name was looked up. Apps can ask for addresses in the background, so the log can’t tell you what someone actually watched or which page they opened.</p>
+                            <p>On your own Wi-Fi, open <strong>Network → Live DNS → Device coverage</strong> in the Windows app. Run a direct test first to see if a device can reach AdGuard Home, then a default DNS test to see where its usual requests go at that moment. <a href="../guides/android/">See a real setup example</a></p>
                         </div>
                     </section>
 
                     <section class="demo-panel" id="demo-docker" role="tabpanel" aria-labelledby="demo-tab-docker" tabindex="0" hidden>
-                        <h2>Docker isolation</h2>
+                        <h2 tabindex="-1">Docker isolation</h2>
                         <p class="demo-panel-intro">Docker gives a program a separate place to run, called a container. Choose one sample below and select <strong>Run sample check</strong>. Repeat for the other sample to see how sharing a port, or a connection point, changes who can reach the program.</p>
                         <div class="demo-docker-controls">
                             <label for="demo-docker-scenario">Choose a sample container</label>
@@ -152,7 +192,18 @@
             </div>
             <p class="sr-only" role="status" aria-atomic="true" data-demo-announcement></p>
         </section>
-        <noscript><p class="demo-note">Enable JavaScript to try the sample controls. You can also read the <a href="../guides/windows/">Windows setup guide</a>.</p></noscript>
+        <noscript><p class="demo-note">Enable JavaScript to try the sample controls. When the sample iPad opens a weather app, it can ask AdGuard Home for <code>forecast.weather.example</code>. If it reuses an address it saved earlier, AdGuard Home receives no new request. <a href="../guides/windows/">Read the Windows setup guide</a>.</p></noscript>
+
+        <details class="demo-references">
+            <summary>Learn how these examples work on real Wi-Fi</summary>
+            <ul>
+                <li>DNS can reuse an address already saved on a device. <a href="https://www.cloudflare.com/learning/dns/what-is-dns/">Cloudflare’s DNS guide</a></li>
+                <li>AdGuard records the names and clients it sees. <a href="https://adguard-dns.io/kb/adguard-home/clients/">AdGuard Home client guide</a></li>
+                <li>A home router can forward DNS requests. A browser may use its own DNS service. <a href="https://www.rfc-editor.org/rfc/rfc5625.html">IETF router guidance</a> · <a href="https://support.mozilla.org/en-US/kb/dns-over-https">Firefox DNS settings</a></li>
+                <li>Your device’s private Wi-Fi address can change. <a href="https://support.apple.com/en-us/102509">Apple’s Wi-Fi privacy guide</a></li>
+                <li>Names ending in <code>.example</code> are reserved for examples. <a href="https://www.iana.org/domains/root/db/example.html">IANA’s .example entry</a></li>
+            </ul>
+        </details>
 
         <section class="demo-next" aria-labelledby="demo-next-title">
             <div>

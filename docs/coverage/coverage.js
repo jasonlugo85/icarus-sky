@@ -61,8 +61,8 @@
         },
         browser: {
             title: "Browser demo",
-            monitor: ["A sample home network", "Add a fictional guest phone and mark it reviewed right here in your browser. To see your own devices, use the Windows app."],
-            dns: ["Sample address requests", "Choose a fictional device and see which sample names it looked up. The Windows app uses AdGuard Home to show real requests that reached it."],
+            monitor: ["A sample home network", "Add an iPad, Fire TV Stick, or another household device and mark it reviewed right in your browser. To see your own devices, use the Windows app."],
+            dns: ["Sample address requests", "Choose a device and activity to generate sample DNS requests. Try the same activity with a different DNS route to see when a request appears in the log."],
             docker: ["Sample Docker checks", "Try the check with two fictional containers and compare the results. The Windows app runs the check on your PC once Docker is set up."],
             next: ["../demo/", "Try the browser demo"]
         }

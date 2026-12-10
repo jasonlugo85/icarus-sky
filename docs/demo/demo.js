@@ -1,258 +1,420 @@
-(() => {
-    "use strict";
+import { catalog, routes, dockerExamples } from "./household.js";
 
-    const demo = document.querySelector(".demo-console");
-    const find = (name) => demo.querySelector(`[data-demo-${name}]`);
-    const tabList = find("tabs");
-    const tabs = [...tabList.querySelectorAll("[role='tab']")];
-    const tabPanels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
-    const narrow = window.matchMedia("(max-width: 47rem)");
-    const announcement = find("announcement");
-    const reset = find("reset");
-    const walkthroughControls = document.querySelector("[data-demo-walkthrough-controls]");
-    const walkthroughNext = walkthroughControls.querySelector("[data-demo-walkthrough-next]");
-    const walkthroughProgress = walkthroughControls.querySelector("[data-demo-walkthrough-progress]");
+const find = (name) => document.querySelector(`[data-demo-${name}]`);
+const tabs = [...find("tabs").querySelectorAll("[role='tab']")];
+const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+const narrow = window.matchMedia("(max-width: 47rem)");
+const announcement = find("announcement");
+const deviceType = find("device-type");
+const deviceList = find("devices");
+const source = find("source");
+const activity = find("activity");
+const route = find("dns-route");
+const deviceFilter = find("dns-device");
+const resultFilter = find("dns-result");
+const search = find("dns-search");
+const dockerScenario = find("docker-scenario");
+const walkthroughNext = find("walkthrough-next");
+const stepItems = [...find("steps").children];
 
-    const baseDevices = [
-        { id: "laptop", name: "Demo laptop", kind: "Computer", requests: ["news.example", "updates.example"] },
-        { id: "phone", name: "Demo phone", kind: "Phone", requests: ["weather.example", "sync.example"] },
-        { id: "tablet", name: "Guest tablet", kind: "Tablet", requests: [] },
-        { id: "speaker", name: "Living room speaker", kind: "Speaker", requests: [] },
-    ];
-    const guest = { id: "guest", name: "Guest phone", kind: "Phone", requests: [] };
-    const scenarios = {
-        limited: {
-            label: "Passed",
-            detail: "Passed. This sample container shares no port with the PC.",
-            port: "No port shared with the PC.",
-        },
-        exposed: {
-            label: "Needs review",
-            detail: "Needs review. This sample shares a port with the PC. Check whether other devices should be able to connect.",
-            port: "Other devices can connect if the firewall allows it.",
-        },
+const sampleStart = Date.UTC(2030, 0, 1, 10, 15);
+const maxDevices = 18;
+const maxRequests = 40;
+const starterTypes = ["laptop", "android", "speaker"];
+const router = { id: "home-router", name: "Home router", address: "192.0.2.1" };
+let devices;
+let requests;
+let dockerChecks;
+let lastFinding;
+let lastDocker;
+let sampleSecond;
+let lastDirect;
+let compared;
+let routesByActivity;
+let recentRuns;
+
+function make(tag, value, className) {
+    const element = document.createElement(tag);
+    if (value) element.textContent = value;
+    if (className) element.className = className;
+    return element;
+}
+
+function pill(label, positive) {
+    const badge = make("span", label, "demo-pill");
+    badge.classList.toggle("is-positive", positive);
+    return badge;
+}
+
+function row(cells) {
+    const item = make("tr");
+    for (const content of cells) {
+        const cell = make("td");
+        cell.append(content);
+        item.append(cell);
+    }
+    return item;
+}
+
+function options(select, entries, selected) {
+    select.replaceChildren(...entries.map(([value, label]) => new Option(label, value)));
+    if (entries.some(([value]) => value === selected)) select.value = selected;
+}
+
+function newDevice(type, starter = false) {
+    const { name, type: category } = catalog[type];
+    const count = devices.filter((device) => device.type === type).length + 1;
+    const index = devices.length + 1;
+    return {
+        id: `${type}-${index}`,
+        type,
+        category,
+        name: count === 1 ? name : `${name} ${count}`,
+        address: `192.0.2.${index + 10}`,
+        starter,
+        reviewed: starter,
     };
-    const dnsExamplesViewed = new Set();
-    const dockerExamplesChecked = new Set();
-    let guestReview = null;
-    let dockerResult = null;
+}
 
-    const simulate = find("simulate");
-    const review = find("review");
-    const deviceFeedback = find("device-feedback");
-    const dnsFilter = find("dns-device");
-    const dockerScenario = find("docker-scenario");
-
-    function make(tag, text, className = "") {
-        const item = document.createElement(tag);
-        item.textContent = text;
-        item.className = className;
+function renderDevices() {
+    const rows = [...devices].reverse().map((device) => {
+        const item = make("li", "", "demo-device");
+        const name = make("div", "", "demo-device-name");
+        name.append(make("strong", device.name, "demo-device-title"));
+        const info = make("span", `${device.category} · `, "demo-device-meta");
+        info.append(make("code", device.address));
+        name.append(info);
+        const actions = make("div", "", "demo-device-actions");
+        if (!device.reviewed) {
+            const review = make("button", "Mark reviewed", "demo-action");
+            review.type = "button";
+            review.dataset.demoReview = device.id;
+            review.setAttribute("aria-label", `Mark reviewed: ${device.name}`);
+            actions.append(review);
+        }
+        const use = make("button", "Use in Live DNS", "demo-action");
+        use.type = "button";
+        use.dataset.demoUseDevice = device.id;
+        use.setAttribute("aria-label", `Use in Live DNS: ${device.name}`);
+        actions.append(use);
+        item.append(name, pill(device.reviewed ? "Reviewed" : "New device", device.reviewed), actions);
         return item;
-    }
+    });
+    deviceList.replaceChildren(...rows);
+    find("simulate").disabled = devices.length >= maxDevices;
+}
 
-    function row(values) {
-        const entry = document.createElement("tr");
-        entry.append(...values.map((value) => make("td", value)));
+function renderActivities() {
+    const device = devices.find(({ id }) => id === source.value);
+    const choices = catalog[device.type].activities;
+    options(activity, choices.map(({ name }, index) => [String(index), name]));
+}
+
+function renderDeviceChoices(preferred = source.value) {
+    const entries = devices.map(({ id, name }) => [id, name]);
+    options(source, entries, preferred);
+    options(deviceFilter, [["all", "All devices"], ...entries, [router.id, router.name]], deviceFilter.value);
+    renderActivities();
+}
+
+function renderOverview() {
+    const loggedDevices = new Set(requests.filter(({ client }) => client.id !== router.id).map(({ client }) => client.id));
+    find("device-count").textContent = devices.length;
+    find("dns-count").textContent = `${loggedDevices.size} of ${devices.length}`;
+    find("docker-status").textContent = lastDocker?.label ?? "Check ready";
+    const label = find("finding-label");
+    label.textContent = lastFinding ? (lastFinding.reviewed ? "Reviewed" : "New device") : "Ready to explore";
+    label.classList.toggle("is-positive", Boolean(lastFinding?.reviewed));
+    find("finding").textContent = lastFinding
+        ? `${lastFinding.name} appeared on the sample Wi-Fi at ${lastFinding.address}.`
+        : "Add a device to see a new-device finding here.";
+}
+
+function renderLog() {
+    const term = search.value.trim().toLowerCase();
+    const rows = requests.filter(({ domain, client, outcome }) =>
+        (deviceFilter.value === "all" || deviceFilter.value === client.id)
+        && (resultFilter.value === "all" || resultFilter.value === outcome)
+        && domain.includes(term));
+    find("requests").replaceChildren(...rows.map(({ domain, client, outcome, time }) => {
+        const domainCell = make("div", "", "demo-log-domain");
+        const domainName = make("code");
+        const [first, ...labels] = domain.split(".");
+        domainName.append(first);
+        for (const label of labels) domainName.append(".", make("wbr"), label);
+        domainCell.append(domainName, make("span", `Sample time ${time}`, "demo-log-time"));
+        const clientCell = make("div", client.name);
+        clientCell.append(make("code", client.address, "demo-log-time"));
+        const result = outcome === "blocked" ? "Blocked" : "Allowed";
+        return row([domainCell, clientCell, pill(result, outcome === "allowed")]);
+    }));
+    const empty = find("empty-dns");
+    empty.textContent = requests.length
+        ? "No requests match these filters. Try All devices, Any result, or a shorter name."
+        : "No sample DNS requests yet.";
+    empty.hidden = rows.length > 0;
+    find("dns-results").hidden = rows.length === 0;
+    const count = `Showing ${rows.length} of ${requests.length} recent sample requests.`;
+    find("log-count").textContent = count;
+    return rows.length ? count : empty.textContent;
+}
+
+function focusTab(index, destination = "heading") {
+    tabs.forEach((tab, position) => {
+        const active = position === index;
+        tab.tabIndex = active ? 0 : -1;
+        tab.setAttribute("aria-selected", String(active));
+        panels[position].hidden = !active;
+    });
+    if (destination === "tab") tabs[index].focus();
+    if (destination === "heading") panels[index].querySelector("h2").focus();
+}
+
+function nextRoute() {
+    focusTab(2, null);
+    if (lastDirect) {
+        source.value = lastDirect.deviceId;
+        renderActivities();
+        activity.value = lastDirect.actionId;
+    }
+    route.value = "router";
+    route.focus();
+    announcement.textContent = "Try generating the same activity with the router forwarding the request.";
+}
+
+function progress() {
+    return [
+        devices.some(({ starter, reviewed }) => !starter && reviewed),
+        Boolean(lastDirect),
+        compared,
+        dockerChecks.size === Object.keys(dockerExamples).length,
+    ];
+}
+
+function renderProgress() {
+    const steps = progress();
+    const next = steps.indexOf(false);
+    find("walkthrough-progress").textContent = `${steps.filter(Boolean).length} of ${steps.length} tasks complete`;
+    walkthroughNext.textContent = [
+        "Start walkthrough", "Next: Make a DNS request", "Next: Try another DNS route", "Try the optional Docker check",
+    ][next] ?? "Review the sample network";
+    stepItems.forEach((item, index) => {
+        item.classList.toggle("is-complete", steps[index]);
+        if (index === next) item.setAttribute("aria-current", "step");
+        else item.removeAttribute("aria-current");
+    });
+    find("device-next").hidden = !steps[0];
+    find("route-next").hidden = !steps[1] || steps[2];
+    find("docker-next").hidden = !steps[2];
+}
+
+walkthroughNext.addEventListener("click", () => {
+    const next = progress().indexOf(false);
+    if (next === 2) nextRoute();
+    else focusTab([1, 2, 2, 3][next] ?? 0);
+});
+document.querySelectorAll("[data-demo-panel-next]").forEach((button) => {
+    button.addEventListener("click", () => {
+        const next = button.dataset.demoPanelNext;
+        if (next === "route") nextRoute();
+        else focusTab(next === "dns" ? 2 : 3);
+    });
+});
+
+function updateOrientation() {
+    find("tabs").setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
+}
+
+tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => focusTab(index, null));
+    tab.addEventListener("keydown", (event) => {
+        const next = narrow.matches ? "ArrowRight" : "ArrowDown";
+        const previous = narrow.matches ? "ArrowLeft" : "ArrowUp";
+        const nextIndex = {
+            [next]: (index + 1) % tabs.length,
+            [previous]: (index + tabs.length - 1) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1,
+        }[event.key];
+        if (!Number.isInteger(nextIndex)) return;
+        event.preventDefault();
+        focusTab(nextIndex, "tab");
+    });
+});
+narrow.addEventListener("change", updateOrientation);
+
+function addDevice(event) {
+    event.preventDefault();
+    if (!Object.hasOwn(catalog, deviceType.value) || devices.length >= maxDevices) return;
+    const device = newDevice(deviceType.value);
+    devices.push(device);
+    lastFinding = device;
+    renderDevices();
+    renderDeviceChoices(device.id);
+    renderOverview();
+    const limit = devices.length === maxDevices ? " The sample list is full. Reset the demo to start over." : "";
+    const feedback = `${device.name} appeared at ${device.address}.${limit}`;
+    find("device-feedback").textContent = feedback;
+    announcement.textContent = feedback;
+}
+
+find("device-form").addEventListener("submit", addDevice);
+deviceList.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const id = button.dataset.demoReview ?? button.dataset.demoUseDevice;
+    const device = devices.find((entry) => entry.id === id);
+    if (!device) return;
+    source.value = device.id;
+    renderActivities();
+    if (button.dataset.demoUseDevice) {
+        focusTab(2);
+        return;
+    }
+    device.reviewed = true;
+    lastFinding = device;
+    renderDevices();
+    renderOverview();
+    renderProgress();
+    const feedback = `${device.name} marked reviewed. You can now try its activity in Live DNS.`;
+    find("device-feedback").textContent = feedback;
+    announcement.textContent = feedback;
+    deviceList.querySelector(`[data-demo-use-device="${device.id}"]`).focus();
+});
+
+function filterTo(client) {
+    deviceFilter.value = client.id;
+    resultFilter.value = "all";
+    search.value = "";
+}
+
+function recordRun(device, action, routeId, count, client) {
+    const key = `${device.id}:${activity.value}`;
+    const tried = routesByActivity.get(key) ?? new Set();
+    tried.add(routeId);
+    routesByActivity.set(key, tried);
+    if (routeId === "adguard") lastDirect = { deviceId: device.id, actionId: activity.value };
+    if (tried.has("adguard") && tried.size > 1) compared = true;
+
+    const result = count ? `${count} under ${client.name}` : "No new log entries";
+    recentRuns.unshift({ title: `${device.name} · ${action.name}`, detail: `${routes[routeId].label} · ${result}` });
+    recentRuns.length = Math.min(recentRuns.length, 4);
+    find("run-list").replaceChildren(...recentRuns.map(({ title, detail }) => {
+        const entry = make("li");
+        entry.append(make("strong", title), make("span", detail));
         return entry;
-    }
+    }));
+    find("run-history").hidden = recentRuns.length < 2;
+}
 
-    function getDevices() {
-        return guestReview ? [...baseDevices, guest] : baseDevices;
-    }
-
-    function renderOverview() {
-        const devices = getDevices();
-        find("device-count").textContent = devices.length;
-        find("dns-count").textContent = `${devices.filter((device) => device.requests.length).length} of ${devices.length}`;
-        find("docker-status").textContent = dockerResult?.label ?? "Check ready";
-        const label = find("finding-label");
-        label.classList.toggle("is-positive", guestReview === "Reviewed");
-        if (guestReview) {
-            label.textContent = guestReview;
-            find("finding").textContent = `Guest phone appeared on the sample network. Its status is ${guestReview.toLowerCase()}.`;
-        } else {
-            label.textContent = "Coverage gap";
-            find("finding").textContent = "Guest tablet has no sample requests in AdGuard Home.";
+function generate(event) {
+    event.preventDefault();
+    const device = devices.find(({ id }) => id === source.value);
+    if (!device || !Object.hasOwn(routes, route.value)) return;
+    const action = catalog[device.type].activities[Number(activity.value)];
+    if (!activity.value || !action) return;
+    const selectedRoute = routes[route.value];
+    const reachesAdGuard = route.value === "adguard" || route.value === "router";
+    const client = route.value === "router" ? router : device;
+    if (reachesAdGuard) {
+        for (const domain of action.domains) {
+            sampleSecond += 1;
+            const time = new Date(sampleStart + sampleSecond * 1000).toISOString().slice(11, 19);
+            const outcome = action.blocked === domain ? "blocked" : "allowed";
+            requests.unshift({ client, domain, outcome, time });
         }
+        requests = requests.slice(0, maxRequests);
     }
+    const count = reachesAdGuard ? action.domains.length : 0;
+    recordRun(device, action, route.value, count, client);
+    const countLabel = count === 1 ? "1 request" : `${count} requests`;
+    const feedback = count
+        ? `AdGuard Home recorded ${countLabel} under ${client.name}.${action.blocked ? " One matched the sample blocking rule." : ""}`
+        : `No new requests appeared for ${device.name}. Earlier entries stay in the log.`;
+    find("dns-feedback").textContent = feedback;
+    find("path-activity").textContent = `${device.name} · ${action.name}`;
+    find("path-route").textContent = selectedRoute.via;
+    find("path-result").textContent = selectedRoute.result;
+    find("dns-path").hidden = false;
+    filterTo(client);
+    renderLog();
+    renderOverview();
+    renderProgress();
+    announcement.textContent = `${feedback} ${selectedRoute.result}`;
+}
 
-    function renderDevices() {
-        const rows = getDevices().map((device) => {
-            const status = device.id === guest.id ? guestReview : "Reviewed";
-            const entry = row([device.name, device.kind, status]);
-            entry.classList.toggle("is-needs-review", status === "Needs review");
-            return entry;
-        });
-        find("devices").replaceChildren(...rows);
-        simulate.disabled = Boolean(guestReview);
-        review.hidden = guestReview !== "Needs review";
-        if (guestReview === "Needs review") {
-            deviceFeedback.textContent = "Guest phone appeared on the sample network and needs review.";
-        } else if (guestReview === "Reviewed") {
-            deviceFeedback.textContent = "Guest phone is marked reviewed.";
-        } else {
-            deviceFeedback.textContent = "Four devices have already been reviewed.";
-        }
-    }
+source.addEventListener("change", renderActivities);
+find("request-form").addEventListener("submit", generate);
+for (const filter of [deviceFilter, resultFilter]) {
+    filter.addEventListener("change", () => { announcement.textContent = renderLog(); });
+}
+search.addEventListener("input", () => { announcement.textContent = renderLog(); });
 
-    function renderRequests() {
-        const devices = getDevices();
-        const shown = devices.find((device) => device.id === dnsFilter.value);
-        const requests = (shown ? [shown] : devices).flatMap((device) => device.requests.map((domain) => {
-            const entry = row([device.name, ""]);
-            entry.cells[1].append(make("code", domain));
-            return entry;
-        }));
-        find("requests").replaceChildren(...requests);
-        const empty = find("empty-dns");
-        empty.textContent = shown ? `No sample DNS requests for ${shown.name}.` : "No sample DNS requests.";
-        empty.hidden = requests.length !== 0;
-        find("dns-results").hidden = !requests.length;
-        return empty.hidden ? `${requests.length} sample DNS requests shown.` : empty.textContent;
-    }
+function renderDocker() {
+    find("docker-feedback").textContent = lastDocker?.detail ?? "Choose a container and run the sample check.";
+    find("docker-details").hidden = !lastDocker;
+    find("docker-rows").replaceChildren(...(lastDocker ? [
+        row(["Shared port", lastDocker.port]),
+        row(["Program account", "The program runs without administrator rights inside the container."]),
+        row(["File changes", "The program can read the container’s files. It can’t change them."]),
+    ] : []));
+}
 
-    function renderCoverage() {
-        const devices = getDevices();
-        const current = dnsFilter.value;
-        find("coverage").replaceChildren(...devices.map((device) => {
-            const entry = document.createElement("li");
-            const reporting = device.requests.length > 0;
-            const badge = make("span", reporting ? "Requests recorded" : "No sample requests", "demo-pill");
-            badge.classList.toggle("is-positive", reporting);
-            entry.append(make("span", device.name), badge);
-            return entry;
-        }));
-        dnsFilter.replaceChildren(new Option("All devices", "all"), ...devices.map((device) => new Option(device.name, device.id)));
-        dnsFilter.value = devices.some((device) => device.id === current) ? current : "all";
-        renderRequests();
-    }
+dockerScenario.addEventListener("change", () => {
+    lastDocker = null;
+    renderDocker();
+    renderOverview();
+});
+find("docker-check").addEventListener("click", () => {
+    const scenario = dockerScenario.value;
+    if (!Object.hasOwn(dockerExamples, scenario)) return;
+    lastDocker = dockerExamples[scenario];
+    dockerChecks.add(scenario);
+    renderDocker();
+    renderOverview();
+    renderProgress();
+    announcement.textContent = `${lastDocker.detail} ${find("walkthrough-progress").textContent}.`;
+});
 
-    function renderDocker() {
-        find("docker-feedback").textContent = dockerResult?.detail ?? "Choose a container and run the sample check.";
-        find("docker-details").hidden = !dockerResult;
-        find("docker-rows").replaceChildren(...(dockerResult ? [
-            row(["Shared port", dockerResult.port]),
-            row(["Program account", "The program runs without administrator rights inside the container."]),
-            row(["File changes", "The program can read the container’s files. It can’t change them."]),
-        ] : []));
-    }
+function resetDemo() {
+    devices = [];
+    starterTypes.forEach((type) => devices.push(newDevice(type, true)));
+    requests = [];
+    dockerChecks = new Set();
+    lastFinding = null;
+    lastDocker = null;
+    sampleSecond = 0;
+    lastDirect = null;
+    compared = false;
+    routesByActivity = new Map();
+    recentRuns = [];
+    deviceType.value = "ipad";
+    route.value = "adguard";
+    dockerScenario.value = "limited";
+    filterTo({ id: "all" });
+    find("device-feedback").textContent = "Add a device or use one already on the sample network.";
+    find("dns-feedback").textContent = "Choose a device and activity, then generate sample requests.";
+    find("dns-path").hidden = true;
+    find("run-history").hidden = true;
+    find("run-history").open = false;
+    find("run-list").replaceChildren();
+    renderDevices();
+    renderDeviceChoices(devices[0].id);
+    renderLog();
+    renderDocker();
+    renderOverview();
+    renderProgress();
+    focusTab(0, null);
+}
 
-    function showTab(index, moveFocus = false) {
-        tabs.forEach((tab, position) => {
-            const active = position === index;
-            tab.tabIndex = active ? 0 : -1;
-            tab.setAttribute("aria-selected", String(active));
-            tabPanels[position].hidden = !active;
-        });
-        if (moveFocus) tabs[index].focus();
-    }
-
-    function walkthroughSteps() {
-        return [
-            guestReview === "Reviewed",
-            dnsExamplesViewed.has("laptop") && dnsExamplesViewed.has("tablet"),
-            dockerExamplesChecked.has("limited") && dockerExamplesChecked.has("exposed"),
-        ];
-    }
-
-    function renderWalkthrough() {
-        const steps = walkthroughSteps();
-        const nextStep = steps.indexOf(false);
-        const labels = ["Start walkthrough", "Next: DNS coverage", "Next: Docker isolation"];
-        walkthroughProgress.textContent = `${steps.filter(Boolean).length} of ${steps.length} tasks complete`;
-        walkthroughNext.textContent = labels[nextStep] ?? "Review the sample network";
-    }
-
-    walkthroughNext.addEventListener("click", () => {
-        const step = walkthroughSteps().indexOf(false);
-        showTab(step + 1, true);
-    });
-
-    function updateOrientation() {
-        tabList.setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
-    }
-
-    tabs.forEach((tab, index) => {
-        tab.addEventListener("click", () => showTab(index));
-        tab.addEventListener("keydown", (event) => {
-            const next = narrow.matches ? "ArrowRight" : "ArrowDown";
-            const previous = narrow.matches ? "ArrowLeft" : "ArrowUp";
-            const nextIndex = {
-                [next]: (index + 1) % tabs.length,
-                [previous]: (index + tabs.length - 1) % tabs.length,
-                Home: 0,
-                End: tabs.length - 1,
-            }[event.key];
-            if (!Number.isInteger(nextIndex)) return;
-            event.preventDefault();
-            showTab(nextIndex, true);
-        });
-    });
-    narrow.addEventListener("change", updateOrientation);
-
-    simulate.addEventListener("click", () => {
-        if (guestReview) return;
-        guestReview = "Needs review";
-        renderDevices();
-        renderCoverage();
-        renderOverview();
-        review.focus();
-        announcement.textContent = deviceFeedback.textContent;
-    });
-    review.addEventListener("click", () => {
-        if (guestReview !== "Needs review") return;
-        guestReview = "Reviewed";
-        renderDevices();
-        renderOverview();
-        renderWalkthrough();
-        deviceFeedback.tabIndex = -1;
-        deviceFeedback.focus();
-        announcement.textContent = `${deviceFeedback.textContent} ${walkthroughProgress.textContent}.`;
-    });
-    dnsFilter.addEventListener("change", () => {
-        dnsExamplesViewed.add(dnsFilter.value);
-        const feedback = renderRequests();
-        renderWalkthrough();
-        announcement.textContent = `${feedback} ${walkthroughProgress.textContent}.`;
-    });
-
-    dockerScenario.addEventListener("change", () => {
-        dockerResult = null;
-        renderDocker();
-        renderOverview();
-    });
-    find("docker-check").addEventListener("click", () => {
-        const scenario = dockerScenario.value;
-        dockerResult = scenarios[scenario];
-        dockerExamplesChecked.add(scenario);
-        renderDocker();
-        renderOverview();
-        renderWalkthrough();
-        announcement.textContent = `${dockerResult.detail} ${walkthroughProgress.textContent}.`;
-    });
-
-    function resetDemo() {
-        guestReview = null;
-        dockerResult = null;
-        dnsExamplesViewed.clear();
-        dockerExamplesChecked.clear();
-        dnsFilter.value = "all";
-        dockerScenario.value = "limited";
-        renderDevices();
-        renderCoverage();
-        renderDocker();
-        renderOverview();
-        renderWalkthrough();
-        showTab(0);
-    }
-
-    reset.addEventListener("click", () => {
-        resetDemo();
-        announcement.textContent = "Demo reset to the original sample network.";
-    });
+find("reset").addEventListener("click", () => {
     resetDemo();
-    updateOrientation();
-    walkthroughControls.hidden = false;
-    tabList.hidden = false;
-    reset.hidden = false;
-})();
+    announcement.textContent = "Demo reset to the original sample network.";
+});
+options(deviceType, Object.entries(catalog).map(([id, { name }]) => [id, name]));
+options(route, Object.entries(routes).map(([id, { label }]) => [id, label]));
+resetDemo();
+updateOrientation();
+find("walkthrough-controls").hidden = false;
+find("tabs").hidden = false;
+find("reset").hidden = false;
