@@ -9,6 +9,9 @@ if (lab) {
     const output = get("output");
     const feedback = get("feedback");
     const checks = [...root.querySelectorAll("[data-lab-step]")];
+    const results = [...root.querySelectorAll("[data-lab-result]")];
+    const observed = [...root.querySelectorAll("[data-lab-observed]")];
+    const tools = get("tools");
     const headings = [
         ["01 / Inventory", "Inspect the simulated inventory and compare the new entry with the setup note."],
         ["02 / DNS route", "Run both simulated checks. Decide what they show about the device’s usual DNS path."],
@@ -63,7 +66,23 @@ if (lab) {
         feedback.textContent = message;
     }
 
+    function showResults() {
+        const values = [
+            stage > 0 ? "Matched the streaming stick" : inventory ? "Inventory displayed" : "Not checked",
+            direct && normal ? "Reachable; normal not observed" : direct ? "Direct reachable" : normal ? "Normal not observed" : "Not checked",
+            stage > 2 ? "Receipt generated" : "Not generated",
+            stage > 3 ? "Redacted report generated" : selected ? "Redacted preview ready" : "Not generated",
+        ];
+        results.forEach((result, index) => {
+            const pass = index < stage;
+            result.textContent = pass ? "Pass" : "Pending";
+            result.toggleAttribute("data-pass", pass);
+            observed[index].textContent = values[index];
+        });
+    }
+
     function render() {
+        showResults();
         [task.textContent, instruction.textContent] = headings[stage];
         get("progress").value = stage;
         get("progress-text").textContent = stage + " of 4 checkpoints complete";
@@ -83,7 +102,8 @@ if (lab) {
                 inventory = true;
                 write("Inventory snapshot\n  Office laptop  •  seen before\n  Kitchen speaker  •  seen before\n  Living-room streamer  •  first seen 18:42\nSetup note: streaming stick powered on in the living room at 18:41.");
                 choices.forEach((choice) => { choice.disabled = false; });
-                feedback.textContent = "Inventory loaded. Pick the newly observed device.";
+                showResults();
+                feedback.textContent = "Inventory loaded. The laptop and speaker were seen before; one living-room device first appeared just after TV setup. Pick the new entry.";
                 choices[0].focus();
                 open.disabled = true;
             }, inventory);
@@ -101,6 +121,8 @@ if (lab) {
                 if (direct) return;
                 direct = true;
                 write("Direct resolver test → reply received from local resolver.");
+                showResults();
+                feedback.textContent = "The local resolver replied to the direct test." + (normal ? " Both results are ready to compare." : " Run the normal test next.");
                 update();
                 (normal ? choices[0] : normalCheck).focus();
                 directCheck.disabled = true;
@@ -109,6 +131,8 @@ if (lab) {
                 if (normal) return;
                 normal = true;
                 write("Normal DNS test → lookup completed; no matching entry at local resolver.");
+                showResults();
+                feedback.textContent = "The normal lookup completed but did not appear in the local resolver log." + (direct ? " Both results are ready to compare." : " Run the direct test next.");
                 update();
                 (direct ? choices[0] : directCheck).focus();
                 normalCheck.disabled = true;
@@ -129,6 +153,7 @@ if (lab) {
         } else if (stage === 3) {
             const note = button("Include finding and next step", () => {
                 selected = true;
+                showResults();
                 write("\nReport preview\n" + report.trim());
                 exportButton.disabled = false;
                 exportButton.focus();
@@ -140,6 +165,7 @@ if (lab) {
                 save("icarus-sample-investigation.txt", report);
                 advancesReport();
             }, !selected);
+            exportButton.classList.add("lab-primary");
         } else {
             button("Download report again", () => save("icarus-sample-investigation.txt", report));
         }
@@ -158,6 +184,22 @@ if (lab) {
         feedback.textContent = "Lab reset.";
         task.focus();
     });
+    function revealTools(hash, scroll = false) {
+        const id = hash.replace(/^#/, "");
+        const target = id && document.getElementById(id);
+        if (!target || !tools.contains(target)) return;
+        tools.open = true;
+        if (id === "demo-console") document.getElementById("demo-tab-overview")?.click();
+        if (id === "demo-dns") document.getElementById("demo-tab-dns")?.click();
+        if (scroll) target.scrollIntoView({block:"start"});
+    }
+
+    root.addEventListener("click", (event) => {
+        const link = event.target.closest("a[href^='#']");
+        if (link) revealTools(link.hash);
+    });
+    window.addEventListener("hashchange", () => revealTools(window.location.hash, true));
+    revealTools(window.location.hash, true);
     render();
     lab.hidden = false;
     get("reset").hidden = false;
