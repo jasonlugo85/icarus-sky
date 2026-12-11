@@ -12,6 +12,7 @@ if (lab) {
     const results = [...root.querySelectorAll("[data-lab-result]")];
     const observed = [...root.querySelectorAll("[data-lab-observed]")];
     const tools = get("tools");
+    const expand = get("expand");
     const headings = [
         ["01 / Inventory", "Inspect the simulated inventory and compare the new entry with the setup note."],
         ["02 / DNS route", "Run both simulated checks. Decide what they show about the device’s usual DNS path."],
@@ -190,6 +191,7 @@ if (lab) {
     });
     const rail = [...root.querySelectorAll("[data-lab-nav]")];
     const destinations = {
+        guided: "Virtual lab",
         overview: "Overview",
         network: "Network",
         evidence: "Evidence",
@@ -199,6 +201,7 @@ if (lab) {
 
     function setView(view) {
         activeView = view;
+        const guided = view === "guided";
         const current = stageViews[stage];
         const onStep = view === current;
         get("view-title").textContent = destinations[view];
@@ -220,7 +223,11 @@ if (lab) {
             if (link.dataset.labNav === activeView) link.setAttribute("aria-current", "location");
             else link.removeAttribute("aria-current");
         }
-        tools.hidden = view === "evidence";
+        root.querySelector("#guided-lab").hidden = !guided;
+        get("summary").hidden = guided;
+        get("reset").hidden = guided;
+        lab.hidden = guided;
+        tools.hidden = guided || view === "evidence";
     }
 
     function showStage() {
@@ -234,7 +241,8 @@ if (lab) {
         const target = id && document.getElementById(id);
         if (target && !root.contains(target)) return;
         const legacyTarget = Boolean(target && tools.contains(target));
-        const view = legacyTarget ? (id === "demo-console" ? "overview" : "network")
+        const view = !id || id === "guided-lab" || id === "practice-lab" ? "guided"
+            : legacyTarget ? (id === "demo-console" ? "overview" : "network")
             : id === "lab-results" ? "evidence" : stageViews[stage];
         setView(view);
         if (legacyTarget && id !== "demo-console" && id !== "demo-dns") tools.open = true;
@@ -254,11 +262,28 @@ if (lab) {
             else setView(view);
             if (view === "network") document.getElementById("demo-tab-dns")?.click();
             if (view === "overview") document.getElementById("demo-tab-overview")?.click();
-            if (actions.hidden) hint.firstElementChild?.focus();
+            if (view === "guided") root.querySelector("#sim-title")?.focus();
+            else if (actions.hidden) hint.firstElementChild?.focus();
             else task.focus();
         } else showView(link.hash);
     });
     window.addEventListener("hashchange", () => showView(window.location.hash, true));
+    if (document.fullscreenEnabled && root.requestFullscreen) {
+        expand.hidden = false;
+        expand.addEventListener("click", async () => {
+            const status = get("display-status");
+            try {
+                if (document.fullscreenElement === root) await document.exitFullscreen();
+                else await root.requestFullscreen();
+                status.textContent = "";
+            } catch {
+                status.textContent = "This browser could not open full screen. You can continue here.";
+            }
+        });
+        document.addEventListener("fullscreenchange", () => {
+            expand.textContent = document.fullscreenElement === root ? "Exit full screen" : "Full screen";
+        });
+    }
     render();
     lab.hidden = false;
     get("reset").hidden = false;

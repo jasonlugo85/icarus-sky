@@ -775,3 +775,10 @@ nav .nav-download {
     }
     .hero-copy, .feature-panel.is-entering { animation: none; }
 }
+
+.footer-social { align-items: center; column-gap: .85rem; row-gap: .25rem; }
+.footer-social-label { font-size: .8rem; font-weight: 750; color: var(--muted); }
+.footer-social a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+@media (max-width: 540px) {
+    .footer-social { width: 100%; }
+}

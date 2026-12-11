@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Try the browser demo | Icarus Sky</title>
-    <meta name="description" content="Add an iPad, Fire TV Stick, or other household device to a sample network. Simulate everyday activity and see how Icarus Sky would show its DNS requests.">
+    <meta name="description" content="Practice inside the Icarus Sky dashboard. Investigate a fictional network change, compare DNS evidence, and verify recovery in your browser.">
     <meta name="theme-color" content="#142823">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/demo/">
@@ -14,6 +14,8 @@
     <script src="demo.js" type="module"></script>
     <script src="practice-lab.js" type="module"></script>
     <link rel="stylesheet" href="practice-lab.css">
+    <link rel="stylesheet" href="recovery-lab.css">
+    <script src="network-lab.js" defer></script>
 </head>
 <body class="demo-page">
     <a class="skip" href="#main-content">Skip to content</a>
@@ -42,23 +44,133 @@
                 <nav class="lab-nav" aria-label="Icarus Sky demo navigation">
                     <strong>Icarus Sky</strong>
                     <p>Monitor</p>
-                    <a href="#demo-console" data-lab-nav="overview" aria-current="location">Overview</a>
+                    <a href="#demo-console" data-lab-nav="overview">Overview</a>
                     <a href="#demo-dns" data-lab-nav="network">Network</a>
                     <p>Learn</p>
+                    <a href="#guided-lab" data-lab-nav="guided" aria-current="location">DNS recovery</a>
                     <a href="#lab-exercise" data-lab-nav="practice">Learning lab</a>
                     <a href="#lab-results" data-lab-nav="evidence">Evidence</a>
                 </nav>
                 <div class="lab-main">
                     <header class="lab-head">
-                        <h1 id="lab-title" data-lab-view-title>Overview</h1>
-                        <div class="lab-head-actions"><span>Sample data</span><button type="button" class="lab-reset" data-lab-reset hidden>Reset demo</button></div>
+                        <h1 id="lab-title" data-lab-view-title>Virtual lab</h1>
+                        <div class="lab-head-actions">
+                            <span>Sample data</span>
+                            <button type="button" data-lab-expand hidden>Full screen</button>
+                            <button type="button" class="lab-reset" data-lab-reset hidden>Reset demo</button>
+                        </div>
                     </header>
-                    <div class="lab-summary">
+                    <p data-lab-display-status class="lab-display-status" role="status"></p>
+                    <div class="lab-summary" data-lab-summary>
                         <p data-lab-progress-text>0 of 4 checkpoints complete</p>
                         <progress data-lab-progress value="0" max="4" aria-label="Lab progress"></progress>
                         <p>Fictional demo. Progress lasts until this page closes or reloads.</p>
                     </div>
                     <noscript><p>Enable JavaScript to use the interactive practice controls, or open the Windows setup guide above.</p></noscript>
+        <section class="sim-window" id="guided-lab" data-sim hidden aria-labelledby="sim-title">
+            <header class="sim-window-bar">
+                <span class="sim-window-brand"><img src="../assets/paper-plane-wordmark.png" alt="" width="42" height="14"> Network recovery</span>
+                <span class="sim-mode">Fictional network</span>
+                <button class="sim-reset" type="button" data-sim-action="reset" disabled>Reset lab</button>
+            </header>
+            <div class="sim-body">
+                <div class="sim-nav" role="tablist" aria-label="Icarus Sky workspace" aria-orientation="vertical">
+                    <button id="sim-tab-overview" data-sim-tab="overview" role="tab" aria-controls="sim-overview" aria-selected="true" type="button">Overview</button>
+                    <button id="sim-tab-devices" data-sim-tab="devices" role="tab" aria-controls="sim-devices" aria-selected="false" tabindex="-1" type="button">Devices</button>
+                    <button id="sim-tab-dns" data-sim-tab="dns" role="tab" aria-controls="sim-dns" aria-selected="false" tabindex="-1" type="button">Live DNS</button>
+                    <button id="sim-tab-findings" data-sim-tab="findings" role="tab" aria-controls="sim-findings" aria-selected="false" tabindex="-1" type="button">Findings</button>
+                </div>
+                <div class="sim-content">
+                    <header class="sim-heading">
+                        <div>
+                            <p class="sim-overline">Guided network lab</p>
+                            <h2 id="sim-title" tabindex="-1">Home network</h2>
+                        </div>
+                        <p class="sim-state" data-sim-status>Ready</p>
+                    </header>
+                    <section id="sim-overview" class="sim-panel" data-sim-view="overview" role="tabpanel" aria-labelledby="sim-tab-overview" tabindex="0">
+                        <div class="sim-brief">
+                            <p>After a router change, a tablet still opens apps, but its website lookups stop appearing in Icarus Sky. Find out where the lookups went and verify the fix.</p>
+                            <img src="../assets/paper-plane-wordmark.png" alt="" width="288" height="96">
+                        </div>
+                        <figure class="sim-traffic">
+                            <figcaption>
+                                <div><strong>Network traffic</strong><span>Simulated packets per second</span></div>
+                                <span class="sim-clock" data-sim-clock>00:00</span>
+                            </figcaption>
+                            <svg class="sim-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M0 10H100 M0 20H100 M0 30H100 M0 39H100 M20 0V40 M40 0V40 M60 0V40 M80 0V40"></path>
+                                <polyline data-sim-chart points="0,39 100,39"></polyline>
+                            </svg>
+                            <dl class="sim-traffic-stats">
+                                <div><dt>Packets / sec</dt><dd data-sim-packets>0</dd></div>
+                                <div><dt>Packets lost</dt><dd data-sim-loss>0%</dd></div>
+                            </dl>
+                        </figure>
+                    </section>
+                    <section id="sim-devices" class="sim-panel" data-sim-view="devices" role="tabpanel" aria-labelledby="sim-tab-devices" tabindex="0" hidden>
+                        <h3>Devices on the sample network</h3>
+                        <p>Each row shows what the lab can see. When a device joins, check its entry before investigating its DNS.</p>
+                        <table class="sim-table">
+                            <thead><tr><th scope="col">Device</th><th scope="col">Status</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Windows monitoring PC</th><td data-sim-node="windows">Ready</td></tr>
+                                <tr><th scope="row">Wi-Fi router</th><td data-sim-node="router">Ready</td></tr>
+                                <tr><th scope="row">AdGuard Home</th><td data-sim-node="adguard">Ready</td></tr>
+                                <tr><th scope="row">Guest tablet</th><td data-sim-node="device">Awaiting connection</td></tr>
+                            </tbody>
+                        </table>
+                    </section>
+                    <section id="sim-dns" class="sim-panel" data-sim-view="dns" role="tabpanel" aria-labelledby="sim-tab-dns" tabindex="0" hidden>
+                        <h3>Follow the tablet’s DNS lookups</h3>
+                        <p>DNS is how a device finds an address for a website name. AdGuard Home can record the lookups sent to it. The lab checks whether the tablet’s usual route sends those lookups there.</p>
+                        <dl class="sim-evidence">
+                            <div><dt>Tablet’s usual DNS route</dt><dd data-sim-route>AdGuard Home</dd></div>
+                            <div><dt>Latest observation</dt><dd data-sim-inspection>Run a DNS check to see the result here.</dd></div>
+                        </dl>
+                        <table class="sim-table">
+                            <thead><tr><th scope="col">DNS check</th><th scope="col">Evidence</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Before change</th><td data-sim-baseline>Not tested</td></tr>
+                                <tr><th scope="row">After router change</th><td data-sim-incident-result>Waiting for router change</td></tr>
+                                <tr><th scope="row">After the fix</th><td data-sim-verification>Waiting for the fix</td></tr>
+                            </tbody>
+                        </table>
+                    </section>
+                    <section id="sim-findings" class="sim-panel" data-sim-view="findings" role="tabpanel" aria-labelledby="sim-tab-findings" tabindex="0" hidden>
+                        <h3>Findings</h3>
+                        <p>Open a finding to inspect what the simulated device or service reported.</p>
+                        <ol class="sim-log" data-sim-event-log aria-label="Lab findings from newest to oldest">
+                            <li><time>00:00</time><span>Start the lab to collect your first finding.</span></li>
+                        </ol>
+                        <div class="sim-event-detail" aria-labelledby="sim-event-title">
+                            <h4 id="sim-event-title">Observation details</h4>
+                            <p data-sim-event-detail role="status">Select a timeline entry to inspect its evidence.</p>
+                        </div>
+                    </section>
+                </div>
+                <aside class="sim-guide" aria-labelledby="sim-guide-title">
+                    <p class="sim-overline"><span data-sim-guide-label>Your next step</span><span data-sim-goal-step>0 / 6</span></p>
+                    <h3 id="sim-guide-title">Investigate a DNS change</h3>
+                    <p class="sim-goal" data-sim-goal aria-live="polite">Start the lab to watch the sample network and begin the investigation.</p>
+                    <div class="sim-controls">
+                        <button class="sim-button" type="button" data-sim-action="start" disabled>Start lab</button>
+                        <button class="sim-button" type="button" data-sim-action="device" disabled>Connect guest tablet</button>
+                        <button class="sim-button" type="button" data-sim-action="incident" disabled>Simulate router change</button>
+                        <button class="sim-button" type="button" data-sim-action="dns" disabled>Run DNS check</button>
+                        <button class="sim-button" type="button" data-sim-action="restore" disabled>Restore usual DNS route</button>
+                        <button class="sim-button" type="button" data-sim-action="review" hidden>Review findings</button>
+                    </div>
+                    <p class="sim-note">The lab uses sample data and leaves your own Wi-Fi untouched.</p>
+                    <details class="sim-hint">
+                        <summary>How to read the DNS checks</summary>
+                        <p>A direct test picks AdGuard Home for one lookup. A usual test follows the tablet’s settings. Compare both before deciding whether Icarus Sky can see the tablet’s activity.</p>
+                    </details>
+                </aside>
+            </div>
+            <noscript><p class="sim-script-note">Enable JavaScript to run the guided lab in your browser.</p></noscript>
+        </section>
+
                     <div class="lab-workspace" data-lab hidden>
                         <div class="lab-tabs" aria-label="Learning lab sections">
                             <a href="#lab-exercise" aria-current="location">Practice and test</a>
@@ -368,6 +480,12 @@
                 <a href="../coverage/">Monitoring coverage</a>
                 <a href="../guides/windows/">Windows setup</a>
             </div>
+            <nav class="footer-links footer-social" aria-label="C4 Industries social media">
+                <span class="footer-social-label" aria-hidden="true">Follow C4 Industries</span>
+                <a href="https://www.instagram.com/c4industries26/">Instagram</a>
+                <a href="https://www.facebook.com/profile.php?id=61595058843138">Facebook</a>
+                <a href="https://www.pinterest.com/c4industriesstudio/">Pinterest</a>
+            </nav>
         </div>
     </footer>
 </body>

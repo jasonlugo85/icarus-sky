@@ -97,3 +97,7 @@
 .lab-tools .demo-tabs button[aria-selected="true"] { border-color:var(--lab-teal); }
 
 .lab-tools > summary { cursor:pointer; color:#155349; font:600 .77rem/1.4 var(--lab-mono); }
+.lab:fullscreen { overflow:auto; margin:0; border:0; border-radius:0; }
+.lab:fullscreen .lab-shell { max-width:104rem; margin-inline:auto; }
+.lab-display-status { margin-block:.4rem; color:var(--lab-quiet); }
+.lab-display-status:empty { margin:0; }
