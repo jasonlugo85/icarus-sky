@@ -43,13 +43,19 @@
             </div>
             <div class="lab-shell">
                 <nav class="lab-nav" aria-label="Icarus Sky demo navigation">
-                    <p>Workspace</p>
-                    <a href="#demo-console" data-lab-nav="overview">Sample dashboard</a>
-                    <a href="#demo-dns" data-lab-nav="network">Network tools</a>
-                    <p>Exercises</p>
-                    <a href="#guided-lab" data-lab-nav="guided" aria-current="location">DNS recovery</a>
-                    <a href="#lab-exercise" data-lab-nav="practice">Learning lab</a>
-                    <a href="#lab-results" data-lab-nav="evidence">Evidence</a>
+                    <div class="lab-nav-groups">
+                        <a href="#demo-console" data-lab-group-link="workspace">Workspace</a>
+                        <a href="#guided-lab" data-lab-group-link="exercises" data-group-active>Exercises</a>
+                    </div>
+                    <div class="lab-nav-shortcuts" data-lab-group="workspace" hidden>
+                        <a href="#demo-console" data-lab-nav="overview">Sample dashboard</a>
+                        <a href="#demo-dns" data-lab-nav="network">Network tools</a>
+                    </div>
+                    <div class="lab-nav-shortcuts" data-lab-group="exercises">
+                        <a href="#guided-lab" data-lab-nav="guided" aria-current="location">DNS recovery</a>
+                        <a href="#lab-exercise" data-lab-nav="practice">Learning lab</a>
+                        <a href="#lab-results" data-lab-nav="evidence">Evidence</a>
+                    </div>
                 </nav>
                 <div class="lab-main">
                     <header class="lab-head">
@@ -261,7 +267,7 @@
                             <p class="lab-view-hint" data-lab-view-hint hidden></p>
                             <p class="lab-feedback" data-lab-feedback role="status"></p>
                             <section id="lab-results" class="lab-results" aria-labelledby="lab-results-title">
-                                <h3 id="lab-results-title">Results</h3>
+                                <h3 id="lab-results-title" tabindex="-1">Results</h3>
                                 <table>
                                     <thead><tr><th scope="col">Status</th><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Observed</th></tr></thead>
                                     <tbody>

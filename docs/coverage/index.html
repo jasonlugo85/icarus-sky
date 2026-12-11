@@ -151,30 +151,38 @@
 
         <section class="coverage-reference" aria-labelledby="coverage-reference-title">
             <div class="frame coverage-reference-inner">
-                <h2 id="coverage-reference-title">What the test results mean</h2>
-                <dl>
-                    <div>
-                        <dt>A direct DNS test</dt>
-                        <dd>You entered the DNS server address on the device. A matching request in the log shows that the device could reach that server during the test.</dd>
+                <div class="coverage-reference-copy">
+                    <h2 id="coverage-reference-title">What the test results mean</h2>
+                    <dl>
+                        <div>
+                            <dt>A direct DNS test</dt>
+                            <dd>You entered the DNS server address on the device. A matching request in the log shows that the device could reach that server during the test.</dd>
+                        </div>
+                        <div>
+                            <dt>A normal DNS test</dt>
+                            <dd>The device’s lookup tool used its System or Default option. A match in the log shows where that one request went. Browsers, Android Private DNS, VPNs, and other apps can use a different DNS server.</dd>
+                        </div>
+                        <div>
+                            <dt>Domains and devices</dt>
+                            <dd>Live DNS shows the names that apps and browsers ask AdGuard Home to look up, including requests from apps running in the background. A request does not show which web page someone opened. If the log lists only your router, Icarus Sky cannot identify the original device.</dd>
+                        </div>
+                        <div>
+                            <dt>What the Docker check covers</dt>
+                            <dd>Icarus Sky can read the network and permissions settings of the containers it manages. A run check applies to the specific container it tests. Windows and other devices follow their own network rules.</dd>
+                        </div>
+                    </dl>
+                    <div class="coverage-reference-links">
+                        <a class="utility-link" href="../guides/windows/">Windows setup and Live DNS <span aria-hidden="true">↗</span></a>
+                        <a class="utility-link" href="../guides/android/">Android Live DNS setup <span aria-hidden="true">↗</span></a>
+                        <a class="utility-link" href="../#product">Try the browser product tour <span aria-hidden="true">↗</span></a>
                     </div>
-                    <div>
-                        <dt>A normal DNS test</dt>
-                        <dd>The device’s lookup tool used its System or Default option. A match in the log shows where that one request went. Browsers, Android Private DNS, VPNs, and other apps can use a different DNS server.</dd>
-                    </div>
-                    <div>
-                        <dt>Domains and devices</dt>
-                        <dd>Live DNS shows the names that apps and browsers ask AdGuard Home to look up, including requests from apps running in the background. A request does not show which web page someone opened. If the log lists only your router, Icarus Sky cannot identify the original device.</dd>
-                    </div>
-                    <div>
-                        <dt>What the Docker check covers</dt>
-                        <dd>Icarus Sky can read the network and permissions settings of the containers it manages. A run check applies to the specific container it tests. Windows and other devices follow their own network rules.</dd>
-                    </div>
-                </dl>
-                <div class="coverage-reference-links">
-                    <a class="utility-link" href="../guides/windows/">Windows setup and Live DNS <span aria-hidden="true">↗</span></a>
-                    <a class="utility-link" href="../guides/android/">Android Live DNS setup <span aria-hidden="true">↗</span></a>
-                    <a class="utility-link" href="../#product">Try the browser product tour <span aria-hidden="true">↗</span></a>
                 </div>
+                <figure class="coverage-reference-art">
+                    <img src="../assets/icarus-tools-study-640.jpg"
+                         srcset="../assets/icarus-tools-study-640.jpg 640w, ../assets/icarus-tools-study-1140.jpg 1140w"
+                         sizes="(max-width: 59rem) calc(100vw - 2.25rem), 25rem"
+                         width="1140" height="760" alt="" loading="lazy" decoding="async">
+                </figure>
             </div>
         </section>
     </main>

@@ -23,7 +23,7 @@ if (lab) {
     const receipt = "ICARUS SKY · SIMULATED COVERAGE RECEIPT\nDirect resolver test: reachable\nNormal DNS test: not observed at the resolver\nCoverage: normal DNS not verified\nScope: this simulated lookup only";
     const report = "ICARUS SKY · PRACTICE LAB REPORT\nData source: fictional browser scenario\nInventory: new entry matched the setup note; identity inferred for this exercise.\nFinding: resolver reachable; normal DNS path not verified.\nNext step: check the device’s usual DNS settings and repeat the normal lookup.\nPrivacy: no device addresses, network names, or raw query history included.\n";
     let stage = 0;
-    let activeView = "overview";
+    let activeView = "guided";
     let inventory = false;
     let direct = false;
     let normal = false;
@@ -179,95 +179,114 @@ if (lab) {
     }
 
     get("reset").addEventListener("click", () => {
+        root.querySelector("[data-demo-reset]")?.click();
+        if (activeView === "overview" || activeView === "network") {
+            showView(activeView === "overview" ? "#demo-console" : "#demo-dns");
+            get("display-status").textContent = "Sample network reset.";
+            return;
+        }
         stage = 0;
         inventory = direct = normal = selected = false;
         lines = ["Lab session ready. No checks run."];
         output.textContent = lines[0];
-        root.querySelector("[data-demo-reset]")?.click();
         render();
-        showStage();
+        navigate("#lab-exercise", false);
         feedback.textContent = "Lab reset.";
         task.focus();
     });
     const rail = [...root.querySelectorAll("[data-lab-nav]")];
+    const groupLinks = root.querySelectorAll("[data-lab-group-link]");
+    const groups = root.querySelectorAll("[data-lab-group]");
+    const guidedLab = root.querySelector("#guided-lab");
     const destinations = {
         guided: "Virtual lab",
-        overview: "Overview",
-        network: "Network",
+        overview: "Sample dashboard",
+        network: "Network tools",
+        practice: "Learning lab",
         evidence: "Evidence",
     };
-    const stageViews = ["overview", "network", "evidence", "evidence", "evidence"];
     const hint = get("view-hint");
 
     function setView(view) {
+        if (view !== activeView) get("display-status").textContent = "";
         activeView = view;
+        const workspace = view === "overview" || view === "network";
         const guided = view === "guided";
-        const current = stageViews[stage];
-        const onStep = view === current;
+        const group = workspace ? "workspace" : "exercises";
+        const readyForEvidence = stage >= 2;
         get("view-title").textContent = destinations[view];
-        actions.hidden = !onStep;
-        hint.hidden = onStep;
+        actions.hidden = view !== "practice" && !(view === "evidence" && readyForEvidence);
+        hint.hidden = view !== "evidence" || readyForEvidence;
         hint.replaceChildren();
-        if (!onStep) {
-            hint.append("Your next checkpoint is in " + destinations[current] + ". ");
+        if (!hint.hidden) {
+            hint.append("Complete the remaining checkpoints in the Learning lab. ");
             const jump = document.createElement("button");
             jump.type = "button";
-            jump.textContent = "Open " + destinations[current];
-            jump.addEventListener("click", () => {
-                showStage();
-                task.focus();
-            });
+            jump.textContent = "Continue Learning lab";
+            jump.addEventListener("click", () => navigate("#lab-exercise"));
             hint.append(jump);
         }
         for (const link of rail) {
-            if (link.dataset.labNav === activeView) link.setAttribute("aria-current", "location");
+            if (link.dataset.labNav === view) link.setAttribute("aria-current", "location");
             else link.removeAttribute("aria-current");
         }
-        root.querySelector("#guided-lab").hidden = !guided;
-        get("summary").hidden = guided;
+        for (const link of groupLinks) {
+            link.toggleAttribute("data-group-active", link.dataset.labGroupLink === group);
+        }
+        for (const links of groups) links.hidden = links.dataset.labGroup !== group;
+        guidedLab.hidden = !guided;
+        get("summary").hidden = guided || workspace;
         get("reset").hidden = guided;
-        lab.hidden = guided;
-        tools.hidden = guided || view === "evidence";
+        lab.hidden = guided || workspace;
+        tools.hidden = !workspace;
+        if (workspace) tools.open = true;
     }
 
     function showStage() {
-        setView(stageViews[stage]);
-        if (stageViews[stage] === "network") document.getElementById("demo-tab-dns")?.click();
-        if (stageViews[stage] === "overview") document.getElementById("demo-tab-overview")?.click();
+        setView(activeView === "evidence" ? "evidence" : "practice");
     }
 
-    function showView(hash, scroll = false) {
-        const id = hash.replace(/^#/, "");
-        const target = id && document.getElementById(id);
+    function showView(hash, { scroll = false, focus = false } = {}) {
+        const id = hash.slice(1);
+        const target = document.getElementById(id);
         if (target && !root.contains(target)) return;
         const legacyTarget = Boolean(target && tools.contains(target));
+        const panel = legacyTarget ? target.closest("[role='tabpanel']") : null;
         const view = !id || id === "practice-lab" || target?.closest("[data-sim]") ? "guided"
-            : legacyTarget ? (id === "demo-console" ? "overview" : "network")
-            : id === "lab-results" ? "evidence" : stageViews[stage];
+            : legacyTarget ? (id === "demo-console" || panel?.id === "demo-overview" ? "overview" : "network")
+            : id === "lab-results" ? "evidence" : "practice";
         setView(view);
-        if (legacyTarget && id !== "demo-console" && id !== "demo-dns") tools.open = true;
-        if (id === "demo-console") document.getElementById("demo-tab-overview")?.click();
-        if (id === "demo-dns") document.getElementById("demo-tab-dns")?.click();
-        // Shared app navigation stays on the exercise; older bookmarks still reach their examples.
-        if (scroll && target && id !== "demo-console" && id !== "demo-dns") target.scrollIntoView({block:"start"});
+        if (legacyTarget) {
+            const tabId = panel?.getAttribute("aria-labelledby")
+                || (view === "overview" ? "demo-tab-overview" : "demo-tab-dns");
+            document.getElementById(tabId)?.click();
+        }
+        if (focus) {
+            const heading = view === "guided" ? guidedLab.querySelector("#sim-title")
+                : view === "overview" ? tools.querySelector("#demo-overview h2")
+                : view === "network" ? tools.querySelector("#demo-dns h2")
+                : view === "evidence" ? root.querySelector("#lab-results-title") : task;
+            heading?.focus();
+        } else if (scroll && target) {
+            target.scrollIntoView({ block: "start" });
+        }
+    }
+
+    function navigate(hash, focus = true) {
+        if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+        showView(hash, { focus });
     }
 
     root.addEventListener("click", (event) => {
         const link = event.target.closest("a[href^='#']");
-        if (!link) return;
-        if (link.dataset.labNav) {
+        if (!link || event.defaultPrevented || event.button !== 0
+            || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (link.matches("[data-lab-nav], [data-lab-group-link]")) {
             event.preventDefault();
-            const view = link.dataset.labNav;
-            if (view === "practice") showStage();
-            else setView(view);
-            if (view === "network") document.getElementById("demo-tab-dns")?.click();
-            if (view === "overview") document.getElementById("demo-tab-overview")?.click();
-            if (view === "guided") root.querySelector("#sim-title")?.focus();
-            else if (actions.hidden) hint.firstElementChild?.focus();
-            else task.focus();
+            navigate(link.hash);
         } else showView(link.hash);
     });
-    window.addEventListener("hashchange", () => showView(window.location.hash, true));
+    window.addEventListener("hashchange", () => showView(window.location.hash, { scroll: true }));
     if (document.fullscreenEnabled && root.requestFullscreen) {
         expand.hidden = false;
         expand.addEventListener("click", async () => {
@@ -285,7 +304,5 @@ if (lab) {
         });
     }
     render();
-    lab.hidden = false;
-    get("reset").hidden = false;
-    showView(window.location.hash, true);
+    showView(window.location.hash, { scroll: true });
 }

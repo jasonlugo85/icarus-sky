@@ -20,6 +20,28 @@
 
 .guide-intro p + p:not(.eyebrow) { margin-top: .65rem; }
 
+.guide-intro-art {
+    margin-top: .9rem;
+    border-block: 1px solid #a5987d;
+    background: #e5dbc2;
+}
+
+.guide-intro-art img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+@media (min-width: 52rem) {
+    .guide-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr);
+        align-items: center;
+        gap: clamp(1.5rem, 5vw, 5rem);
+    }
+    .guide-intro-art { margin-top: 0; }
+}
+
 .guide-layout {
     display: grid;
     grid-template-columns: minmax(10rem, .32fr) minmax(0, 1fr);

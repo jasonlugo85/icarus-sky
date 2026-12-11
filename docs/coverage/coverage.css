@@ -249,6 +249,28 @@
     padding-block: clamp(2.1rem, 5vw, 4rem);
 }
 
+.coverage-reference-art {
+    margin-top: 1rem;
+    border-block: 1px solid #a5987d;
+    background: #e5dbc2;
+}
+
+.coverage-reference-art img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+@media (min-width: 59rem) {
+    .coverage-reference-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(15rem, .49fr);
+        align-items: start;
+        gap: clamp(1.6rem, 4vw, 4rem);
+    }
+    .coverage-reference-art { margin-top: 0; }
+}
+
 .coverage-reference dl {
     max-width: 64rem;
     margin-top: 1.15rem;
