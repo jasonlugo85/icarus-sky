@@ -35,7 +35,7 @@
     let timer = null;
 
     const phases = [
-        { action: "device", view: "devices", goal: "Connect a guest tablet. Its entry will appear in Devices." },
+        { action: "device", view: "devices", goal: "Connect a guest tablet. Its entry will appear under Home Wi-Fi devices." },
         { action: "dns", view: "dns", goal: "Run a lookup before the router change to see what working DNS looks like." },
         { action: "incident", view: "overview", goal: "Simulate a router change and watch the packet loss reading while it reconnects." },
         { action: "dns", view: "dns", goal: "Compare two lookups. One goes straight to AdGuard Home. The other uses the tablet’s usual settings." },

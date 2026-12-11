@@ -180,8 +180,10 @@ if (lab) {
 
     get("reset").addEventListener("click", () => {
         root.querySelector("[data-demo-reset]")?.click();
-        if (activeView === "overview" || activeView === "network") {
-            showView(activeView === "overview" ? "#demo-console" : "#demo-dns");
+        if (activeView === "overview" || activeView === "network" || activeView === "security") {
+            const current = activeView === "overview" ? "#demo-console"
+                : activeView === "security" ? "#sample-packets" : "#demo-dns";
+            showView(current);
             get("display-status").textContent = "Sample network reset.";
             return;
         }
@@ -200,17 +202,18 @@ if (lab) {
     const guidedLab = root.querySelector("#guided-lab");
     const destinations = {
         guided: "Virtual lab",
-        overview: "Sample dashboard",
-        network: "Network tools",
+        overview: "Overview",
+        network: "Network",
+        security: "Security tools",
         practice: "Learning lab",
-        evidence: "Evidence",
+        evidence: "Exercise results",
     };
     const hint = get("view-hint");
 
     function setView(view) {
         if (view !== activeView) get("display-status").textContent = "";
         activeView = view;
-        const workspace = view === "overview" || view === "network";
+        const workspace = view === "overview" || view === "network" || view === "security";
         const guided = view === "guided";
         const group = workspace ? "workspace" : "exercises";
         const readyForEvidence = stage >= 2;
@@ -253,6 +256,7 @@ if (lab) {
         const legacyTarget = Boolean(target && tools.contains(target));
         const panel = legacyTarget ? target.closest("[role='tabpanel']") : null;
         const view = !id || id === "practice-lab" || target?.closest("[data-sim]") ? "guided"
+            : id === "sample-packets" ? "security"
             : legacyTarget ? (id === "demo-console" || panel?.id === "demo-overview" ? "overview" : "network")
             : id === "lab-results" ? "evidence" : "practice";
         setView(view);
@@ -265,6 +269,7 @@ if (lab) {
             const heading = view === "guided" ? guidedLab.querySelector("#sim-title")
                 : view === "overview" ? tools.querySelector("#demo-overview h2")
                 : view === "network" ? tools.querySelector("#demo-dns h2")
+                : view === "security" ? target
                 : view === "evidence" ? root.querySelector("#lab-results-title") : task;
             heading?.focus();
         } else if (scroll && target) {

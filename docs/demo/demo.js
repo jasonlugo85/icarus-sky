@@ -160,6 +160,7 @@ function renderLog() {
 }
 
 function focusTab(index, destination = "heading") {
+    if (panels[index].id === "demo-dns") showDeviceCoverage(false);
     tabs.forEach((tab, position) => {
         const active = position === index;
         tab.tabIndex = active ? 0 : -1;
@@ -169,6 +170,25 @@ function focusTab(index, destination = "heading") {
     if (destination === "tab") tabs[index].focus();
     if (destination === "heading") panels[index].querySelector("h2").focus();
 }
+
+function showDeviceCoverage(visible, moveFocus = false) {
+    find("dns-lookups").hidden = visible;
+    find("coverage-panel").hidden = !visible;
+    if (visible) {
+        const sources = new Set(requests.map(({ client }) => client.id));
+        find("coverage-rows").replaceChildren(...devices.map(device => row([
+            make("code", device.address),
+            sources.has(device.id) ? "DNS source seen · not tested" : "Windows neighbor · not tested",
+            "—",
+        ])));
+    }
+    if (moveFocus) {
+        (visible ? document.getElementById("demo-device-coverage-title") : find("open-coverage")).focus();
+    }
+}
+
+find("open-coverage").addEventListener("click", () => showDeviceCoverage(true, true));
+find("back-lookups").addEventListener("click", () => showDeviceCoverage(false, true));
 
 function nextRoute() {
     focusTab(2, null);
@@ -388,6 +408,7 @@ function resetDemo() {
     compared = false;
     routesByActivity = new Map();
     recentRuns = [];
+    showDeviceCoverage(false);
     deviceType.value = "ipad";
     route.value = "adguard";
     dockerScenario.value = "limited";

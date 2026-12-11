@@ -48,13 +48,14 @@
                         <a href="#guided-lab" data-lab-group-link="exercises" data-group-active>Exercises</a>
                     </div>
                     <div class="lab-nav-shortcuts" data-lab-group="workspace" hidden>
-                        <a href="#demo-console" data-lab-nav="overview">Sample dashboard</a>
-                        <a href="#demo-dns" data-lab-nav="network">Network tools</a>
+                        <a href="#demo-console" data-lab-nav="overview">Overview</a>
+                        <a href="#demo-dns" data-lab-nav="network">Network</a>
+                        <a href="#sample-packets" data-lab-nav="security">Security tools</a>
                     </div>
                     <div class="lab-nav-shortcuts" data-lab-group="exercises">
                         <a href="#guided-lab" data-lab-nav="guided" aria-current="location">DNS recovery</a>
                         <a href="#lab-exercise" data-lab-nav="practice">Learning lab</a>
-                        <a href="#lab-results" data-lab-nav="evidence">Evidence</a>
+                        <a href="#lab-results" data-lab-nav="evidence">Exercise results</a>
                     </div>
                 </nav>
                 <div class="lab-main">
@@ -75,15 +76,15 @@
                     <noscript><p>Enable JavaScript to use the interactive practice controls, or open the Windows setup guide above.</p></noscript>
         <section class="sim-window" id="guided-lab" data-sim hidden aria-labelledby="sim-title">
             <header class="sim-window-bar">
-                <span class="sim-window-brand">DNS recovery exercise</span>
+                <span class="sim-window-brand">Learning lab → DNS recovery</span>
                 <span class="sim-mode">Simulated home network</span>
                 <a class="sim-guide-link" href="#sim-guide-title">Jump to steps</a>
                 <button class="sim-reset" type="button" data-sim-action="reset" disabled>Reset lab</button>
             </header>
             <div class="sim-body">
-                <div class="sim-nav" role="tablist" aria-label="Icarus Sky workspace" aria-orientation="vertical">
+                <div class="sim-nav" role="tablist" aria-label="Icarus Sky workspace" aria-orientation="horizontal">
                     <button id="sim-tab-overview" data-sim-tab="overview" role="tab" aria-controls="sim-overview" aria-selected="true" type="button">Overview</button>
-                    <button id="sim-tab-devices" data-sim-tab="devices" role="tab" aria-controls="sim-devices" aria-selected="false" tabindex="-1" type="button">Devices</button>
+                    <button id="sim-tab-devices" data-sim-tab="devices" role="tab" aria-controls="sim-devices" aria-selected="false" tabindex="-1" type="button">Home Wi-Fi devices</button>
                     <button id="sim-tab-dns" data-sim-tab="dns" role="tab" aria-controls="sim-dns" aria-selected="false" tabindex="-1" type="button">Live DNS</button>
                     <button id="sim-tab-findings" data-sim-tab="findings" role="tab" aria-controls="sim-findings" aria-selected="false" tabindex="-1" type="button">Findings</button>
                 </div>
@@ -237,6 +238,7 @@
                     <details class="sim-hint">
                         <summary>How to read the DNS checks</summary>
                         <p>A direct test picks AdGuard Home for one lookup. A usual test follows the tablet’s settings. Compare both before deciding whether Icarus Sky can see the tablet’s activity.</p>
+                        <p>On a real device, open <strong>Network → Live DNS → Device coverage</strong> and choose <strong>Verify selected device</strong>. Use <strong>Create direct test</strong>, then <strong>Check for lookup</strong>. Repeat with <strong>Create default DNS test</strong> to check its usual route.</p>
                     </details>
                 </aside>
             </div>
@@ -309,7 +311,7 @@
             <div class="demo-workspace">
                 <div class="demo-tabs" role="tablist" aria-label="Dashboard views" aria-orientation="vertical" data-demo-tabs hidden>
                     <button id="demo-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="demo-overview">Overview</button>
-                    <button id="demo-tab-devices" type="button" role="tab" aria-selected="false" aria-controls="demo-devices" tabindex="-1">Devices</button>
+                    <button id="demo-tab-devices" type="button" role="tab" aria-selected="false" aria-controls="demo-devices" tabindex="-1">Home Wi-Fi devices</button>
                     <button id="demo-tab-dns" type="button" role="tab" aria-selected="false" aria-controls="demo-dns" tabindex="-1">Live DNS</button>
                     <button id="demo-tab-docker" type="button" role="tab" aria-selected="false" aria-controls="demo-docker" tabindex="-1">Docker</button>
                 </div>
@@ -335,7 +337,7 @@
                     </section>
 
                     <section class="demo-panel" id="demo-devices" role="tabpanel" aria-labelledby="demo-tab-devices" tabindex="0" hidden>
-                        <h2 tabindex="-1">Devices</h2>
+                        <h2 tabindex="-1">Home Wi-Fi devices</h2>
                         <p class="demo-panel-intro">Choose a device and select <strong>Add device</strong>. Icarus Sky will show a new entry. Select <strong>Mark reviewed</strong> when you’ve checked it.</p>
                         <form class="demo-device-form" data-demo-device-form>
                             <label for="demo-device-type">Household device</label>
@@ -354,8 +356,12 @@
                     </section>
 
                     <section class="demo-panel" id="demo-dns" role="tabpanel" aria-labelledby="demo-tab-dns" tabindex="0" hidden>
+                        <div data-demo-dns-lookups>
                         <h2 tabindex="-1">Live DNS</h2>
                         <p class="demo-panel-intro">DNS looks up the address for a name like <code>weather.example</code>. AdGuard Home can keep a list of the lookups it receives. Icarus Sky displays that list, including the device when the log can identify it.</p>
+                        <div class="demo-actions demo-dns-actions">
+                            <button class="demo-action" type="button" data-demo-open-coverage aria-controls="demo-device-coverage">Device coverage</button>
+                        </div>
                         <form class="demo-request-form" data-demo-request-form>
                             <div>
                                 <label for="demo-source">Device</label>
@@ -412,6 +418,7 @@
                         </div>
                         <section class="demo-packets" id="sample-packets" aria-labelledby="demo-packets-title" tabindex="-1">
                             <h3 id="demo-packets-title">What is a network packet?</h3>
+                            <p>In the Windows app, open <strong>Security tools</strong> and choose <strong>Packet viewer</strong> to open a saved capture.</p>
                             <p>A packet is a small piece of data sent over a network. Your device sends and receives packets when it opens an app, streams a show, or downloads a file.</p>
                             <dl class="demo-packet-basics">
                                 <div><dt>Header</dt><dd>Delivery information, such as the source and destination addresses and the protocol, or rules, used to send it.</dd></div>
@@ -448,6 +455,19 @@
                             </div>
                             <p><strong>What a capture shows.</strong> A packet capture records the traffic seen at one place and time, such as a laptop’s Wi-Fi connection or a router. The sample shows addresses, protocols, ports, and sizes.</p>
                             <p class="demo-packet-note"><strong>Compare the same activity.</strong> To check whether a router or DNS change affected your Fire TV Stick, record the same app launch before and after, from the same place and for about the same length of time. You can then check whether the DNS destination or packet counts changed in those recordings.</p>
+                        </section>
+                        </div>
+                        <section class="demo-coverage" id="demo-device-coverage" aria-labelledby="demo-device-coverage-title" data-demo-coverage-panel hidden>
+                            <div class="demo-coverage-heading">
+                                <h2 id="demo-device-coverage-title" tabindex="-1">Device DNS coverage</h2>
+                                <button class="demo-action" type="button" data-demo-back-lookups>Back to lookups</button>
+                            </div>
+                            <p class="demo-panel-intro">This shows fictional devices and sample lookups. A device can appear here before you’ve verified its usual DNS route.</p>
+                            <table class="demo-table">
+                                <thead><tr><th scope="col">Client IPv4</th><th scope="col">DNS test status</th><th scope="col">Last test lookup</th></tr></thead>
+                                <tbody data-demo-coverage-rows></tbody>
+                            </table>
+                            <p>In the Windows app, select a row and choose <strong>Verify selected device</strong>. To practice with a fictional device first, open <a href="#guided-lab">DNS recovery</a>.</p>
                         </section>
                     </section>
 
