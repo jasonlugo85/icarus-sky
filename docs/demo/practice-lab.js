@@ -241,7 +241,7 @@ if (lab) {
         const target = id && document.getElementById(id);
         if (target && !root.contains(target)) return;
         const legacyTarget = Boolean(target && tools.contains(target));
-        const view = !id || id === "guided-lab" || id === "practice-lab" ? "guided"
+        const view = !id || id === "practice-lab" || target?.closest("[data-sim]") ? "guided"
             : legacyTarget ? (id === "demo-console" ? "overview" : "network")
             : id === "lab-results" ? "evidence" : stageViews[stage];
         setView(view);

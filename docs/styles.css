@@ -778,7 +778,10 @@ nav .nav-download {
 
 .footer-social { align-items: center; column-gap: .85rem; row-gap: .25rem; }
 .footer-social-label { font-size: .8rem; font-weight: 750; color: var(--muted); }
-.footer-social a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+.footer-social a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; }
+.footer-social a img { display: block; }
+.footer-social a:hover { background: #eae1cb; }
+.footer-social a:focus-visible { outline: 2px solid #1d6553; outline-offset: -2px; }
 @media (max-width: 540px) {
     .footer-social { width: 100%; }
 }

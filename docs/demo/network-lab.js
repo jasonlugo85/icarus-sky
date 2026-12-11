@@ -23,6 +23,11 @@
     const eventDetail = field("event-detail");
     const chart = field("chart");
     const guideLabel = field("guide-label");
+    const progress = field("progress");
+    const checkpoints = [...field("checkpoints").children];
+    const filter = field("finding-filter");
+    const noFindings = field("no-findings");
+    const routeCaption = field("route-caption");
     const sampleLimit = 30;
     const logLimit = 8;
     const homeTraffic = [7, 10, 9, 12, 8, 11, 9, 8, 13, 10];
@@ -96,7 +101,32 @@
         }
         item.append(time, text);
         log.prepend(item);
-        if (log.children.length > logLimit) log.lastElementChild.remove();
+        if (log.children.length > logLimit) {
+            const oldest = log.lastElementChild;
+            if (oldest.querySelector('[aria-pressed="true"]')) {
+                write(eventDetail, "Select a timeline entry to inspect its evidence.");
+            }
+            oldest.remove();
+        }
+        filterFindings();
+    }
+
+    function filterFindings() {
+        const selection = filter.value;
+        let matches = 0;
+        for (const item of log.children) {
+            const kind = item.dataset.simEventKind;
+            item.hidden = selection !== "all" && (selection === "changes"
+                ? !["device", "route", "incident"].includes(kind)
+                : kind !== selection);
+            if (!item.hidden) matches += 1;
+            const selected = item.querySelector('[aria-pressed="true"]');
+            if (item.hidden && selected) {
+                selected.setAttribute("aria-pressed", "false");
+                write(eventDetail, "Select a timeline entry to inspect its evidence.");
+            }
+        }
+        noFindings.hidden = matches > 0;
     }
 
     function currentGoal() {
@@ -113,6 +143,10 @@
     function render() {
         lab.dataset.simState = state.mode;
         lab.dataset.simRouteState = state.usesBackup ? "fallback" : "normal";
+        lab.dataset.simGuest = state.tabletJoined ? "connected" : "offline";
+        write(routeCaption, !state.tabletJoined ? "Guest tablet is offline. Connect it to see its DNS route."
+            : state.usesBackup ? "The tablet’s usual lookups go through the Wi-Fi router to backup DNS."
+                : "The tablet’s usual lookups go through the Wi-Fi router to AdGuard Home.");
         write(display.get("status"), stateLabels[state.mode]);
         write(display.get("clock"), timestamp(state.seconds));
         write(display.get("packets"), String(state.delivered));
@@ -120,6 +154,12 @@
         write(display.get("route"), state.usesBackup ? "Backup DNS" : "AdGuard Home");
         write(display.get("goal"), currentGoal());
         write(display.get("goal-step"), `${state.phase} / ${phases.length}`);
+        progress.value = state.phase;
+        checkpoints.forEach((item, index) => {
+            item.toggleAttribute("data-complete", index < state.phase);
+            if (state.mode !== "idle" && index === state.phase) item.setAttribute("aria-current", "step");
+            else item.removeAttribute("aria-current");
+        });
         write(display.get("inspection"), state.inspection);
         write(display.get("baseline"), state.baseline);
         write(display.get("incident-result"), state.incidentResult);
@@ -139,9 +179,9 @@
                 continue;
             }
             const complete = state.mode === "complete";
-            button.hidden = action === "review" ? !complete : complete;
-            button.disabled = action !== "start" && action !== "review"
-                && (state.mode !== "running" || action !== phases[state.phase]?.action);
+            const step = state.mode === "running" && action === phases[state.phase]?.action;
+            button.hidden = action === "review" ? !complete : action === "start" ? complete : !step;
+            button.disabled = button.hidden;
         }
         write(start, startLabels[state.mode]);
         const dnsLabels = { 1: "Run a baseline lookup", 3: "Compare both lookups", 5: "Verify the fix" };
@@ -204,6 +244,7 @@
         stopClock();
         state = initialState();
         if (log) log.replaceChildren();
+        filter.value = "all";
         write(eventDetail, "Select a timeline entry to inspect its evidence.");
         record("lab", "Standing by · simulated home network ready");
     }
@@ -273,6 +314,7 @@
             selectWorkspace(workspaceTabs[next], true);
         });
     });
+    filter.addEventListener("change", filterFindings);
 
     lab.addEventListener("click", (event) => {
         const button = event.target.closest("button[data-sim-action]");

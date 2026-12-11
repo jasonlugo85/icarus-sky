@@ -20,12 +20,13 @@
     <meta name="theme-color" content="#142823">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-editorial.css">
     <script src="flight-art.js" defer></script>
     <script src="explore.js" defer></script>
 </head>
 <body>
     <a class="skip" href="#main-content">Skip to content</a>
-    <header class="masthead">
+    <header class="masthead editorial-masthead">
         <div class="frame masthead-inner">
             <a class="wordmark" href="./">
                 <img class="wordmark-plane" src="assets/paper-plane-wordmark.png" width="96" height="32" alt="">
@@ -41,17 +42,17 @@
     </header>
 
     <main id="main-content" tabindex="-1">
-        <section class="hero" aria-labelledby="product-title">
+        <section class="hero editorial-hero" aria-labelledby="product-title">
             <div class="frame hero-inner">
                 <div class="hero-copy">
-                    <p class="eyebrow">Home Wi-Fi monitoring for Windows 11</p>
-                    <h1 id="product-title">See devices on<br><em>your home Wi‑Fi.</em></h1>
-                    <p class="hero-description">Icarus Sky is a Windows 11 app for keeping track of your home Wi-Fi. It lists the phones, laptops, and other devices your computer can see and highlights new devices as they show up.</p>
+                    <p class="eyebrow">Home Wi-Fi monitoring · Windows 11</p>
+                    <h1 id="product-title">See what’s on<br><em>your home Wi‑Fi.</em></h1>
+                    <p class="hero-description">Icarus Sky shows the phones, laptops, and other devices your Windows computer can see on your network. It highlights new arrivals so you know what to check.</p>
                     <div class="actions">
-                        <a class="button button-warm" href="demo/">Try the demo in your browser <span aria-hidden="true">↗</span></a>
+                        <a class="button button-warm" href="demo/#guided-lab">Try the demo in your browser <span aria-hidden="true">↗</span></a>
                         <a class="utility-link hero-tour" href="#download">Download the free Windows app <span aria-hidden="true">↓</span></a>
                     </div>
-                    <p class="hero-platform">Free browser demo · No download · Sample data</p>
+                    <p class="hero-platform">Free demo · No install · Sample data</p>
                 </div>
                 <figure class="flight-art">
                     <div class="flight-board" aria-hidden="true">
@@ -62,15 +63,15 @@
             </div>
         </section>
 
-        <section class="getting-started frame" aria-labelledby="principles-heading">
+        <section class="getting-started editorial-intro frame" aria-labelledby="principles-heading">
             <div class="section-heading">
-                <h2 id="principles-heading">What is Icarus Sky?</h2>
-                <p>Say someone connects an iPad or Fire TV Stick to your Wi-Fi. You can review the new entry and, with AdGuard Home set up, see which website or app names it looks up. Try both in the browser with made-up devices.</p>
+                <h2 id="principles-heading">Practice on a<br class="editorial-break"> sample network.</h2>
+                <p>Find a guest tablet, investigate why its DNS lookups stopped appearing, and verify the fix in the browser. The demo uses fictional activity and never touches your Wi-Fi.</p>
             </div>
             <ol class="steps" aria-label="Get started with Icarus Sky">
-                <li><h3>Open the browser demo</h3><p>Choose <a href="demo/">Try the demo in your browser</a> in Google Chrome or Microsoft Edge. You can start without a download, an account, or typing commands.</p></li>
-                <li><h3>Investigate a network change</h3><p>Open the <a href="demo/#guided-lab">guided lab</a>. Connect a guest tablet, diagnose a change to its DNS route, and verify the fix in the Icarus Sky workspace.</p></li>
-                <li><h3>Check your own Wi-Fi</h3><p>If you want to see changes on your own network, <a href="#download">download the free Windows app</a>. This step is optional.</p></li>
+                <li><h3>Open the <a href="demo/#guided-lab">guided lab</a></h3><p>Start in your browser. There’s no account, download, or command to type.</p></li>
+                <li><h3>Follow a DNS request</h3><p>Watch the route change on the network map. Compare the results after you restore it.</p></li>
+                <li><h3>Check your own Wi-Fi</h3><p>When you’re ready, <a href="#download">download the free Windows app</a> to monitor your own network.</p></li>
             </ol>
         </section>
 
@@ -84,7 +85,7 @@
             </div>
         </section>
 
-        <section class="explorer frame" id="product" aria-labelledby="explore-heading" data-feature-showcase>
+        <section class="explorer editorial-showcase frame" id="product" aria-labelledby="explore-heading" data-feature-showcase>
             <div class="section-heading">
                 <h2 id="explore-heading">What can I do with Icarus Sky?</h2>
                 <div>
@@ -385,9 +386,9 @@
             </div>
             <nav class="footer-links footer-social" aria-label="C4 Industries social media">
                 <span class="footer-social-label" aria-hidden="true">Follow C4 Industries</span>
-                <a href="https://www.instagram.com/c4industries26/">Instagram</a>
-                <a href="https://www.facebook.com/profile.php?id=61595058843138">Facebook</a>
-                <a href="https://www.pinterest.com/c4industriesstudio/">Pinterest</a>
+                <a href="https://www.instagram.com/c4industries26/" title="Instagram"><img src="assets/social-instagram.svg" width="22" height="22" alt="Instagram"></a>
+                <a href="https://www.facebook.com/profile.php?id=61595058843138" title="Facebook"><img src="assets/social-facebook.svg" width="22" height="22" alt="Facebook"></a>
+                <a href="https://www.pinterest.com/c4industriesstudio/" title="Pinterest"><img src="assets/social-pinterest.svg" width="22" height="22" alt="Pinterest"></a>
             </nav>
         </div>
     </footer>
