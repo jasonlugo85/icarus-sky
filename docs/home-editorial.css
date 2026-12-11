@@ -40,8 +40,8 @@
 }
 
 .editorial-hero .hero-inner {
-    min-height: clamp(34rem, 56vw, 50rem);
-    padding-block: clamp(4.7rem, 7.8vw, 7.4rem);
+    min-height: clamp(28rem, 44vw, 39rem);
+    padding-block: clamp(2.4rem, 4.25vw, 4rem);
 }
 
 .editorial-hero .hero-copy {
@@ -50,7 +50,7 @@
 }
 
 .editorial-hero h1 {
-    margin-block: 1.2rem 1.5rem;
+    margin-block: .8rem 1rem;
     font: 400 clamp(3.55rem, 6.25vw, 7rem)/.94 var(--display);
     letter-spacing: -.072em;
     text-wrap: balance;
@@ -70,7 +70,7 @@
 
 .editorial-hero .actions {
     row-gap: .3rem;
-    margin-top: clamp(1.25rem, 3vw, 2.75rem);
+    margin-top: clamp(1.05rem, 2vw, 1.75rem);
 }
 
 .editorial-hero .button-warm {
@@ -85,7 +85,7 @@
 }
 
 .editorial-hero .hero-platform {
-    margin-top: 1.1rem;
+    margin-top: .7rem;
     color: #c7c9ba;
 }
 
@@ -102,8 +102,8 @@
     display: grid;
     grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
     align-items: start;
-    gap: clamp(1.75rem, 6.5vw, 7.2rem);
-    padding-block: clamp(3.4rem, 7.6vw, 7.4rem);
+    gap: clamp(1.2rem, 4.7vw, 4.8rem);
+    padding-block: clamp(1.8rem, 3.4vw, 3.1rem);
 }
 
 .editorial-intro .section-heading {
@@ -118,8 +118,8 @@
 }
 
 .editorial-intro .section-heading p {
-    max-width: 36ch;
-    margin-top: clamp(.8rem, 2.4vw, 1.5rem);
+    max-width: 47ch;
+    margin-top: clamp(.6rem, 1.4vw, 1rem);
 }
 
 .editorial-intro .steps {
@@ -129,7 +129,7 @@
 }
 
 .editorial-intro .steps > li {
-    padding-block: clamp(.85rem, 1.6vw, 1.25rem);
+    padding-block: clamp(.65rem, 1vw, .95rem);
 }
 
 .editorial-intro .steps > li:last-child {
@@ -146,14 +146,13 @@
 }
 
 .editorial-showcase {
-    padding-top: clamp(3rem, 8vw, 7rem);
-    padding-bottom: clamp(3.5rem, 8vw, 7rem);
+    padding-block: clamp(1.75rem, 3.8vw, 3.2rem);
 }
 
 .editorial-showcase .feature-panel {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    padding: clamp(1rem, 2.65vw, 2.4rem);
-    gap: clamp(1.15rem, 4.2vw, 4.5rem);
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    padding: clamp(.85rem, 2vw, 1.75rem);
+    gap: clamp(.9rem, 2.7vw, 2.6rem);
     align-items: center;
 }
 
@@ -164,7 +163,7 @@
 
     .editorial-hero .hero-inner {
         min-height: 0;
-        padding-block: clamp(2.75rem, 8vw, 4.5rem) 0;
+        padding-block: clamp(1.8rem, 5.6vw, 2.8rem) 0;
     }
 
     .editorial-hero .hero-copy {
@@ -177,7 +176,8 @@
 
     .editorial-hero .flight-art {
         inset: auto;
-        margin-top: .15rem;
+        margin-top: 0;
+        aspect-ratio: 16 / 9;
     }
 
     .editorial-hero .flight-board {
@@ -200,13 +200,55 @@
     }
 }
 
-.product-difference {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, .88fr);
-    gap: clamp(1.1rem, 4vw, 3.4rem);
+.editorial-reasons .section-heading {
+    align-items: start;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    margin-bottom: clamp(.9rem, 2.5vw, 1.65rem);
 }
 
-.editorial-story-copy {
-    align-self: center;
+.editorial-reasons .section-heading p:not(.eyebrow),
+.editorial-use-cases p {
+    max-width: 64ch;
+    color: var(--muted);
+}
+
+.editorial-use-cases {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 3.15vw, 2.7rem);
+}
+
+.editorial-use-cases .editorial-plate {
+    margin-top: 0;
+}
+
+.editorial-use-cases .editorial-plate img {
+    aspect-ratio: 16 / 9;
+    object-position: center 55%;
+}
+
+.editorial-use-cases h3 {
+    margin-block: .8rem .4rem;
+    font-size: clamp(1.3rem, 2vw, 1.95rem);
+}
+
+.editorial-monitoring-scope {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, .65fr);
+    align-items: center;
+    gap: .5rem clamp(1rem, 3vw, 2.5rem);
+    margin-top: clamp(1rem, 2vw, 1.55rem);
+    padding-top: .75rem;
+    border-top: 1px solid var(--line);
+}
+
+.editorial-monitoring-scope p {
+    max-width: 74ch;
+    color: var(--muted);
+}
+
+.editorial-monitoring-scope .utility-link {
+    margin-top: 0;
 }
 
 .editorial-plate {
@@ -225,9 +267,84 @@
     max-width: 42rem;
 }
 
+.editorial-hero ~ .getting-started,
+.editorial-hero ~ .setup-paths,
+.editorial-hero ~ .release .release-inner {
+    padding-block: clamp(1.8rem, 3.4vw, 3.1rem);
+}
+
+.editorial-hero ~ .verification {
+    padding-block: clamp(1.25rem, 2.6vw, 2.1rem);
+    gap: .9rem clamp(1.3rem, 3.8vw, 3.5rem);
+}
+
+#tools-explained {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+}
+
+#questions {
+    display: block;
+}
+
+#questions .verification-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: .65rem 1.3rem;
+    margin-top: .9rem;
+}
+
+#questions .verification-steps .sample-module {
+    margin: 0;
+}
+
+.editorial-try {
+    align-items: center;
+}
+
+.editorial-try .editorial-plate {
+    margin-top: 0;
+}
+
+.editorial-try .editorial-plate img {
+    aspect-ratio: 21 / 10;
+    object-position: center 53%;
+}
+
+.editorial-pro {
+    grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+    gap: 1rem clamp(1.6rem, 4vw, 3.5rem);
+    border-top: 0;
+}
+
+.editorial-pro .verification-copy .actions {
+    margin-top: .85rem;
+}
+
+.editorial-pro .editorial-pro-features > p:first-child {
+    margin-top: 0;
+}
+
 @media (max-width: 48rem) {
-    .product-difference { grid-template-columns: minmax(0, 1fr); }
-    .editorial-story-visual { display: contents; }
-    .editorial-story-copy { order: 1; }
-    .product-difference .editorial-plate { order: 2; margin-top: 0; }
+    .editorial-reasons .section-heading,
+    .editorial-monitoring-scope,
+    .editorial-pro,
+    #tools-explained {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 42rem) {
+    .editorial-masthead + main [id] { scroll-margin-top: 7rem; }
+    .editorial-use-cases,
+    #questions .verification-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 24rem) {
+    .editorial-masthead nav { column-gap: .4rem; }
+    .editorial-masthead nav a { min-width: 2.75rem; font-size: .76rem; }
+    .editorial-masthead .nav-download { gap: .25rem; padding-inline: .42rem; }
+    .editorial-masthead + main [id] { scroll-margin-top: 8rem; }
 }

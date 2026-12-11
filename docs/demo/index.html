@@ -88,14 +88,42 @@
                     <button id="sim-tab-dns" data-sim-tab="dns" role="tab" aria-controls="sim-dns" aria-selected="false" tabindex="-1" type="button">Live DNS</button>
                     <button id="sim-tab-findings" data-sim-tab="findings" role="tab" aria-controls="sim-findings" aria-selected="false" tabindex="-1" type="button">Findings</button>
                 </div>
+                <header class="sim-heading">
+                    <div>
+                        <p class="sim-overline">Guided network lab</p>
+                        <h2 id="sim-title" tabindex="-1">Home network</h2>
+                    </div>
+                    <p class="sim-state" data-sim-status>Ready</p>
+                </header>
+                <aside class="sim-guide" aria-labelledby="sim-guide-title">
+                    <p class="sim-overline"><span data-sim-guide-label>Your next step</span><span data-sim-goal-step>0 / 6</span></p>
+                    <progress class="sim-progress" data-sim-progress value="0" max="6" aria-label="Exercise progress"></progress>
+                    <h3 id="sim-guide-title" tabindex="-1">Investigate a DNS change</h3>
+                    <p class="sim-goal" data-sim-goal aria-live="polite">Start the lab to watch the sample network and begin the investigation.</p>
+                    <div class="sim-controls">
+                        <button class="sim-button" type="button" data-sim-action="start" disabled>Start lab</button>
+                        <button class="sim-button" type="button" data-sim-action="device" disabled>Connect guest tablet</button>
+                        <button class="sim-button" type="button" data-sim-action="incident" disabled>Simulate router change</button>
+                        <button class="sim-button" type="button" data-sim-action="dns" disabled>Run DNS check</button>
+                        <button class="sim-button" type="button" data-sim-action="restore" disabled>Restore usual DNS route</button>
+                        <button class="sim-button" type="button" data-sim-action="review" hidden>Review findings</button>
+                    </div>
+                    <ol class="sim-checkpoints" data-sim-checkpoints aria-label="Exercise checkpoints">
+                        <li>Connect the tablet</li>
+                        <li>Record a baseline</li>
+                        <li>Simulate the router change</li>
+                        <li>Compare two DNS tests</li>
+                        <li>Restore the route</li>
+                        <li>Verify the fix</li>
+                    </ol>
+                    <p class="sim-note">The lab uses sample data and leaves your own Wi-Fi untouched.</p>
+                    <details class="sim-hint">
+                        <summary>How to read the DNS checks</summary>
+                        <p>A direct test picks AdGuard Home for one lookup. A usual test follows the tablet’s settings. Compare both before deciding whether Icarus Sky can see the tablet’s activity.</p>
+                        <p>On a real device, open <strong>Network → Live DNS → Device coverage</strong> and choose <strong>Verify selected device</strong>. Use <strong>Create direct test</strong>, then <strong>Check for lookup</strong>. Repeat with <strong>Create default DNS test</strong> to check its usual route.</p>
+                    </details>
+                </aside>
                 <div class="sim-content">
-                    <header class="sim-heading">
-                        <div>
-                            <p class="sim-overline">Guided network lab</p>
-                            <h2 id="sim-title" tabindex="-1">Home network</h2>
-                        </div>
-                        <p class="sim-state" data-sim-status>Ready</p>
-                    </header>
                     <section id="sim-overview" class="sim-panel" data-sim-view="overview" role="tabpanel" aria-labelledby="sim-tab-overview" tabindex="0">
                         <p>After a router change, a tablet can still open apps, but its DNS lookups disappear from Icarus Sky. Follow its route to find out where they went.</p>
                         <figure class="sim-route-map" aria-labelledby="sim-route-map-title" aria-describedby="sim-route-map-caption">
@@ -213,34 +241,6 @@
                         </div>
                     </section>
                 </div>
-                <aside class="sim-guide" aria-labelledby="sim-guide-title">
-                    <p class="sim-overline"><span data-sim-guide-label>Your next step</span><span data-sim-goal-step>0 / 6</span></p>
-                    <progress class="sim-progress" data-sim-progress value="0" max="6" aria-label="Exercise progress"></progress>
-                    <h3 id="sim-guide-title" tabindex="-1">Investigate a DNS change</h3>
-                    <p class="sim-goal" data-sim-goal aria-live="polite">Start the lab to watch the sample network and begin the investigation.</p>
-                    <div class="sim-controls">
-                        <button class="sim-button" type="button" data-sim-action="start" disabled>Start lab</button>
-                        <button class="sim-button" type="button" data-sim-action="device" disabled>Connect guest tablet</button>
-                        <button class="sim-button" type="button" data-sim-action="incident" disabled>Simulate router change</button>
-                        <button class="sim-button" type="button" data-sim-action="dns" disabled>Run DNS check</button>
-                        <button class="sim-button" type="button" data-sim-action="restore" disabled>Restore usual DNS route</button>
-                        <button class="sim-button" type="button" data-sim-action="review" hidden>Review findings</button>
-                    </div>
-                    <ol class="sim-checkpoints" data-sim-checkpoints aria-label="Exercise checkpoints">
-                        <li>Connect the tablet</li>
-                        <li>Record a baseline</li>
-                        <li>Simulate the router change</li>
-                        <li>Compare two DNS tests</li>
-                        <li>Restore the route</li>
-                        <li>Verify the fix</li>
-                    </ol>
-                    <p class="sim-note">The lab uses sample data and leaves your own Wi-Fi untouched.</p>
-                    <details class="sim-hint">
-                        <summary>How to read the DNS checks</summary>
-                        <p>A direct test picks AdGuard Home for one lookup. A usual test follows the tablet’s settings. Compare both before deciding whether Icarus Sky can see the tablet’s activity.</p>
-                        <p>On a real device, open <strong>Network → Live DNS → Device coverage</strong> and choose <strong>Verify selected device</strong>. Use <strong>Create direct test</strong>, then <strong>Check for lookup</strong>. Repeat with <strong>Create default DNS test</strong> to check its usual route.</p>
-                    </details>
-                </aside>
             </div>
             <noscript><p class="sim-script-note">Enable JavaScript to run the guided lab in your browser.</p></noscript>
         </section>
