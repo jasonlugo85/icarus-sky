@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Try the browser demo | Icarus Sky</title>
     <meta name="description" content="Practice inside the Icarus Sky dashboard. Investigate a fictional network change, compare DNS evidence, and verify recovery in your browser.">
-    <meta name="theme-color" content="#142823">
+    <meta name="theme-color" content="#10191a">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/demo/">
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="demo.css">
+    <link rel="stylesheet" href="demo.css?v=10">
     <script src="demo.js" type="module"></script>
-    <script src="practice-lab.js" type="module"></script>
-    <link rel="stylesheet" href="practice-lab.css">
-    <link rel="stylesheet" href="recovery-lab.css">
+    <script src="practice-lab.js?v=10" type="module"></script>
+    <link rel="stylesheet" href="practice-lab.css?v=10">
+    <link rel="stylesheet" href="recovery-lab.css?v=10">
     <link rel="stylesheet" href="route-map.css">
     <script src="network-lab.js" defer></script>
 </head>
@@ -39,30 +39,42 @@
             <div class="lab-titlebar">
                 <img src="../assets/paper-plane-wordmark.png" alt="" width="65" height="22">
                 <span>Icarus Sky</span>
-                <span class="lab-mode">Virtual practice lab</span>
+                <span class="lab-mode">Browser demo</span>
             </div>
             <div class="lab-shell">
                 <nav class="lab-nav" aria-label="Icarus Sky demo navigation">
                     <div class="lab-nav-groups">
-                        <a href="#demo-console" data-lab-group-link="workspace">Workspace</a>
-                        <a href="#guided-lab" data-lab-group-link="exercises" data-group-active>Exercises</a>
+                        <a href="#demo-console" data-lab-group-link="workspace" data-group-active>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13"/><path d="M6 12h3l2-4 2 6 2-2h3M8 21h8m-4-4v4"/></svg>
+                            Monitor
+                        </a>
+                        <a href="#guided-lab" data-lab-group-link="respond">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4v5c0 4.5-3.8 7.2-8 9-4.2-1.8-8-4.5-8-9V7zm-3 9 2 2 4-4"/></svg>
+                            Respond
+                        </a>
+                        <a href="#lab-exercise" data-lab-group-link="exercises">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg>
+                            Learn
+                        </a>
                     </div>
-                    <div class="lab-nav-shortcuts" data-lab-group="workspace" hidden>
-                        <a href="#demo-console" data-lab-nav="overview">Overview</a>
+                    <div class="lab-nav-shortcuts" data-lab-group="workspace">
+                        <a href="#demo-console" data-lab-nav="overview" aria-current="location">Overview</a>
                         <a href="#demo-dns" data-lab-nav="network">Network</a>
                         <a href="#sample-packets" data-lab-nav="security">Security tools</a>
                     </div>
-                    <div class="lab-nav-shortcuts" data-lab-group="exercises">
-                        <a href="#guided-lab" data-lab-nav="guided" aria-current="location">DNS recovery</a>
-                        <a href="#lab-exercise" data-lab-nav="practice">Learning lab</a>
+                    <div class="lab-nav-shortcuts" data-lab-group="respond" hidden>
+                        <a href="#guided-lab" data-lab-nav="guided">DNS recovery</a>
+                    </div>
+                    <div class="lab-nav-shortcuts" data-lab-group="exercises" hidden>
+                        <a href="#lab-exercise" data-lab-nav="practice">Learning Lab</a>
                         <a href="#lab-results" data-lab-nav="evidence">Exercise results</a>
                     </div>
                 </nav>
                 <div class="lab-main">
                     <header class="lab-head">
-                        <h1 id="lab-title" data-lab-view-title>Virtual lab</h1>
+                        <h1 id="lab-title" data-lab-view-title>Overview</h1>
                         <div class="lab-head-actions">
-                            <span>Sample data</span>
+                            <span class="lab-sample">Sample data</span>
                             <button type="button" data-lab-expand hidden>Full screen</button>
                             <button type="button" class="lab-reset" data-lab-reset hidden>Reset demo</button>
                         </div>
@@ -76,7 +88,7 @@
                     <noscript><p>Enable JavaScript to use the interactive practice controls, or open the Windows setup guide above.</p></noscript>
         <section class="sim-window" id="guided-lab" data-sim hidden aria-labelledby="sim-title">
             <header class="sim-window-bar">
-                <span class="sim-window-brand">Learning lab → DNS recovery</span>
+                <span class="sim-window-brand">Respond → DNS recovery</span>
                 <span class="sim-mode">Simulated home network</span>
                 <a class="sim-guide-link" href="#sim-guide-title">Jump to steps</a>
                 <button class="sim-reset" type="button" data-sim-action="reset" disabled>Reset lab</button>
@@ -282,8 +294,7 @@
                             </section>
                         </div>
                     </div>
-                    <details class="lab-tools" data-lab-tools id="lab-network-tools" hidden>
-                        <summary>Network tools and reference examples</summary>
+                    <div class="lab-tools" data-lab-tools id="lab-network-tools" hidden>
 
         <section class="demo-intro" aria-labelledby="demo-title">
             <h2 id="demo-title">Network tools</h2>
@@ -318,22 +329,25 @@
 
                 <div class="demo-panels">
                     <section class="demo-panel" id="demo-overview" role="tabpanel" aria-labelledby="demo-tab-overview" tabindex="0">
-                        <h2 tabindex="-1">Home network</h2>
+                        <div class="demo-overview-art">
+                            <div class="demo-overview-heading">
+                                <h2 tabindex="-1">Home network</h2>
+                                <p>See devices, check DNS requests, and investigate changes on a fictional home network.</p>
+                            </div>
+                            <figure class="demo-flight-study" aria-hidden="true">
+                                <img src="../assets/paper-flight.webp" width="820" height="620" alt="">
+                            </figure>
+                        </div>
                         <dl class="demo-readouts" aria-label="Sample network snapshot">
                             <div><dt>Devices seen</dt><dd data-demo-device-count>3</dd></div>
                             <div><dt>Devices in the sample DNS log</dt><dd data-demo-dns-count>0 of 3</dd></div>
                             <div><dt>Docker isolation</dt><dd data-demo-docker-status>Check ready</dd></div>
                         </dl>
-                        <div class="demo-overview-art">
-                            <figure class="demo-flight-study" aria-hidden="true">
-                                <img src="../assets/dashboard.jpg" width="1142" height="792" alt="">
-                            </figure>
-                            <div class="demo-finding">
-                                <h3>Findings</h3>
-                                <span class="demo-pill" data-demo-finding-label>Ready to explore</span>
-                                <p data-demo-finding>Add a device to see a new-device finding here.</p>
-                            </div>
-                        </div>
+                        <section class="demo-finding" aria-labelledby="demo-findings-title">
+                            <h3 id="demo-findings-title">Findings</h3>
+                            <span class="demo-pill" data-demo-finding-label>Ready to explore</span>
+                            <p data-demo-finding>Add a device to see a new-device finding here.</p>
+                        </section>
                     </section>
 
                     <section class="demo-panel" id="demo-devices" role="tabpanel" aria-labelledby="demo-tab-devices" tabindex="0" hidden>
@@ -548,7 +562,7 @@
             </ul>
         </details>
 
-                    </details>
+                    </div>
                 </div>
             </div>
         </section>

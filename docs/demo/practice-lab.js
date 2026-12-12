@@ -23,7 +23,7 @@ if (lab) {
     const receipt = "ICARUS SKY · SIMULATED COVERAGE RECEIPT\nDirect resolver test: reachable\nNormal DNS test: not observed at the resolver\nCoverage: normal DNS not verified\nScope: this simulated lookup only";
     const report = "ICARUS SKY · PRACTICE LAB REPORT\nData source: fictional browser scenario\nInventory: new entry matched the setup note; identity inferred for this exercise.\nFinding: resolver reachable; normal DNS path not verified.\nNext step: check the device’s usual DNS settings and repeat the normal lookup.\nPrivacy: no device addresses, network names, or raw query history included.\n";
     let stage = 0;
-    let activeView = "guided";
+    let activeView = "overview";
     let inventory = false;
     let direct = false;
     let normal = false;
@@ -201,11 +201,11 @@ if (lab) {
     const groups = root.querySelectorAll("[data-lab-group]");
     const guidedLab = root.querySelector("#guided-lab");
     const destinations = {
-        guided: "Virtual lab",
+        guided: "DNS recovery",
         overview: "Overview",
         network: "Network",
         security: "Security tools",
-        practice: "Learning lab",
+        practice: "Learning Lab",
         evidence: "Exercise results",
     };
     const hint = get("view-hint");
@@ -215,7 +215,8 @@ if (lab) {
         activeView = view;
         const workspace = view === "overview" || view === "network" || view === "security";
         const guided = view === "guided";
-        const group = workspace ? "workspace" : "exercises";
+        const group = workspace ? "workspace" : guided ? "respond" : "exercises";
+        root.dataset.view = view;
         const readyForEvidence = stage >= 2;
         get("view-title").textContent = destinations[view];
         actions.hidden = view !== "practice" && !(view === "evidence" && readyForEvidence);
@@ -242,7 +243,6 @@ if (lab) {
         get("reset").hidden = guided;
         lab.hidden = guided || workspace;
         tools.hidden = !workspace;
-        if (workspace) tools.open = true;
     }
 
     function showStage() {
@@ -255,12 +255,14 @@ if (lab) {
         if (target && !root.contains(target)) return;
         const legacyTarget = Boolean(target && tools.contains(target));
         const panel = legacyTarget ? target.closest("[role='tabpanel']") : null;
-        const view = !id || id === "practice-lab" || target?.closest("[data-sim]") ? "guided"
+        const isOverview = !id || id === "practice-lab" || id === "demo-console" || panel?.id === "demo-overview";
+        const view = isOverview ? "overview"
+            : target?.closest("[data-sim]") ? "guided"
             : id === "sample-packets" ? "security"
-            : legacyTarget ? (id === "demo-console" || panel?.id === "demo-overview" ? "overview" : "network")
+            : legacyTarget ? "network"
             : id === "lab-results" ? "evidence" : "practice";
         setView(view);
-        if (legacyTarget) {
+        if (isOverview || legacyTarget) {
             const tabId = panel?.getAttribute("aria-labelledby")
                 || (view === "overview" ? "demo-tab-overview" : "demo-tab-dns");
             document.getElementById(tabId)?.click();

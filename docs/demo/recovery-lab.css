@@ -1,9 +1,9 @@
 .sim-window {
-    --sim-ink: #202d29;
-    --sim-dim: #4e625a;
-    --sim-teal: #15594b;
-    --sim-panel: #fbf6e9;
-    --sim-rule: #bbb7a4;
+    --sim-ink: #10191a;
+    --sim-dim: #475951;
+    --sim-teal: #0c675d;
+    --sim-panel: #fafbf7;
+    --sim-rule: #a7b4ac;
     --sim-inset: clamp(.75rem, 1.5vw, 1.15rem);
     border-bottom: 1px solid var(--sim-rule);
     color: var(--sim-ink);
@@ -19,7 +19,7 @@
     min-height: 2.8rem;
     padding: .18rem .65rem .18rem 1rem;
     color: #172f27;
-    background: #ece4d3;
+    background: #e6ede7;
     border-bottom: 1px solid var(--sim-rule);
 }
 .sim-window-brand { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; }
@@ -46,7 +46,7 @@
     grid-template-rows: auto auto minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr) minmax(17rem, 27%);
 }
-.sim-nav { grid-area: navigation; display: flex; flex-wrap: wrap; gap: .18rem; padding: .22rem .7rem 0; background: #f6eddb; border-bottom: 1px solid var(--sim-rule); }
+.sim-nav { grid-area: navigation; display: flex; flex-wrap: wrap; gap: .18rem; padding: .22rem .7rem 0; background: #eef1eb; border-bottom: 1px solid var(--sim-rule); }
 .lab .sim-nav button {
     display: block;
     min-height: 2.75rem;
@@ -99,7 +99,7 @@
 .sim-traffic {
     margin: .85rem 0 0;
     border-block: 1px solid var(--sim-rule);
-    background: #f4eee0;
+    background: #f0f3ee;
 }
 .sim-traffic figcaption, .sim-traffic-stats {
     display: flex;
@@ -129,7 +129,7 @@
 .sim-traffic-stats { justify-content: flex-start; border-top: 1px solid #d2d0bf; }
 .sim-traffic-stats div { display: flex; align-items: baseline; gap: .48rem; }
 .sim-traffic dd { margin: 0; font-weight: 700; }
-.sim-guide { grid-area: guide; border-inline-start: 1px solid var(--sim-rule); background: #efe9db; }
+.sim-guide { grid-area: guide; border-inline-start: 1px solid var(--sim-rule); background: #eaf0ea; }
 .sim-guide .sim-overline { display: flex; justify-content: space-between; gap: .4rem; }
 .sim-guide h3 { margin-top: .68rem; line-height: 1.18; font-size: 1.28rem; }
 .sim-goal, .sim-note, .sim-script-note { color: var(--sim-dim); font-size: .88rem; line-height: 1.45; }

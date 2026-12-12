@@ -35,13 +35,13 @@
     <main class="guide-page frame" id="main-content" tabindex="-1">
         <div class="guide-intro">
             <div class="guide-intro-copy">
-                <p class="eyebrow">Windows 11 x64 · Setup Preview 9</p>
+                <p class="eyebrow">Windows 11 x64 · Setup Preview 10</p>
                 <h1>Set up Icarus Sky on Windows</h1>
-                <p>Download one setup ZIP, extract it, and open the installer. The setup wizard installs the app and creates Start menu shortcuts. You can also try the browser demo in Google Chrome or Microsoft Edge without installing anything.</p>
+                <p>Download one setup ZIP, extract it, and open the installer. The setup wizard installs the app and creates Start menu shortcuts. Try Monitor, Respond, and Learn in the browser demo using Google Chrome or Microsoft Edge, with no download.</p>
                 <div class="guide-actions">
-                    <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.9/Icarus-Sky-Windows-Setup.zip">Download free Windows setup <span aria-hidden="true">↓</span></a>
+                    <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.10/Icarus-Sky-Windows-Setup.zip">Download free Windows setup <span aria-hidden="true">↓</span></a>
                     <a class="utility-link" href="../../demo/">Try the browser demo <span aria-hidden="true">↗</span></a>
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.9">Preview 9 release notes <span aria-hidden="true">↗</span></a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.10">Preview 10 release notes <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <figure class="guide-intro-art">
@@ -83,29 +83,29 @@
                     <ol>
                         <li>In File Explorer, right-click <strong>Icarus-Sky-Windows-Setup.zip</strong> and choose <strong>Extract All</strong>. Open the folder Windows creates and double-click <strong>Install Icarus Sky.exe</strong>.</li>
                         <li>Choose a language and follow the setup prompts. Setup is available in English, Spanish, French, German, Brazilian Portuguese, and Japanese. Icarus Sky itself opens in English.</li>
-                        <li>On the last screen, leave <strong>Open the demo when I finish</strong> selected and click <strong>Finish</strong>. Open <strong>Learning lab → DNS recovery</strong> to practice the six-step exercise. Demo uses a fictional tablet and router and leaves your network settings alone.</li>
+                        <li>On the last screen, leave <strong>Open the demo when I finish</strong> selected and click <strong>Finish</strong>. Choose <strong>Monitor</strong> for the dashboard or <strong>Learn → DNS recovery</strong> for the six-step exercise with a fictional tablet and router.</li>
                     </ol>
                 </section>
 
                 <section id="verify" aria-labelledby="verify-heading">
                     <h2 id="verify-heading">Optional download check</h2>
                     <ol>
-                        <li>Save the <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.9/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum file</a> alongside the setup ZIP.</li>
+                        <li>Save the <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.10/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum file</a> alongside the setup ZIP.</li>
                         <li>Open the folder with the ZIP in File Explorer. Click the address bar, type <code>powershell</code>, and press <kbd>Enter</kbd>. Paste the command below into the PowerShell window and press <kbd>Enter</kbd>.</li>
                     </ol>
                     <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash</code></pre>
-                    <p>The command displays a series of letters and numbers called a checksum. It should match both the downloaded checksum file and the <strong>Windows ZIP SHA-256</strong> value in the signed <code>v0.1.0-preview.9</code> tag. <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.9">See the signed Preview 9 Git tag</a></p>
+                    <p>The command displays a series of letters and numbers called a checksum. It should match both the downloaded checksum file and the <strong>Windows ZIP SHA-256</strong> value in the signed <code>v0.1.0-preview.10</code> tag. <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.10">See the signed Preview 10 Git tag</a></p>
                 </section>
 
                 <section id="pro-setup" aria-labelledby="pro-setup-heading">
                     <h2 id="pro-setup-heading">Set up Icarus Pro</h2>
-                    <p>Download <strong>Icarus-Pro-Windows-Setup.zip</strong> from Payhip on your Windows 11 x64 PC. Keep the activation code on your download page and the link in your Payhip receipt. The installer includes the Python runtime.</p>
+                    <p>Download <strong>Icarus-Pro-Windows-Setup-Preview10.zip</strong> from Payhip on your Windows 11 x64 PC. Keep the activation code on your download page and the link in your Payhip receipt. The installer includes the Python runtime.</p>
 
                     <details class="guide-note">
                         <summary>Verify the setup ZIP</summary>
-                        <p>Download its <code>Icarus-Pro-Windows-Setup.sha256</code> file from Payhip and save the two files in the same folder. In File Explorer, click that folder’s address bar, type <code>powershell</code>, and press <kbd>Enter</kbd>. Run each line below. The first result should match the code at the start of the second.</p>
-                        <pre><code>(Get-FileHash -LiteralPath .\Icarus-Pro-Windows-Setup.zip -Algorithm SHA256).Hash
-Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup.sha256</code></pre>
+                        <p>Download its <code>Icarus-Pro-Windows-Setup-Preview10.sha256</code> file from Payhip and save the two files in the same folder. In File Explorer, click that folder’s address bar, type <code>powershell</code>, and press <kbd>Enter</kbd>. Run each line below. The first result should match the code at the start of the second.</p>
+                        <pre><code>(Get-FileHash -LiteralPath .\Icarus-Pro-Windows-Setup-Preview10.zip -Algorithm SHA256).Hash
+Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup-Preview10.sha256</code></pre>
                         <p>The setup file is unsigned. Windows can show a publisher warning based on its reputation and your device’s policy. <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft’s SmartScreen guide</a></p>
                     </details>
 
@@ -113,7 +113,7 @@ Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup.sha256</code></pre>
                     <ol>
                         <li>In File Explorer, right-click the setup ZIP and choose <strong>Extract All</strong>. Open the extracted folder and double-click <strong>Install Icarus Pro.exe</strong>.</li>
                         <li>Choose a language and click through the setup screens. Setup is available in English, Spanish, French, German, Brazilian Portuguese, and Japanese. Icarus Pro itself opens in English.</li>
-                        <li>On the last screen, leave <strong>Open the demo when I finish</strong> selected and click <strong>Finish</strong>. Open <strong>Learning lab → DNS recovery</strong> for the six-step exercise. You can also explore <strong>Security tools → Review a change</strong> or <strong>Compare captures</strong> with sample data.</li>
+                        <li>On the last screen, leave <strong>Open the demo when I finish</strong> selected and click <strong>Finish</strong>. Open <strong>Learn → DNS recovery</strong> for the six-step exercise. You can also explore <strong>Security tools → Review a change</strong> or <strong>Compare captures</strong> with sample data.</li>
                         <li>Choose <strong>License</strong> on the dashboard. Paste your Payhip activation code, select <strong>Activate</strong>, and confirm the status reads <strong>Activated</strong>.</li>
                         <li>To monitor your own network, close Demo and open <strong>Icarus Pro (Setup Preview)</strong> from the Windows Start menu. Both shortcuts use the Pro profile, so activation carries over.</li>
                     </ol>
@@ -125,7 +125,7 @@ Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup.sha256</code></pre>
 
                 <section id="test-feedback" aria-labelledby="test-feedback-heading">
                     <h2 id="test-feedback-heading">Share your test results</h2>
-                    <p>Tell us whether the checksum matched, whether Demo opened, and which step you reached in <strong>Learning lab → DNS recovery</strong>. You can also share whether Live DNS detected a test request from a second device you manage.</p>
+                    <p>Tell us whether the checksum matched, whether Demo opened, and which step you reached in <strong>Learn → DNS recovery</strong>. You can also share whether Live DNS detected a test request from a second device you manage.</p>
                     <p>Keep Wi-Fi and device names, addresses, DNS history, credentials, personal paths, and full logs out of public feedback. <a href="https://github.com/jasonlugo85/icarus-sky/security/advisories/new">Report a vulnerability privately</a>.</p>
                     <div class="guide-actions">
                         <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/issues/new?template=windows-preview.yml">Share Windows test results <span aria-hidden="true">↗</span></a>
