@@ -2,7 +2,7 @@
 
 Icarus Sky is a Windows 11 app that shows devices your PC has seen on home Wi‑Fi and flags changes worth checking. Start with the interactive browser demo to see how it works on a fictional home network.
 
-**[Download free Windows Setup Preview 8](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.8/Icarus-Sky-Windows-Setup.zip)** · [Try the demo in your browser](https://jasonlugo85.github.io/icarus-sky/demo/) · [Project website](https://jasonlugo85.github.io/icarus-sky/)
+**[Download free Windows Setup Preview 9](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.9/Icarus-Sky-Windows-Setup.zip)** · [Try the demo in your browser](https://jasonlugo85.github.io/icarus-sky/demo/) · [Project website](https://jasonlugo85.github.io/icarus-sky/)
 
 **Requirements**  
 Windows 11 x64. Setup includes the Python components the app needs. Live monitoring uses Windows PowerShell 5.1, included with Windows 11. Microsoft’s WebView2 Runtime displays the dashboard inside the Windows app. You can keep Google Chrome as your default browser. The built-in Windows dashboard is available when WebView2 cannot load.
@@ -16,16 +16,17 @@ Windows 11 x64. Setup includes the Python components the app needs. Live monitor
 1. Right-click **Icarus-Sky-Windows-Setup.zip** (22.1 MB) in File Explorer and choose **Extract All**.
 2. Open the extracted folder and double-click **Install Icarus Sky.exe**. Choose a setup language and follow the prompts. Setup installs the app files and creates Start menu shortcuts.
 3. Leave **Open the demo when I finish** selected and click **Finish**. Open **Learning lab → DNS recovery** to practice comparing a tablet’s DNS lookups before and after a simulated router change.
+4. From the Dashboard, open **Network**, then choose **Overview** in the desktop sidebar to see the redesigned monitoring screen.
 
 ## Verify the Windows download
 
-For an optional integrity check, save the [SHA-256 checksum file](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.8/Icarus-Sky-Windows-Setup.sha256) next to the setup ZIP. Open PowerShell in that folder and run the following command.
+For an optional integrity check, save the [SHA-256 checksum file](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.9/Icarus-Sky-Windows-Setup.sha256) next to the setup ZIP. Open PowerShell in that folder and run the following command.
 
 ```powershell
 (Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash
 ```
 
-Compare the result with the checksum file and the **Windows ZIP SHA-256** value in the signed tag message for `v0.1.0-preview.8`. Letter case can differ. The Windows installer is unsigned. [Preview 8 release notes](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.8) · [Repository tags](https://github.com/jasonlugo85/icarus-sky/tags)
+Compare the result with the checksum file and the **Windows ZIP SHA-256** value in the signed tag message for `v0.1.0-preview.9`. Letter case can differ. The Windows installer is unsigned. [Preview 9 release notes](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.9) · [Repository tags](https://github.com/jasonlugo85/icarus-sky/tags)
 
 ## Monitor your home Wi‑Fi
 
