@@ -1,5 +1,5 @@
 name: Windows preview test
-description: Report whether you verified the ZIP, reached the Demo dashboard, and optionally checked Live DNS.
+description: Tell us how Windows setup, Demo, Activity Lab or Live DNS worked for you.
 title: "[Windows preview] "
 body:
   - type: markdown
@@ -7,15 +7,15 @@ body:
       value: |
         Follow the [Windows setup guide](https://jasonlugo85.github.io/icarus-sky/guides/windows/) and tell us how far you got. Successful runs are welcome.
 
-        This issue is public. Leave out Wi-Fi names, device names, MAC and IP addresses, domain history, credentials, personal paths, and full logs or screenshots. Report a suspected security or privacy issue through [private vulnerability reporting](https://github.com/jasonlugo85/icarus-sky/security/advisories/new).
+        This issue is public. Leave out Wi-Fi names, device names, MAC and IP addresses, hostnames, DNS history, credentials, personal paths, logs, screenshots and device reports. Report a suspected security or privacy issue through [private vulnerability reporting](https://github.com/jasonlugo85/icarus-sky/security/advisories/new).
 
   - type: dropdown
     id: release
     attributes:
       label: Icarus Sky version
       options:
-        - Preview 6
-        - Preview 5
+        - Preview 11
+        - Preview 10
         - Another version or unsure
     validations:
       required: true
@@ -48,18 +48,30 @@ body:
       label: Demo startup
       options:
         - Reached the sample dashboard
-        - Windows blocked the launcher
-        - Launcher ran but the dashboard did not open
+        - Windows blocked setup or launch
+        - Setup finished but the dashboard did not open
         - Did not attempt to launch
     validations:
       required: true
+
+  - type: dropdown
+    id: activity-lab
+    attributes:
+      label: Activity Lab in the Windows app
+      description: Optional. Try Replay example in Run a comparison. A live test and add-ons are optional.
+      options:
+        - Opened Activity Lab
+        - Completed Replay example
+        - Completed a live comparison
+        - Could not open Activity Lab or finish a comparison
+        - Did not try Activity Lab
 
   - type: textarea
     id: blocker
     attributes:
       label: First blocked or confusing step
       description: If you got stuck, tell us what you expected and what happened. Include only brief error text with private information removed.
-      placeholder: I ran Start-Demo.cmd and expected the dashboard. The launcher reported that Tcl/Tk was unavailable.
+      placeholder: I selected Replay example in Activity Lab and expected three results. The comparison stayed blank.
 
   - type: dropdown
     id: second-device

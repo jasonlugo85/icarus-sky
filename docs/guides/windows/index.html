@@ -96,6 +96,7 @@
                     </ol>
                     <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash</code></pre>
                     <p>Compare the result with the downloaded checksum file and the <strong>Windows ZIP SHA-256</strong> value for <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">free Preview 11</a>. If they differ, stop before opening the ZIP. Uppercase and lowercase letters are equivalent.</p>
+                        <p>For the installed app, see the additional release files. <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Windows-Preview-11-Guide.txt">Setup corrections</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/WebView2-LICENSE.txt">WebView2 license</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/WebView2-NOTICE.txt">Third-party notices</a></p>
                     <pre><code>046067854e2a73751665b72fbc47f930c22e19e284b3babc042366bda33fb130</code></pre>
                 </section>
 
@@ -127,8 +128,8 @@ Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup-Preview10.sha256</code></pre
 
                 <section id="test-feedback" aria-labelledby="test-feedback-heading">
                     <h2 id="test-feedback-heading">Share your test results</h2>
-                    <p>Tell us whether the checksum matched, whether Demo opened, and which step you reached in <strong>Learn → DNS recovery</strong>. You can also share whether Live DNS detected a test request from a second device you manage.</p>
-                    <p>Keep Wi-Fi and device names, addresses, DNS history, credentials, personal paths, and full logs out of public feedback. <a href="https://github.com/jasonlugo85/icarus-sky/security/advisories/new">Report a vulnerability privately</a>.</p>
+                    <p>Tell us whether the checksum matched and Demo opened. If you tried <a href="#activity-lab">Activity Lab</a>, tell us whether <strong>Replay example</strong> or a live comparison finished. You can also share which step you reached in <strong>Learn → DNS recovery</strong> or a Live DNS test.</p>
+                    <p>Keep Wi-Fi and device names, addresses, hostnames, credentials, personal paths, logs, screenshots and device reports out of public feedback. <a href="https://github.com/jasonlugo85/icarus-sky/security/advisories/new">Report a vulnerability privately</a>.</p>
                     <div class="guide-actions">
                         <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/issues/new?template=windows-preview.yml">Share Windows test results <span aria-hidden="true">↗</span></a>
                     </div>
@@ -145,21 +146,32 @@ Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup-Preview10.sha256</code></pre
 
                 <section id="activity-lab" aria-labelledby="activity-lab-heading">
                     <h2 id="activity-lab-heading">Try Activity Lab</h2>
-                    <p>Activity Lab is included in free Icarus Sky Preview 11 for Windows. <a href="../../demo/#activity-lab">Open the fictional browser experiment</a> without installing anything.</p>
-                    <p>Start with the laptop. Compare the traffic before, during and after a video. Clear <strong>Include DNS estimates</strong> and check which names remain. Choose <strong>Repeat experiment</strong> to compare two runs. Then switch to the TV. Its gateway entry says it’s online throughout. Can you tell when it started playing?</p>
-                    <h3>Compare one task on your PC</h3>
+                    <p>Activity Lab is included in free Icarus Sky Preview 11 for Windows. You can <a href="../../demo/#activity-lab">try it in your browser</a> using fictional data before you install anything.</p>
+                    <h3>Compare three devices in the browser</h3>
+                    <p>Start with the laptop. Each column covers 30 seconds before, during or after a video. Clear <strong>Include DNS estimates</strong> and see which names remain. Choose <strong>Repeat experiment</strong> to compare two runs. Switch to the iPad to compare DNS request counts, then the TV to see what a gateway can tell you. The TV stays online across all three intervals, so the gateway alone can’t tell you when playback began.</p>
+                    <h3>Measure a task on your Windows PC</h3>
                     <ol>
-                        <li>Open <strong>Activity Lab</strong> in the Monitor sidebar. Under <strong>This PC</strong>, choose <strong>Pin reading</strong> to hold one sample on screen. Sampling continues in the background.</li>
-                        <li>Open <strong>Run a comparison</strong> and try <strong>Replay example</strong>. For a live test, choose <strong>New comparison</strong>. Keep the window visible and take a baseline while your PC is quiet.</li>
-                        <li>Play a video and choose <strong>Measure activity</strong>. Stop the video and choose <strong>Measure after</strong>. Select <strong>Repeat this test</strong> to see which changes recur.</li>
+                        <li>In live mode, select <strong>Activity Lab</strong> in the Monitor sidebar. On <strong>This PC</strong>, choose <strong>Pin reading</strong> to hold one sample on screen. A comparison always takes fresh readings.</li>
+                        <li>Choose <strong>Run a comparison → Replay example</strong> to practice with sample data. To try it yourself, select <strong>New comparison</strong>, then <strong>Start baseline</strong> while your PC is quiet.</li>
+                        <li>When the baseline finishes, play a video and select <strong>Measure activity</strong>. After that phase finishes, close the video and select <strong>Measure after</strong>. Keep the comparison visible and allow about 20 seconds per phase. Activity Lab takes four readings about five seconds apart.</li>
+                        <li>Choose <strong>Repeat this test</strong> after a successful run. Compare the patterns and turn off <strong>DNS estimates</strong> to see which hostnames still have another source. A question mark in the hostname table means coverage was incomplete.</li>
                     </ol>
-                    <h3>What each source can tell you</h3>
-                    <ul>
-                        <li><strong>This PC.</strong> Windows can count established public TCP connections by app in the current session. Idle connections can stay open. Short connections, protected apps and UDP traffic, including QUIC, can be missing.</li>
-                        <li><strong>Wi-Fi traffic.</strong> The meter covers this PC’s Wi-Fi adapters, including transfers inside the home. A rise during playback can also include an unrelated download.</li>
-                        <li><strong>Names.</strong> A shared browser hostname needs the separate local companion and an enabled add-on. A DNS estimate can match several sites at one address. Timing alone cannot tell you which app contacted a site or how many bytes it sent there.</li>
-                        <li><strong>Other devices.</strong> Check the age of any gateway list. For your devices or with the owner’s permission, review a shared device report or <a href="#optional">check Live DNS</a> for lookups that reach AdGuard Home. A missing report leaves activity unknown. The lab doesn’t collect searches, messages or page contents.</li>
-                    </ul>
+                    <p>The Wi-Fi meter includes transfers inside your home on this PC’s Wi-Fi adapters. It can’t assign bytes to individual apps or other devices. Windows counts established public TCP connections by app in the current session. Idle connections can remain open. Brief connections, protected apps and UDP traffic, including QUIC, can be missing.</p>
+                    <details class="guide-note">
+                        <summary>Optional Chrome and Edge add-ons</summary>
+                        <p>Activity Lab has a built-in receiver that runs on this PC while the live view is open. Wi-Fi rates and app connection counts work without add-ons. Setup puts the two optional add-ons in the installed app’s <code>extensions</code> folder and leaves your browser settings alone.</p>
+                        <p>With your chosen add-on installed, open Activity Lab and look for <strong>Add-on receiver ready</strong>. Select <strong>Start sharing</strong> in that add-on. Both start with sharing off at each browser launch.</p>
+                        <ul>
+                            <li><strong>Active tab</strong> shares the focused tab’s hostname and skips private windows. It leaves out the page path, search text and page contents. Several sites can share one address, so a DNS estimate alone can’t confirm a visit.</li>
+                            <li><strong>Gateway list</strong> shares device names, connection types and signal levels from a compatible Xfinity Connected Devices page while it’s open. Check the timestamp under <strong>Gateway</strong>. A device list can’t identify running apps, searches or traffic totals. Sharing may keep the administrator session active.</li>
+                        </ul>
+                        <p>Choose <strong>Stop sharing</strong> in each add-on you used. Sign out of the gateway when finished. <strong>Pause</strong> stops Activity Lab sampling and its built-in receiver. A previous Wi-Fi Dashboard session, if running, has separate controls.</p>
+                    </details>
+                    <details class="guide-note">
+                        <summary>Review another device with permission</summary>
+                        <p>Use only your own device or one whose owner has agreed. For a device already using your <a href="#optional">enrolled AdGuard Home resolver</a>, choose <strong>Live DNS → Check clients</strong>. Verify the address on the device, select that address, confirm permission and choose <strong>View lookups</strong>. The available log can show up to 300 eligible requests per client from the last 24 hours. Background services can trigger requests. Cached answers and other DNS services can leave gaps.</p>
+                        <p>In <strong>Device reports</strong>, confirm permission and select <strong>Choose report</strong>. A voluntarily shared Apple App Privacy Report can show apps and domains without byte totals. A <code>.wifireport</code> or compatible CSV may include traffic totals. Check the reporting period before comparing devices. A missing reading leaves usage unknown.</p>
+                    </details>
                 </section>
 
                 <section id="preflight" aria-labelledby="preflight-heading">
@@ -225,6 +237,7 @@ Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup-Preview10.sha256</code></pre
                 <a href="https://www.instagram.com/c4industries26/" title="Instagram"><img src="../../assets/social-instagram.svg" width="22" height="22" alt="Instagram"></a>
                 <a href="https://www.facebook.com/profile.php?id=61595058843138" title="Facebook"><img src="../../assets/social-facebook.svg" width="22" height="22" alt="Facebook"></a>
                 <a href="https://www.pinterest.com/c4industriesstudio/" title="Pinterest"><img src="../../assets/social-pinterest.svg" width="22" height="22" alt="Pinterest"></a>
+                <a href="https://x.com/JasonLu38859247" title="C4 Industries on X" rel="noopener noreferrer"><img src="../../assets/social-x.svg" width="22" height="22" alt="X"></a>
             </nav>
         </div>
     </footer>

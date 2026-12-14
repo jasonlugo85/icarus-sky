@@ -183,10 +183,12 @@ if (lab) {
             activityLab.dispatchEvent(new Event("activity-reset"));
             return;
         }
-        root.querySelector("[data-demo-reset]")?.click();
         if (activeView === "overview" || activeView === "network" || activeView === "security") {
+            const selected = tools.querySelector('[role="tab"][aria-selected="true"]');
             const current = activeView === "overview" ? "#demo-console"
-                : activeView === "security" ? "#sample-packets" : "#demo-dns";
+                : activeView === "security" ? "#sample-packets"
+                : "#" + (selected?.getAttribute("aria-controls") || "demo-dns");
+            root.querySelector("[data-demo-reset]")?.click();
             showView(current);
             get("display-status").textContent = "Sample network reset.";
             return;
@@ -201,6 +203,7 @@ if (lab) {
         task.focus();
     });
     const rail = [...root.querySelectorAll("[data-lab-nav]")];
+    const learningLinks = root.querySelectorAll(".lab-tabs a");
     const groupLinks = root.querySelectorAll("[data-lab-group-link]");
     const groups = root.querySelectorAll("[data-lab-group]");
     const guidedLab = root.querySelector("#guided-lab");
@@ -216,7 +219,7 @@ if (lab) {
     };
     const hint = get("view-hint");
 
-    function setView(view) {
+    function setView(view, panel = null) {
         if (view !== activeView) get("display-status").textContent = "";
         activeView = view;
         const workspace = view === "activity" || view === "overview" || view === "network" || view === "security";
@@ -224,7 +227,8 @@ if (lab) {
         const group = workspace ? "workspace" : guided ? "respond" : "exercises";
         root.dataset.view = view;
         const readyForEvidence = stage >= 2;
-        get("view-title").textContent = destinations[view];
+        get("view-title").textContent = view === "network" && panel && panel.id !== "demo-dns"
+            ? panel.querySelector("h2").textContent : destinations[view];
         actions.hidden = view !== "practice" && !(view === "evidence" && readyForEvidence);
         hint.hidden = view !== "evidence" || readyForEvidence;
         hint.replaceChildren();
@@ -238,6 +242,11 @@ if (lab) {
         }
         for (const link of rail) {
             if (link.dataset.labNav === view) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        }
+        for (const link of learningLinks) {
+            const page = link.hash === "#lab-results" ? "evidence" : "practice";
+            if (page === view) link.setAttribute("aria-current", "location");
             else link.removeAttribute("aria-current");
         }
         for (const link of groupLinks) {
@@ -269,16 +278,16 @@ if (lab) {
             : id === "sample-packets" ? "security"
             : legacyTarget ? "network"
             : id === "lab-results" ? "evidence" : "practice";
-        setView(view);
+        setView(view, panel);
         if (isOverview || legacyTarget) {
             const tabId = panel?.getAttribute("aria-labelledby")
                 || (view === "overview" ? "demo-tab-overview" : "demo-tab-dns");
-            document.getElementById(tabId)?.click();
+            document.getElementById(tabId)?.dispatchEvent(new Event("demo-activate"));
         }
         if (focus) {
             const heading = view === "guided" ? guidedLab.querySelector("#sim-title")
                 : view === "overview" ? tools.querySelector("#demo-overview h2")
-                : view === "network" ? tools.querySelector("#demo-dns h2")
+                : view === "network" ? (panel?.querySelector("h2") || tools.querySelector("#demo-dns h2"))
                 : view === "activity" ? activityLab.querySelector("#act-title")
                 : view === "security" ? target
                 : view === "evidence" ? root.querySelector("#lab-results-title") : task;
@@ -293,11 +302,19 @@ if (lab) {
         showView(hash, { focus });
     }
 
+    // Tab keys and walkthrough actions change the panel without leaving Monitor.
+    tools.addEventListener("demo-panel-change", ({target}) => {
+        const overview = target.id === "demo-overview";
+        const hash = overview ? "#demo-console" : "#" + target.id;
+        if (window.location.hash !== hash) window.history.replaceState(null, "", hash);
+        setView(overview ? "overview" : "network", target);
+    });
+
     root.addEventListener("click", (event) => {
         const link = event.target.closest("a[href^='#']");
         if (!link || event.defaultPrevented || event.button !== 0
             || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (link.matches("[data-lab-nav], [data-lab-group-link]")) {
+        if (link.matches("[data-lab-nav], [data-lab-group-link], .lab-tabs a")) {
             event.preventDefault();
             navigate(link.hash);
         } else showView(link.hash);

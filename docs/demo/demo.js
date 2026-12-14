@@ -159,7 +159,7 @@ function renderLog() {
     return rows.length ? count : empty.textContent;
 }
 
-function focusTab(index, destination = "heading") {
+function focusTab(index, destination = "heading", notify = true) {
     if (panels[index].id === "demo-dns") showDeviceCoverage(false);
     tabs.forEach((tab, position) => {
         const active = position === index;
@@ -167,6 +167,7 @@ function focusTab(index, destination = "heading") {
         tab.setAttribute("aria-selected", String(active));
         panels[position].hidden = !active;
     });
+    if (notify) panels[index].dispatchEvent(new Event("demo-panel-change", { bubbles: true }));
     if (destination === "tab") tabs[index].focus();
     if (destination === "heading") panels[index].querySelector("h2").focus();
 }
@@ -246,6 +247,8 @@ function updateOrientation() {
 }
 
 tabs.forEach((tab, index) => {
+    // The outer navigation has already resolved the URL, including anchors inside a panel.
+    tab.addEventListener("demo-activate", () => focusTab(index, null, false));
     tab.addEventListener("click", () => focusTab(index, null));
     tab.addEventListener("keydown", (event) => {
         const next = narrow.matches ? "ArrowRight" : "ArrowDown";
@@ -425,11 +428,14 @@ function resetDemo() {
     renderDocker();
     renderOverview();
     renderProgress();
-    focusTab(0, null);
+    focusTab(0, null, false);
 }
 
 find("reset").addEventListener("click", () => {
     resetDemo();
+    proChangeSelect.value = "normal";
+    renderProChange();
+    document.querySelector(".demo-pro-report").open = false;
     announcement.textContent = "Demo reset to the original sample network.";
 });
 options(deviceType, Object.entries(catalog).map(([id, { name }]) => [id, name]));
@@ -437,13 +443,14 @@ options(route, Object.entries(routes).map(([id, { label }]) => [id, label]));
 resetDemo();
 updateOrientation();
 find("walkthrough-controls").hidden = false;
+find("walkthrough-controls").closest(".demo-walkthrough").hidden = false;
 find("tabs").hidden = false;
 find("reset").hidden = false;
 
 function revealSamplePackets() {
     if (window.location.hash !== "#sample-packets") return;
     const example = document.getElementById("sample-packets");
-    focusTab(panels.indexOf(example.closest("[role='tabpanel']")), null);
+    focusTab(panels.indexOf(example.closest("[role='tabpanel']")), null, false);
     example.focus({ preventScroll: true });
     example.scrollIntoView();
 }

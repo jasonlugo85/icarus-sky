@@ -52,6 +52,7 @@ function render() {
     const key = device.value;
     const sample = scenarios[key];
     const trial = sample.runs[run];
+    dns.disabled = !sample.estimates;
     const estimate = dns.checked && sample.estimates;
     const label = "Run " + (run + 1);
     byId("title").textContent = sample.question;
