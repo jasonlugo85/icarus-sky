@@ -2,31 +2,39 @@
 
 Icarus Sky is a Windows 11 app that shows devices your PC has seen on home Wi‑Fi and flags changes worth checking. Start with the interactive browser demo to see how it works on a fictional home network.
 
-**[Download free Windows Setup Preview 10](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.10/Icarus-Sky-Windows-Setup.zip)** · [Try the demo in your browser](https://jasonlugo85.github.io/icarus-sky/demo/) · [Project website](https://jasonlugo85.github.io/icarus-sky/)
+**[Download free Windows Setup Preview 11](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip)** · [Try the demo in your browser](https://jasonlugo85.github.io/icarus-sky/demo/) · [Project website](https://jasonlugo85.github.io/icarus-sky/)
 
 **Requirements**  
 Windows 11 x64. Setup includes the Python components the app needs. Live monitoring uses Windows PowerShell 5.1, included with Windows 11. Microsoft’s WebView2 Runtime displays the dashboard inside the Windows app. You can keep Google Chrome as your default browser. The built-in Windows dashboard is available when WebView2 cannot load.
 
 [![Icarus Sky Demo dashboard showing sample Wi-Fi status, traffic, and findings](screenshots/v0.1.0-preview.1/Icarus-Sky-Dashboard.jpg)](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.2#screenshots)
 
+## Try Activity Lab
+
+Activity Lab is included in free Icarus Sky Preview 11 for Windows. [Run the fictional browser experiment](https://jasonlugo85.github.io/icarus-sky/demo/#activity-lab) to compare a laptop before, during and after a video. Turn off DNS estimates and repeat the experiment. Switch to the TV to see how little an online status can tell you.
+
+In the free Windows desktop monitor, open **Activity Lab → This PC** to check Wi-Fi rates and app connection counts. **Pin reading** holds one sample on screen. In **Run a comparison**, start with **Replay example**, then repeat one task on your own PC.
+
+The Wi-Fi meter covers this PC, including local traffic. An open app connection and a simultaneous lookup alone cannot identify which app requested a domain. Review reports only for your own devices or with permission. [Read the Activity Lab guide](https://jasonlugo85.github.io/icarus-sky/guides/windows/#activity-lab)
+
 ## Try Demo mode
 
 [Open the browser demo](https://jasonlugo85.github.io/icarus-sky/demo/) in Google Chrome or Microsoft Edge. Use **Monitor** to add fictional devices and generate DNS requests, **Respond** to investigate a router change, and **Learn** to practice recording your findings. Follow these steps to try the Windows app’s Demo mode.
 
-1. Right-click **Icarus-Sky-Windows-Setup.zip** (22.1 MB) in File Explorer and choose **Extract All**.
+1. Right-click **Icarus-Sky-Windows-Setup.zip** (22.7 MB) in File Explorer and choose **Extract All**.
 2. Open the extracted folder and double-click **Install Icarus Sky.exe**. Choose a setup language and follow the prompts. Setup installs the app files and creates Start menu shortcuts.
 3. Leave **Open the demo when I finish** selected and click **Finish**. Open **Learn → DNS recovery** to practice comparing a tablet’s DNS lookups before and after a simulated router change.
 4. Select **Monitor** to return to the dashboard, then open **Network** to check devices or Live DNS.
 
 ## Verify the Windows download
 
-For an optional integrity check, save the [SHA-256 checksum file](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.10/Icarus-Sky-Windows-Setup.sha256) next to the setup ZIP. Open PowerShell in that folder and run the following command.
+For an optional integrity check, save the [SHA-256 checksum file](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.sha256) next to the setup ZIP. Open PowerShell in that folder and run the following command.
 
 ```powershell
 (Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash
 ```
 
-Compare the result with the checksum file and the **Windows ZIP SHA-256** value in the signed tag message for `v0.1.0-preview.10`. Letter case can differ. The Windows installer is unsigned. [Preview 10 release notes](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.10) · [Repository tags](https://github.com/jasonlugo85/icarus-sky/tags)
+Compare the result with the checksum file and the free Preview 11 **Windows ZIP SHA-256** value `046067854e2a73751665b72fbc47f930c22e19e284b3babc042366bda33fb130`. Letter case can differ. The Windows installer is unsigned. [Preview 11 release notes](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11) · [Repository tags](https://github.com/jasonlugo85/icarus-sky/tags)
 
 ## Monitor your home Wi‑Fi
 
@@ -40,7 +48,7 @@ Preview 4 passed both lookups on a physical Android phone connected to Xfinity W
 
 ## Free Icarus Sky and Icarus Pro
 
-**Free Icarus Sky** includes Windows monitoring, Demo mode, Learning Lab reports, and device-level Live DNS verification.
+**Free Icarus Sky** includes Windows monitoring, Activity Lab, Demo mode, Learning Lab reports, and device-level Live DNS verification.
 
 **Icarus Pro for Windows** is available from C4 Industries for **$19.99 USD one time**. [Buy Icarus Pro on Payhip](https://payhip.com/b/ZkY5D)
 

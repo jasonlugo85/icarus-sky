@@ -35,13 +35,13 @@
     <main class="guide-page frame" id="main-content" tabindex="-1">
         <div class="guide-intro">
             <div class="guide-intro-copy">
-                <p class="eyebrow">Windows 11 x64 · Setup Preview 10</p>
+                <p class="eyebrow">Windows 11 x64 · Setup Preview 11</p>
                 <h1>Set up Icarus Sky on Windows</h1>
                 <p>Download one setup ZIP, extract it, and open the installer. The setup wizard installs the app and creates Start menu shortcuts. Try Monitor, Respond, and Learn in the browser demo using Google Chrome or Microsoft Edge, with no download.</p>
                 <div class="guide-actions">
-                    <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.10/Icarus-Sky-Windows-Setup.zip">Download free Windows setup <span aria-hidden="true">↓</span></a>
+                    <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip">Download free Windows setup <span aria-hidden="true">↓</span></a>
                     <a class="utility-link" href="../../demo/">Try the browser demo <span aria-hidden="true">↗</span></a>
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.10">Preview 10 release notes <span aria-hidden="true">↗</span></a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">Preview 11 release notes <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <figure class="guide-intro-art">
@@ -62,6 +62,7 @@
                     <li><a href="#pro-setup">Set up Icarus Pro</a></li>
                     <li><a href="#test-feedback">Share test results</a></li>
                     <li><a href="#live">Start live monitoring</a></li>
+                    <li><a href="#activity-lab">Try Activity Lab</a></li>
                     <li><a href="#preflight">Troubleshoot startup</a></li>
                     <li><a href="#optional">Set up Live DNS or Docker</a></li>
                     <li><a href="#second-computer">Test a second Windows or Linux computer</a></li>
@@ -81,7 +82,7 @@
                 <section id="start-demo" aria-labelledby="demo-heading">
                     <h2 id="demo-heading">Install Icarus Sky and open Demo</h2>
                     <ol>
-                        <li>In File Explorer, right-click <strong>Icarus-Sky-Windows-Setup.zip</strong> and choose <strong>Extract All</strong>. Open the folder Windows creates and double-click <strong>Install Icarus Sky.exe</strong>.</li>
+                        <li>In File Explorer, right-click <strong>Icarus-Sky-Windows-Setup.zip</strong> (22.7 MB) and choose <strong>Extract All</strong>. Open the folder Windows creates and double-click <strong>Install Icarus Sky.exe</strong>.</li>
                         <li>Choose a language and follow the setup prompts. Setup is available in English, Spanish, French, German, Brazilian Portuguese, and Japanese. Icarus Sky itself opens in English.</li>
                         <li>On the last screen, leave <strong>Open the demo when I finish</strong> selected and click <strong>Finish</strong>. Choose <strong>Monitor</strong> for the dashboard or <strong>Learn → DNS recovery</strong> for the six-step exercise with a fictional tablet and router.</li>
                     </ol>
@@ -90,11 +91,12 @@
                 <section id="verify" aria-labelledby="verify-heading">
                     <h2 id="verify-heading">Optional download check</h2>
                     <ol>
-                        <li>Save the <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.10/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum file</a> alongside the setup ZIP.</li>
+                        <li>Save the <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum file</a> alongside the setup ZIP.</li>
                         <li>Open the folder with the ZIP in File Explorer. Click the address bar, type <code>powershell</code>, and press <kbd>Enter</kbd>. Paste the command below into the PowerShell window and press <kbd>Enter</kbd>.</li>
                     </ol>
                     <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash</code></pre>
-                    <p>The command displays a series of letters and numbers called a checksum. It should match both the downloaded checksum file and the <strong>Windows ZIP SHA-256</strong> value in the signed <code>v0.1.0-preview.10</code> tag. <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.10">See the signed Preview 10 Git tag</a></p>
+                    <p>Compare the result with the downloaded checksum file and the <strong>Windows ZIP SHA-256</strong> value for <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">free Preview 11</a>. If they differ, stop before opening the ZIP. Uppercase and lowercase letters are equivalent.</p>
+                    <pre><code>046067854e2a73751665b72fbc47f930c22e19e284b3babc042366bda33fb130</code></pre>
                 </section>
 
                 <section id="pro-setup" aria-labelledby="pro-setup-heading">
@@ -139,6 +141,25 @@ Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup-Preview10.sha256</code></pre
                         <li>Choose <strong>Set home Wi-Fi</strong> again. Compare the displayed details with your home network before approving them. Icarus Sky saves these details so it can flag changes later.</li>
                         <li>Open <strong>Sensor health</strong> to see which checks are reporting and when each last succeeded. <a href="../../coverage/">See what each sensor can observe</a>.</li>
                     </ol>
+                </section>
+
+                <section id="activity-lab" aria-labelledby="activity-lab-heading">
+                    <h2 id="activity-lab-heading">Try Activity Lab</h2>
+                    <p>Activity Lab is included in free Icarus Sky Preview 11 for Windows. <a href="../../demo/#activity-lab">Open the fictional browser experiment</a> without installing anything.</p>
+                    <p>Start with the laptop. Compare the traffic before, during and after a video. Clear <strong>Include DNS estimates</strong> and check which names remain. Choose <strong>Repeat experiment</strong> to compare two runs. Then switch to the TV. Its gateway entry says it’s online throughout. Can you tell when it started playing?</p>
+                    <h3>Compare one task on your PC</h3>
+                    <ol>
+                        <li>Open <strong>Activity Lab</strong> in the Monitor sidebar. Under <strong>This PC</strong>, choose <strong>Pin reading</strong> to hold one sample on screen. Sampling continues in the background.</li>
+                        <li>Open <strong>Run a comparison</strong> and try <strong>Replay example</strong>. For a live test, choose <strong>New comparison</strong>. Keep the window visible and take a baseline while your PC is quiet.</li>
+                        <li>Play a video and choose <strong>Measure activity</strong>. Stop the video and choose <strong>Measure after</strong>. Select <strong>Repeat this test</strong> to see which changes recur.</li>
+                    </ol>
+                    <h3>What each source can tell you</h3>
+                    <ul>
+                        <li><strong>This PC.</strong> Windows can count established public TCP connections by app in the current session. Idle connections can stay open. Short connections, protected apps and UDP traffic, including QUIC, can be missing.</li>
+                        <li><strong>Wi-Fi traffic.</strong> The meter covers this PC’s Wi-Fi adapters, including transfers inside the home. A rise during playback can also include an unrelated download.</li>
+                        <li><strong>Names.</strong> A shared browser hostname needs the separate local companion and an enabled add-on. A DNS estimate can match several sites at one address. Timing alone cannot tell you which app contacted a site or how many bytes it sent there.</li>
+                        <li><strong>Other devices.</strong> Check the age of any gateway list. For your devices or with the owner’s permission, review a shared device report or <a href="#optional">check Live DNS</a> for lookups that reach AdGuard Home. A missing report leaves activity unknown. The lab doesn’t collect searches, messages or page contents.</li>
+                    </ul>
                 </section>
 
                 <section id="preflight" aria-labelledby="preflight-heading">

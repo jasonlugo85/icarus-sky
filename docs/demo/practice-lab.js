@@ -179,6 +179,10 @@ if (lab) {
     }
 
     get("reset").addEventListener("click", () => {
+        if (activeView === "activity") {
+            activityLab.dispatchEvent(new Event("activity-reset"));
+            return;
+        }
         root.querySelector("[data-demo-reset]")?.click();
         if (activeView === "overview" || activeView === "network" || activeView === "security") {
             const current = activeView === "overview" ? "#demo-console"
@@ -200,7 +204,9 @@ if (lab) {
     const groupLinks = root.querySelectorAll("[data-lab-group-link]");
     const groups = root.querySelectorAll("[data-lab-group]");
     const guidedLab = root.querySelector("#guided-lab");
+    const activityLab = root.querySelector("#activity-lab");
     const destinations = {
+        activity: "Activity Lab",
         guided: "DNS recovery",
         overview: "Overview",
         network: "Network",
@@ -213,7 +219,7 @@ if (lab) {
     function setView(view) {
         if (view !== activeView) get("display-status").textContent = "";
         activeView = view;
-        const workspace = view === "overview" || view === "network" || view === "security";
+        const workspace = view === "activity" || view === "overview" || view === "network" || view === "security";
         const guided = view === "guided";
         const group = workspace ? "workspace" : guided ? "respond" : "exercises";
         root.dataset.view = view;
@@ -242,7 +248,8 @@ if (lab) {
         get("summary").hidden = guided || workspace;
         get("reset").hidden = guided;
         lab.hidden = guided || workspace;
-        tools.hidden = !workspace;
+        tools.hidden = !workspace || view === "activity";
+        activityLab.hidden = view !== "activity";
     }
 
     function showStage() {
@@ -258,6 +265,7 @@ if (lab) {
         const isOverview = !id || id === "practice-lab" || id === "demo-console" || panel?.id === "demo-overview";
         const view = isOverview ? "overview"
             : target?.closest("[data-sim]") ? "guided"
+            : target?.closest("#activity-lab") ? "activity"
             : id === "sample-packets" ? "security"
             : legacyTarget ? "network"
             : id === "lab-results" ? "evidence" : "practice";
@@ -271,6 +279,7 @@ if (lab) {
             const heading = view === "guided" ? guidedLab.querySelector("#sim-title")
                 : view === "overview" ? tools.querySelector("#demo-overview h2")
                 : view === "network" ? tools.querySelector("#demo-dns h2")
+                : view === "activity" ? activityLab.querySelector("#act-title")
                 : view === "security" ? target
                 : view === "evidence" ? root.querySelector("#lab-results-title") : task;
             heading?.focus();

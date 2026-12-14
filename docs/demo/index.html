@@ -12,7 +12,9 @@
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="demo.css?v=10">
     <script src="demo.js" type="module"></script>
-    <script src="practice-lab.js?v=10" type="module"></script>
+    <script src="practice-lab.js?v=11" type="module"></script>
+    <link rel="stylesheet" href="activity-lab.css?v=1">
+    <script src="activity-lab.js?v=1" type="module"></script>
     <link rel="stylesheet" href="practice-lab.css?v=10">
     <link rel="stylesheet" href="recovery-lab.css?v=10">
     <link rel="stylesheet" href="route-map.css">
@@ -60,6 +62,7 @@
                     <div class="lab-nav-shortcuts" data-lab-group="workspace">
                         <a href="#demo-console" data-lab-nav="overview" aria-current="location">Overview</a>
                         <a href="#demo-dns" data-lab-nav="network">Network</a>
+                        <a href="#activity-lab" data-lab-nav="activity">Activity Lab</a>
                         <a href="#sample-packets" data-lab-nav="security">Security tools</a>
                     </div>
                     <div class="lab-nav-shortcuts" data-lab-group="respond" hidden>
@@ -86,6 +89,37 @@
                         <p>Fictional demo. Progress lasts until this page closes or reloads.</p>
                     </div>
                     <noscript><p>Enable JavaScript to use the interactive practice controls, or open the Windows setup guide above.</p></noscript>
+                    <section id="activity-lab" class="act" hidden aria-labelledby="act-title">
+                        <header>
+                            <h2 id="act-title" tabindex="-1">What changed when the video started?</h2>
+                            <p>Compare three 30-second windows. All readings are fictional. This demo never reads your devices or network.</p>
+                        </header>
+                        <div class="act-controls">
+                            <label for="act-device">Sample device
+                                <select id="act-device">
+                                    <option value="laptop">Windows laptop</option>
+                                    <option value="tablet">iPad</option>
+                                    <option value="tv">Smart TV</option>
+                                </select>
+                            </label>
+                            <label for="act-dns"><input type="checkbox" id="act-dns" checked> Include DNS estimates</label>
+                            <button type="button" id="act-repeat" aria-controls="act-readings">Repeat experiment</button>
+                        </div>
+                        <div id="act-readings">
+                            <p class="act-context" id="act-context"></p>
+                            <div class="act-phases" id="act-phases"></div>
+                            <div class="act-finding">
+                                <h3>What the readings support</h3>
+                                <p role="status" aria-atomic="true" id="act-summary"></p>
+                            </div>
+                            <table>
+                                <caption>Compare runs</caption>
+                                <thead><tr><th scope="col">Run</th><th scope="col">Before</th><th scope="col">During</th><th scope="col">After</th><th scope="col">Change from before</th></tr></thead>
+                                <tbody id="act-runs"></tbody>
+                            </table>
+                            <p id="act-note"></p>
+                        </div>
+                    </section>
         <section class="sim-window" id="guided-lab" data-sim hidden aria-labelledby="sim-title">
             <header class="sim-window-bar">
                 <span class="sim-window-brand">Respond → DNS recovery</span>

@@ -66,7 +66,7 @@
         <section class="getting-started editorial-intro frame" aria-labelledby="principles-heading">
             <div class="section-heading">
                 <h2 id="principles-heading">Practice on a<br class="editorial-break"> sample network.</h2>
-                <p>Find a guest tablet, investigate why its DNS lookups stopped appearing, and verify the fix in the browser. The demo uses fictional activity and never touches your Wi-Fi.</p>
+                <p>Find a guest tablet, investigate why its DNS lookups stopped appearing, and verify the fix in the browser. The demo uses fictional activity and never touches your Wi-Fi. You can also <a href="demo/#activity-lab">try Activity Lab</a> to see what changes when a video starts.</p>
             </div>
             <ol class="steps" aria-label="Get started with Icarus Sky">
                 <li><h3>Open the <a href="demo/#guided-lab">guided lab</a></h3><p>Start in your browser. There’s no account, download, or command to type.</p></li>
@@ -270,13 +270,13 @@
         <section class="release" id="download" aria-labelledby="download-heading">
             <div class="frame release-inner">
                 <div class="release-copy">
-                    <p class="eyebrow">Free Setup Preview 10 · Windows 11 x64</p>
+                    <p class="eyebrow">Free Setup Preview 11 · Windows 11 x64</p>
                     <h2 id="download-heading">Download Icarus Sky for Windows</h2>
                     <p class="release-description">Download one setup ZIP to install Icarus Sky. Open Monitor to check home Wi-Fi with any internet provider, or use Learn to practice DNS recovery with sample data.</p>
                     <div class="actions">
-                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.10/Icarus-Sky-Windows-Setup.zip">Download free Windows setup <span aria-hidden="true">↓</span></a>
+                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip">Download free Windows setup <span aria-hidden="true">↓</span></a>
                     </div>
-                    <p class="release-artifact">22.1 MB <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.10">Release notes <span aria-hidden="true">↗</span></a></p>
+                    <p class="release-artifact">22.7 MB <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">Release notes <span aria-hidden="true">↗</span></a></p>
                 </div>
                 <div class="requirements">
                     <h3>Windows requirements</h3>
@@ -310,16 +310,18 @@
         <section class="verification frame" id="verify" aria-labelledby="verify-heading">
             <div class="verification-copy">
                 <h2 id="verify-heading">Optional download check</h2>
-                <p>You can compare the ZIP’s checksum with a value in the signed GitHub tag. A checksum is a code calculated from the contents of a file. The Windows installer is unsigned.</p>
+                <p>Compare the free Preview 11 ZIP’s checksum with the value below and the linked checksum file. A checksum is a code calculated from the contents of a file. The Windows installer is unsigned.</p>
                 <div class="actions">
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.10/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum file</a>
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.10">See the signed Preview 10 Git tag</a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum file</a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">Preview 11 release notes</a>
                 </div>
             </div>
             <div class="verification-steps">
                 <p>Open the folder containing the ZIP in File Explorer. Open PowerShell in that folder and paste this command. The <a href="guides/windows/">Windows setup guide</a> shows each click.</p>
                 <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash</code></pre>
-                <p>Extract the ZIP when the result matches both the checksum file and the tag’s <strong>Windows ZIP SHA-256</strong> value. Letter case can differ.</p>
+                <p>Extract the ZIP when the result matches the checksum file and this <strong>Windows ZIP SHA-256</strong> value. Letter case can differ.</p>
+                <pre><code>046067854e2a73751665b72fbc47f930c22e19e284b3babc042366bda33fb130</code></pre>
+                <p><a href="guides/windows/#activity-lab">Start your first Activity Lab comparison</a>.</p>
             </div>
         </section>
 
@@ -377,7 +379,9 @@
             <div class="verification-copy">
                 <h2 id="try-before-install">Try it before you install</h2>
                 <p>The free browser demo opens on Monitor, like the Windows app. Add a fictional device, generate a DNS request, or inspect a sample packet. Select Respond to investigate a router change, or use Learn to practice recording your findings. The demo runs entirely in your browser.</p>
+                <p><strong>Activity Lab.</strong> Compare a fictional laptop’s Wi-Fi traffic before, during and after a video. Switch to a TV to see why an online device can tell a different story. Activity Lab is included in free Icarus Sky Preview 11 for Windows.</p>
                 <div class="actions">
+                    <a class="utility-link" href="demo/#activity-lab">Try Activity Lab <span aria-hidden="true">↗</span></a>
                     <a class="utility-link" href="demo/#guided-lab">Start the free walkthrough <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
