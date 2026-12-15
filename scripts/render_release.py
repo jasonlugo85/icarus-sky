@@ -45,6 +45,8 @@ def render(files, release):
     downloads = DOWNLOAD + tag + "/"
     extras = _extras(tag, version, preview, release["assets"])
     notes_link = f'<a href="{notes}">release notes</a>'
+    unsigned_setup = tag == "v0.1.0-preview.12"
+    unsigned_notice = f"Icarus Sky {label} is unsigned. Windows may show “Unknown publisher.”"
     changes = {}
     for path in (HOME, WINDOWS, "coverage/index.html", "demo/index.html"):
         text = files[path].decode("utf-8")
@@ -58,6 +60,7 @@ def render(files, release):
                 pattern = r"<br>\s*" + group
                 new = "<br>" + extras if extras else ""
                 text = text.replace("Both installers are unsigned. Windows may show “Unknown publisher.”",
+                                    unsigned_notice + " Icarus Pro is also unsigned." if unsigned_setup else
                                     f"Check the {notes_link} for the latest Sky setup instructions.")
                 text = text.replace('"softwareVersion": "0.1.0 Preview 11"',
                                     f'"softwareVersion": "{software_version}"')
@@ -65,8 +68,13 @@ def render(files, release):
                 pattern = r"<p>For the installed app, see the additional release files\.\s*" + group + "</p>"
                 new = "<p>" + extras + "</p>" if extras else ""
                 text = text.replace(BASE_SHA256, digest)
-                text = text.replace("The setup file is unsigned, so Windows may show a publisher warning.",
-                                    f"If Windows shows a warning, check the {notes_link} before continuing.")
+                if unsigned_setup:
+                    text = text.replace("download the free Preview 11 ZIP, extract it and open the installer.",
+                                        f"download the free Sky {label} ZIP. {unsigned_notice} "
+                                        '<a href="#verify">Check the ZIP before you open it</a>.')
+                else:
+                    text = text.replace("The setup file is unsigned, so Windows may show a publisher warning.",
+                                        f"If Windows shows a warning, check the {notes_link} before continuing.")
             text, count = re.subn(pattern, new, text)
             if count != 1:
                 raise ValueError(f"{path}: review the optional Windows download links")
@@ -76,6 +84,8 @@ def render(files, release):
             text = text.replace("Preview 11 release notes", f"{label} release notes")
             text = text.replace("free Preview 11", f"free Sky {label}")
             required = [notes, downloads + SETUP + ".zip", downloads + SETUP + ".sha256"]
+            if unsigned_setup:
+                required.append(unsigned_notice)
             required.append(f'"softwareVersion": "{software_version}"' if path == HOME else digest)
             if BASE_TAG in text or any(value not in text for value in required):
                 raise ValueError(f"{path}: incomplete Windows release update")

@@ -1,14 +1,21 @@
-"""Offline regression tests for the Pages release requests."""
-from contextlib import redirect_stdout
+"""Offline tests for release requests and the handoff to both websites."""
+from contextlib import chdir, redirect_stdout
+from hashlib import sha256
 import io
+import json
 from pathlib import Path
+import shutil
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import call, patch
 from urllib.error import HTTPError
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import verified_release as release
+import prepare_site
+import check_live
 
 
 class ReleaseRequests(unittest.TestCase):
@@ -55,6 +62,74 @@ class ReleaseRequests(unittest.TestCase):
         self.assertFalse(redirected.has_header("Authorization"))
         with self.assertRaises(ValueError):
             handler.redirect_request(request, None, 302, "Found", {}, "https://example.org/fixture")
+
+
+class WindowsRelease(unittest.TestCase):
+    """Run the real release checks and site builder against offline responses."""
+
+    tag = "v0.1.0-preview.12"
+    commit = "a" * 40
+
+    def setUp(self):
+        root = Path(__file__).resolve().parents[1]
+        work = Path(self.enterContext(TemporaryDirectory()))
+        shutil.copytree(root / "docs", work / "docs")
+        self.enterContext(chdir(work))
+        self.enterContext(redirect_stdout(io.StringIO()))
+        # No installer runs or leaves memory. Only the verifier's format is needed.
+        payload = io.BytesIO()
+        with ZipFile(payload, "w") as archive:
+            archive.writestr(release.INSTALLER, b"MZ - inert release test fixture")
+        self.archive = payload.getvalue()
+        self.digest = sha256(self.archive).hexdigest()
+        self.responses = {}
+        self.enterContext(patch.object(release, "_get", side_effect=lambda url, limit: self.responses[url]))
+
+    def publish_fixture(self, digest):
+        assets = {release.ZIP: self.archive,
+                  release.CHECKSUM: f"{digest}  {release.ZIP}\n".encode()}
+        record = {"tag_name": self.tag, "draft": False, "prerelease": True, "assets": []}
+        for name, data in assets.items():
+            record["assets"].append({"name": name, "state": "uploaded", "size": len(data),
+                                     "digest": "sha256:" + sha256(data).hexdigest()})
+            self.responses[release.DOWNLOAD + self.tag + "/" + name] = data
+        self.responses[release.API] = json.dumps([
+            {"tag_name": "v1.0.0", "draft": True}, record,
+            {"tag_name": release.FLOOR, "draft": False}
+        ]).encode()
+
+    def test_new_public_version_updates_both_downloads(self):
+        self.publish_fixture(self.digest)
+        self.assertEqual(release.latest(self.tag)["tag"], self.tag)
+        prepare_site.build(self.commit)
+        site = Path("_site")
+        data = (site / check_live.MANIFEST).read_bytes()
+        files, windows = check_live.manifest(data, self.commit, sha256(data).hexdigest())
+        self.assertEqual(windows, {"tag": self.tag, "sha256": self.digest})
+        for route in check_live.PAGES:
+            html = (site / route / "index.html").read_bytes()
+            self.assertNotIn(release.FLOOR.encode(), html)
+            if route in ("", "guides/windows/"):
+                self.assertIn(("releases/tag/" + self.tag).encode(), html)
+                self.assertIn(b"Icarus Sky Preview 12 is unsigned", html)
+                self.assertIn(b"Unknown publisher", html)
+                if route:
+                    self.assertLess(html.index(b'Check the ZIP before you open it'), html.index(b'Extract All'))
+            for origin in check_live.ROOTS:
+                page = html if origin == check_live.IO else html.replace(
+                    check_live.IO.encode(), check_live.COM.encode())
+                check_live.check(origin, route, page, self.commit, files, windows)
+
+    def test_bad_checksum_cannot_create_an_artifact(self):
+        self.publish_fixture("0" * 64)
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            prepare_site.build(self.commit)
+        self.assertFalse(Path("_site").exists())
+
+    def test_unpublished_event_tag_is_rejected(self):
+        self.publish_fixture(self.digest)
+        with self.assertRaisesRegex(ValueError, "requested tag missing"):
+            release.latest("v1.0.0")
 
 
 if __name__ == "__main__":

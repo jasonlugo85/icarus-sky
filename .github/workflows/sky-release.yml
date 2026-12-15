@@ -20,6 +20,8 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Rehearse the Windows version switch without publishing test files
+        run: python3 -I -B scripts/test_verified_release.py -v
       - name: Validate the public Windows download before requesting a rebuild
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
