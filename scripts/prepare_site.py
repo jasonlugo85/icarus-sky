@@ -161,8 +161,12 @@ def build(commit):
                     check_reference(name, ref, files, pages)
 
     hashes = {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
-    manifest = json.dumps({"commit":commit, "files":hashes,
-                           "windows":{"tag":tag, "sha256":digest}}, sort_keys=True, indent=2) + "\n"
+    # The custom domain needs a single, coherent read while CDN caches switch.
+    # Include the exact tagged HTML so a fresh manifest never requires older pages.
+    html = {name: files[name].decode("utf-8") for name in pages}
+    manifest = json.dumps({"commit":commit, "files":hashes, "html":html,
+                           "windows":{"tag":tag, "sha256":digest}},
+                          ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     if len(manifest) > 512 * 1024:
         raise ValueError("Release manifest exceeds the .com reader's 512 KiB limit")
     out = Path("_site")

@@ -105,6 +105,11 @@ class WindowsRelease(unittest.TestCase):
         site = Path("_site")
         data = (site / check_live.MANIFEST).read_bytes()
         files, windows = check_live.manifest(data, self.commit, sha256(data).hexdigest())
+        snapshot = json.loads(data)["html"]
+        self.assertEqual(set(snapshot), {p for p in files if p.endswith(".html")})
+        for name, markup in snapshot.items():
+            self.assertEqual(markup.encode(), (site / name).read_bytes())
+            self.assertEqual(sha256(markup.encode()).hexdigest(), files[name])
         self.assertEqual(windows, {"tag": self.tag, "sha256": self.digest})
         for route in check_live.PAGES:
             html = (site / route / "index.html").read_bytes()
