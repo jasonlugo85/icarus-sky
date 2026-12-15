@@ -1,0 +1,26 @@
+name: Verify public Sky release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  verify:
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - name: Use the verifier from protected main, never from a tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Validate the public Windows download before requesting a rebuild
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: python3 -I -B scripts/verified_release.py "$RELEASE_TAG"

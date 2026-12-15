@@ -1,0 +1,52 @@
+# Publishing Icarus Sky
+
+Edit the shared site in `docs/` and publish the signed change to `main`.
+Keep internal links relative to the page. Use the GitHub Pages project URL in
+canonical links, social metadata and both sitemaps. Include new pages in both
+sitemaps. GitHub Actions checks links and builds a single release for
+[GitHub Pages](https://jasonlugo85.github.io/icarus-sky/) and
+[C4 Industries](https://c4industries26.com/).
+
+The existing C4 Sites Worker reads the public Pages manifest and verifies file
+hashes. It serves the shared design with the C4 domain in page metadata and
+sitemaps. The domain verification file stays on C4. There is no publishing key
+for C4 in this repository. Use the hosted Sites editor only for changes to
+the reader itself. Caches can take a little time to refresh. A Pages outage can
+also affect C4.
+
+## Free Windows downloads
+
+1. Prepare a draft GitHub release using `vX.Y.Z-preview.N` or `vX.Y.Z`.
+   Use a tag that includes the release workflow. Choose an increasing version.
+2. Attach `Icarus-Sky-Windows-Setup.zip` containing `Install Icarus Sky.exe`
+   at the archive root. Add `Icarus-Sky-Windows-Setup.sha256` with the 64-digit
+   ZIP SHA-256, two spaces and the exact ZIP filename on a single line.
+3. Publish the verified draft. **Verify public Sky release** checks the highest
+   supported public version, including previews. Its successful completion
+   triggers **Deploy Icarus Sky to GitHub Pages** on the protected main branch.
+   The build verifies the download again and updates the free download links,
+   version, size, checksum and release notes. Payhip remains independent.
+
+The verifier checks integrity and packaging. It does not sign or run installers.
+Keep the Preview 11 source placeholders and its reviewed checksum in sync with
+`scripts/render_release.py` when redesigning the download sections. The current
+limits are a 128 MiB ZIP and 256 MiB unpacked. Recheck the limits before a large
+release. Changes to application source, local drafts or private builds do not
+publish Windows software.
+
+## Check or recover a deployment
+
+Open [Actions](https://github.com/jasonlugo85/icarus-sky/actions). A failed build
+leaves the last deployment in place. Correct a rejected release or broken page
+and run **Verify public Sky release** on `main` to retry. Use that same trigger
+if assets were added late or a release was published by a workflow using
+`GITHUB_TOKEN`, which can suppress the release event.
+
+The live check compares `sky-release.json`, eight pages, the public download,
+two sitemaps and sample asset hashes across both domains and www. A failed
+live check happens after deployment. Check its log and retry after propagation.
+For a bad website change, revert the affected change on main with a signed
+commit. For a bad installer, withdraw it from public releases and rerun verification
+after a reviewed replacement is available. C4 can temporarily return to its
+saved static version 7 via Sites if the reader fails. Restore the reader to
+resume shared publishing.

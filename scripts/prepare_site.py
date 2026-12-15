@@ -10,6 +10,10 @@ import sys
 from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from verified_release import latest
+from render_release import render
+
 
 BASE = "https://jasonlugo85.github.io/icarus-sky/"
 RELEASES = "https://github.com/jasonlugo85/icarus-sky/releases/download/"
@@ -127,6 +131,18 @@ def build(commit):
     if not re.fullmatch("[0-9a-f]{40}", commit):
         raise ValueError("Expected a 40-character lowercase Git commit SHA")
     files = read_source(Path("docs"))
+    release = latest()
+    render(files, release)
+    tag = release["tag"]
+    digest = release["sha256"]
+    for path in ("index.html", "guides/windows/index.html"):
+        for ext in ("zip","sha256"):
+            url = f"{RELEASES}{tag}/Icarus-Sky-Windows-Setup.{ext}"
+            if url.encode() not in files[path]:
+                raise ValueError(f"{path}: missing verified installer link")
+    if digest.encode() not in files["guides/windows/index.html"]:
+        raise ValueError("The public guide must include the verified checksum")
+    print(f"Verified {tag}, SHA-256 {digest}")
     pages = {name: Page(name, data) for name, data in files.items() if name.endswith(".html")}
     check_metadata(files, pages)
     marker = f'<meta name="icarus-release" content="{commit}">\n'.encode("ascii")
@@ -145,7 +161,8 @@ def build(commit):
                     check_reference(name, ref, files, pages)
 
     hashes = {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
-    manifest = json.dumps({"commit": commit, "files": hashes}, sort_keys=True, indent=2) + "\n"
+    manifest = json.dumps({"commit":commit, "files":hashes,
+                           "windows":{"tag":tag, "sha256":digest}}, sort_keys=True, indent=2) + "\n"
     if len(manifest) > 512 * 1024:
         raise ValueError("Release manifest exceeds the .com reader's 512 KiB limit")
     out = Path("_site")
@@ -163,5 +180,5 @@ if __name__ == "__main__":
     parser.add_argument("commit")
     try:
         build(parser.parse_args().commit)
-    except (ValueError, OSError, ET.ParseError) as exc:
+    except (ValueError, RuntimeError, OSError, ET.ParseError) as exc:
         sys.exit(f"Site build failed: {exc}")

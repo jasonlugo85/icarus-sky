@@ -73,19 +73,21 @@ class Page(HTMLParser):
             self.heading = True
 
 
-def manifest(data, commit):
+def manifest(data, commit, expected=None):
     release = json.loads(data)
     if release.get("commit") != commit:
         raise ValueError("expected release commit not yet live")
+    if expected and hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError("new website or Windows release not yet live")
     files = release["files"]
     for path in PATHS:
         key = path + "index.html" if path in PAGES else path
         if not re.fullmatch("[0-9a-f]{64}", files.get(key, "")):
             raise ValueError(f"missing or invalid digest for {key}")
-    return files
+    return files, release.get("windows", {})
 
 
-def check(root, path, data, commit, files):
+def check(root, path, data, commit, files, windows):
     canonical = IO if root == IO else COM
     if path in PAGES:
         page = Page(data)
@@ -95,6 +97,13 @@ def check(root, path, data, commit, files):
             raise ValueError(f"expected canonical {canonical + path}")
         if not page.main or not page.heading:
             raise ValueError("main content or heading missing")
+        if windows and path in ("", "guides/windows/"):
+            for ext in ("zip","sha256"):
+                url = f'https://github.com/jasonlugo85/icarus-sky/releases/download/{windows["tag"]}/Icarus-Sky-Windows-Setup.{ext}'
+                if url.encode() not in data:
+                    raise ValueError("installer links do not match the verified release")
+            if path and windows["sha256"].encode() not in data:
+                raise ValueError("published Windows checksum differs from the verified release")
     elif path in MAPS:
         if path.endswith(".xml"):
             urls = {e.text for e in ElementTree.fromstring(data).iterfind(".//{*}loc")}
@@ -107,7 +116,7 @@ def check(root, path, data, commit, files):
         raise ValueError("SHA-256 differs from published manifest")
 
 
-def verify(commit, budget=170):
+def verify(commit, expected=None, budget=170):
     deadline = time.monotonic() + budget
     pending = {(root, path) for root in ROOTS for path in PATHS}
     attempt = 0
@@ -119,7 +128,7 @@ def verify(commit, budget=170):
             requests = {root: pool.submit(fetch, root + MANIFEST, deadline) for root in ROOTS}
             for root, request in requests.items():
                 try:
-                    manifests[root] = manifest(request.result(), commit)
+                    manifests[root] = manifest(request.result(), commit, expected)
                 except Exception as error:
                     errors[root + MANIFEST] = error
             if IO in manifests:
@@ -130,7 +139,7 @@ def verify(commit, budget=170):
                         if r in manifests and r + MANIFEST not in errors}
                 for (root, path), job in jobs.items():
                     try:
-                        check(root, path, job.result(), commit, manifests[IO])
+                        check(root, path, job.result(), commit, *manifests[IO])
                         pending.remove((root, path))
                     except Exception as error:
                         errors[root + path] = error
@@ -149,6 +158,7 @@ def verify(commit, budget=170):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or not re.fullmatch("[0-9a-fA-F]{40}", sys.argv[1]):
-        sys.exit("Usage: python3 scripts/check_live.py <40-hex-GITHUB_SHA>")
-    sys.exit(verify(sys.argv[1].lower()))
+    if (len(sys.argv) not in (2, 3) or not re.fullmatch("[0-9a-fA-F]{40}", sys.argv[1])
+            or len(sys.argv) == 3 and not re.fullmatch("[0-9a-f]{64}", sys.argv[2])):
+        sys.exit("Usage: python3 scripts/check_live.py <40-hex-GITHUB_SHA> [manifest-sha256]")
+    sys.exit(verify(sys.argv[1].lower(), sys.argv[2] if len(sys.argv)==3 else None))

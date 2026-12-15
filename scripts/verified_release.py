@@ -1,0 +1,132 @@
+"""Select and verify a public Icarus Sky release without running its contents."""
+import hashlib
+import io
+import json
+import re
+import sys
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+from zipfile import ZipFile
+
+
+REPO = "jasonlugo85/icarus-sky"
+API = f"https://api.github.com/repos/{REPO}/releases?per_page=100"
+DOWNLOAD = f"https://github.com/{REPO}/releases/download/"
+ZIP = "Icarus-Sky-Windows-Setup.zip"
+CHECKSUM = "Icarus-Sky-Windows-Setup.sha256"
+INSTALLER = "Install Icarus Sky.exe"
+FLOOR = "v0.1.0-preview.11"
+NUMBER = r"(0|[1-9][0-9]*)"
+TAG = re.compile(rf"v{NUMBER}\.{NUMBER}\.{NUMBER}(?:-preview\.{NUMBER})?")
+HASH_LINE = re.compile(rb"([0-9a-fA-F]{64})  " + re.escape(ZIP.encode()) + rb"(?:\r?\n)?")
+
+
+class ReleaseRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(newurl)
+        if target.scheme != "https" or target.netloc not in {
+            "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"
+        }:
+            raise ValueError("unapproved release redirect")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _get(url, limit):
+    req = Request(url, headers={"User-Agent": "Icarus-Sky-public-release-check"})
+    try:
+        with build_opener(ReleaseRedirects()).open(req, timeout=45) as response:
+            if response.status != 200:
+                raise ValueError("unexpected status")
+            data = response.read(limit + 1)
+    except HTTPError as error:
+        raise RuntimeError(f"GitHub release request failed (HTTP {error.code})") from None
+    except Exception:
+        # Redirects to release storage contain temporary query credentials.
+        raise RuntimeError("GitHub release request failed or was redirected off-site") from None
+    if len(data) > limit:
+        raise ValueError("GitHub release response exceeds its size limit")
+    return data
+
+
+def _key(tag):
+    match = TAG.fullmatch(tag)
+    if not match:
+        raise ValueError("unsupported Icarus Sky release tag")
+    major, minor, patch, preview = match.groups()
+    return int(major), int(minor), int(patch), preview is None, int(preview or 0)
+
+
+def _asset(tag, assets, name, limit):
+    info = assets.get(name)
+    if not info or info.get("state") != "uploaded":
+        raise ValueError(f"{tag} missing published {name}")
+    size = info.get("size")
+    if type(size) is not int or not 0 < size <= limit:
+        raise ValueError(f"{tag} invalid size for {name}")
+    data = _get(f"{DOWNLOAD}{tag}/{name}", size)
+    if len(data) != size:
+        raise ValueError(f"{tag} incomplete {name}")
+    digest = hashlib.sha256(data).hexdigest()
+    if info.get("digest") is not None and info["digest"] != "sha256:" + digest:
+        raise ValueError(f"{tag} GitHub digest mismatch for {name}")
+    return data, digest
+
+
+def _verify_zip(data):
+    try:
+        with ZipFile(io.BytesIO(data)) as archive:
+            entries = archive.infolist()
+            if len(entries) > 1024 or sum(e.file_size for e in entries) > 256 * 1024 * 1024:
+                raise ValueError()
+            if archive.namelist().count(INSTALLER) != 1:
+                raise ValueError()
+            with archive.open(INSTALLER) as installer:
+                if installer.read(2) != b"MZ":
+                    raise ValueError()
+            if archive.testzip() is not None:
+                raise ValueError()
+    except Exception:
+        raise ValueError(f"Invalid ZIP or missing valid {INSTALLER}") from None
+
+
+def latest(required_tag=""):
+    """Verify the highest eligible version, even when triggered by an older release."""
+    if required_tag and not TAG.fullmatch(required_tag):
+        raise ValueError("expected a vX.Y.Z or vX.Y.Z-preview.N tag")
+    records = json.loads(_get(API, 8 * 1024 * 1024))
+    if not isinstance(records, list):
+        raise ValueError("invalid GitHub release list")
+    releases = {r["tag_name"]: r for r in records
+                if not r["draft"] and TAG.fullmatch(r["tag_name"])}
+    if required_tag and required_tag not in releases:
+        raise ValueError("requested tag missing from supported public GitHub releases")
+    tag = max(releases, key=_key, default=None)
+    if not tag or _key(tag) < _key(FLOOR):
+        raise ValueError("no public Icarus Sky release at or above " + FLOOR)
+    major, minor, patch, stable, preview = _key(tag)
+    assets = {item["name"]: item for item in releases[tag]["assets"]}
+    if len(assets) != len(releases[tag]["assets"]):
+        raise ValueError(f"{tag} contains duplicate asset names")
+    checksum, _ = _asset(tag, assets, CHECKSUM, 256)
+    line = HASH_LINE.fullmatch(checksum)
+    if not line:
+        raise ValueError(f"{tag} invalid checksum file format")
+    data, digest = _asset(tag, assets, ZIP, 128 * 1024 * 1024)
+    if digest != line.group(1).decode("ascii").lower():
+        raise ValueError(f"{tag} ZIP does not match its SHA-256 checksum")
+    _verify_zip(data)
+    return {"tag": tag, "sha256": digest, "size": len(data), "assets": set(assets),
+            "version": f"{major}.{minor}.{patch}", "preview": None if stable else preview}
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        sys.exit("Usage: python3 -I -B scripts/verified_release.py [RELEASE_TAG]")
+    try:
+        result = latest(sys.argv[1] if len(sys.argv) == 2 else "")
+    except (ValueError, RuntimeError) as error:
+        sys.exit(f"Release verification failed: {error}")
+    except Exception:
+        sys.exit("Release verification failed: malformed GitHub release metadata")
+    print(f"Verified {result['tag']} ({result['size']} bytes) SHA-256 {result['sha256']}")
