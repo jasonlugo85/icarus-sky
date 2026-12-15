@@ -42,7 +42,14 @@ and run **Verify public Sky release** on `main` to retry. Use that same trigger
 if assets were added late or a release was published by a workflow using
 `GITHUB_TOKEN`, which can suppress the release event.
 
-The live check compares `sky-release.json`, eight pages, the public download,
+The release request tests run offline with `python3 -I -B scripts/test_verified_release.py`
+on Python 3.11 or newer. GitHub Actions runs them before packaging, without a token.
+If GitHub returns HTTP 403, check which request failed. The release metadata step
+uses the job’s read-only token. The installer and checksum must be publicly
+downloadable. Avoid rerunning deployments from old commits, which use old workflow
+code and can replace the current site.
+
+The live check compares `sky-release.json`, nine pages, the public download,
 two sitemaps and sample asset hashes across both domains and www. A failed
 live check happens after deployment. Check its log and retry after propagation.
 For a bad website change, revert the affected change on main with a signed

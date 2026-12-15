@@ -14,10 +14,10 @@ IO = "https://jasonlugo85.github.io/icarus-sky/"
 COM = "https://c4industries26.com/"
 WWW = "https://www.c4industries26.com/"
 ROOTS = (IO, COM, WWW)
-PAGES = ("", "demo/", "coverage/", "families/", "guides/android/",
+PAGES = ("", "about/", "demo/", "coverage/", "families/", "guides/android/",
          "guides/windows/", "guides/dns-logs/", "guides/unknown-device/")
 MAPS = ("sitemap.xml", "sitemap.txt")
-ASSETS = ("demo/demo.js", "demo/practice-lab.js", "demo/activity-lab.js",
+ASSETS = ("about/publisher.css", "demo/demo.js", "demo/practice-lab.js", "demo/activity-lab.js",
           "demo/network-lab.js", "families/tour.js", "assets/sky-tour/sky-tour-01.jpg")
 MANIFEST = "sky-release.json"
 PATHS = PAGES + MAPS + ASSETS

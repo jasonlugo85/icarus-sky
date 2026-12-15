@@ -18,7 +18,7 @@ from render_release import render
 BASE = "https://jasonlugo85.github.io/icarus-sky/"
 RELEASES = "https://github.com/jasonlugo85/icarus-sky/releases/download/"
 REQUIRED = {
-    "", "demo/", "families/", "coverage/", "guides/android/", "guides/windows/",
+    "", "about/", "demo/", "families/", "coverage/", "guides/android/", "guides/windows/",
     "guides/unknown-device/", "guides/dns-logs/",
 }
 ALLOWED = set("html css js json xml txt svg png jpeg jpg webp ico woff woff2 avif gif pdf webmanifest".split())

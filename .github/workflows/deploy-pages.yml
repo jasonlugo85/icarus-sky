@@ -8,6 +8,7 @@ on:
       - 'scripts/prepare_site.py'
       - 'scripts/check_live.py'
       - 'scripts/verified_release.py'
+      - 'scripts/test_verified_release.py'
       - 'scripts/render_release.py'
       - '.github/workflows/deploy-pages.yml'
       - '.github/workflows/sky-release.yml'
@@ -43,6 +44,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Test release retries and credential handling offline
+        run: python3 -I -B scripts/test_verified_release.py -v
       - name: Verify the installer, prepare both sites and stamp the release
         id: build
         env:
