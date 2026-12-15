@@ -3,11 +3,21 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Try the browser demo | Icarus Sky</title>
-    <meta name="description" content="Practice inside the Icarus Sky dashboard. Investigate a fictional network change, compare DNS evidence, and verify recovery in your browser.">
+    <title>Free Wi-Fi Monitor Demo in Your Browser | Icarus Sky</title>
+    <meta name="description" content="Try Icarus Sky Activity Lab with a sample laptop, iPad or smart TV. Compare Wi-Fi traffic, check DNS activity and practice a router change in your browser.">
+    <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/demo/">
+    <meta name="robots" content="max-image-preview:large">
+    <meta property="og:site_name" content="Icarus Sky">
+    <meta property="og:title" content="Free Wi-Fi Monitor Demo in Your Browser | Icarus Sky">
+    <meta property="og:description" content="Try Icarus Sky Activity Lab with a sample laptop, iPad or smart TV. Compare Wi-Fi traffic, check DNS activity and practice a router change in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jasonlugo85.github.io/icarus-sky/demo/">
+    <meta property="og:image" content="https://jasonlugo85.github.io/icarus-sky/assets/dashboard-preview10.jpg">
+    <meta property="og:image:alt" content="Icarus Sky dashboard with fictional Wi-Fi devices and network changes.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@JasonLu38859247">
     <meta name="theme-color" content="#10191a">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-    <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/demo/">
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="demo.css?v=10">
@@ -15,7 +25,7 @@
     <script src="practice-lab.js?v=12" type="module"></script>
     <link rel="stylesheet" href="activity-lab.css?v=1">
     <script src="activity-lab.js?v=2" type="module"></script>
-    <link rel="stylesheet" href="practice-lab.css?v=10">
+    <link rel="stylesheet" href="practice-lab.css?v=11">
     <link rel="stylesheet" href="recovery-lab.css?v=10">
     <link rel="stylesheet" href="route-map.css">
     <script src="network-lab.js" defer></script>
@@ -40,8 +50,8 @@
         <section class="lab" id="practice-lab" aria-labelledby="lab-title">
             <div class="lab-titlebar">
                 <img src="../assets/paper-plane-wordmark.png" alt="" width="65" height="22">
-                <span>Icarus Sky</span>
-                <span class="lab-mode">Browser demo</span>
+                <h1 class="lab-name">Icarus Sky Wi-Fi monitor demo</h1>
+                <span class="lab-mode">In your browser</span>
             </div>
             <div class="lab-shell">
                 <nav class="lab-nav" aria-label="Icarus Sky demo navigation">
@@ -75,7 +85,7 @@
                 </nav>
                 <div class="lab-main">
                     <header class="lab-head">
-                        <h1 id="lab-title" data-lab-view-title>Overview</h1>
+                        <h2 id="lab-title" data-lab-view-title>Overview</h2>
                         <div class="lab-head-actions">
                             <span class="lab-sample">Sample data</span>
                             <button type="button" data-lab-expand hidden>Full screen</button>
@@ -91,7 +101,7 @@
                     <noscript><p>Enable JavaScript to use the interactive practice controls, or open the Windows setup guide above.</p></noscript>
                     <section id="activity-lab" class="act" hidden aria-labelledby="act-title">
                         <header>
-                            <h2 id="act-title" tabindex="-1">What changed when the video started?</h2>
+                            <h3 id="act-title" tabindex="-1">What changed when the video started?</h3>
                             <p>Compare three 30-second windows. All readings are fictional. This demo never reads your devices or network.</p>
                             <p><a href="../guides/windows/#activity-lab">Windows comparisons</a> use four readings over about 20 seconds per phase. They show the median combined send and receive rate for this PC.</p>
                         </header>
@@ -110,7 +120,7 @@
                             <p class="act-context" id="act-context"></p>
                             <div class="act-phases" id="act-phases"></div>
                             <div class="act-finding">
-                                <h3>What the readings support</h3>
+                                <h4>What the readings support</h4>
                                 <p role="status" aria-atomic="true" id="act-summary"></p>
                             </div>
                             <table>
@@ -400,7 +410,7 @@
                         </div>
                         <div class="demo-debrief">
                             <h3>What the result means</h3>
-                            <p>An IP address, such as <code>192.0.2.14</code> here, is the number a device uses on the network. A new entry could be a guest’s device or a familiar device using a different address. Compare it with your router’s device list or ask who just joined. Marking it reviewed records that you checked the entry.</p>
+                            <p>An IP address, such as <code>192.0.2.14</code> here, is the number a device uses on the network. A new entry could be a guest’s device or a familiar device using a different address. Compare it with your router’s device list or ask who just joined. Marking it reviewed records that you checked the entry. <a href="../guides/unknown-device/">How to identify a device on your own Wi-Fi</a>.</p>
                         </div>
                     </section>
 
@@ -462,7 +472,7 @@
                         </div>
                         <div class="demo-debrief">
                             <h3>What the result means</h3>
-                            <p>A DNS entry tells you which name was looked up. Apps can ask for addresses in the background, so the log can’t tell you what someone actually watched or which page they opened.</p>
+                            <p>A DNS entry tells you which name was looked up. Apps can ask for addresses in the background, so the log can’t tell you what someone actually watched or which page they opened. <a href="../guides/dns-logs/">Read a sample DNS log</a>.</p>
                             <p>On your own Wi-Fi, open <strong>Network → Live DNS → Device coverage</strong> in the Windows app. Run a direct test first to see if a device can reach AdGuard Home, then a default DNS test to see where its usual request goes. <a href="../guides/windows/#second-computer">Test a Windows or Linux computer</a> · <a href="../guides/android/">Test an Android phone</a></p>
                         </div>
                         <section class="demo-packets" id="sample-packets" aria-labelledby="demo-packets-title" tabindex="-1">
@@ -550,16 +560,16 @@
         <noscript><p class="demo-note">Enable JavaScript to try the sample controls. When the sample iPad opens a weather app, it can ask AdGuard Home for <code>forecast.weather.example</code>. If it reuses an address it saved earlier, AdGuard Home receives no new request. <a href="../guides/windows/">Read the Windows setup guide</a>.</p></noscript>
 
         <section class="demo-pro-change demo-console" id="pro-change-example" aria-labelledby="pro-change-title">
-            <p class="eyebrow">Icarus Pro feature preview · Fictional data</p>
+            <p class="eyebrow">Icarus Pro · Fictional data</p>
             <h2 id="pro-change-title">Review a network change</h2>
             <p class="demo-pro-lead">You replaced a router and tested the same laptop again. Before the change, a lookup reached AdGuard Home when you entered its address. See how different results after the change affect what you can conclude.</p>
             <div class="demo-pro-controls" data-pro-change-controls hidden>
-                <label for="pro-change-result">Choose the later DNS evidence</label>
+                <label for="pro-change-result">What happened after the change?</label>
                 <select id="pro-change-result" data-pro-change-select>
-                    <option value="normal">The usual DNS lookup reached AdGuard Home</option>
-                    <option value="direct">A direct lookup was confirmed</option>
-                    <option value="gateway">The log showed the router</option>
-                    <option value="expired">The earlier confirmation expired</option>
+                    <option value="normal">Usual lookup verified</option>
+                    <option value="direct">Direct lookup only</option>
+                    <option value="gateway">Only the router appeared</option>
+                    <option value="expired">Test expired</option>
                 </select>
             </div>
             <ol class="demo-pro-timeline" aria-label="Sample DNS test timeline">
@@ -617,7 +627,7 @@
     <footer class="site-footer">
         <div class="frame footer-inner">
             <a class="wordmark" href="../">Icarus Sky</a>
-            <div class="footer-links">
+            <div class="footer-links"><a href="https://jasonlugo85.github.io/c4-industries-public/">C4 Industries studio</a>
                 <a href="../coverage/">Monitoring coverage</a>
                 <a href="../guides/windows/">Windows setup</a>
             </div>

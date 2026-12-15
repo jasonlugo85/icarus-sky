@@ -2,18 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jasonlugo85.github.io/icarus-sky/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://jasonlugo85.github.io/icarus-sky/demo/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://jasonlugo85.github.io/icarus-sky/guides/windows/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://jasonlugo85.github.io/icarus-sky/guides/android/</loc>
   </url>
   <url>
     <loc>https://jasonlugo85.github.io/icarus-sky/coverage/</loc>
+  </url>
+  <url>
+    <loc>https://jasonlugo85.github.io/icarus-sky/guides/unknown-device/</loc>
+  </url>
+  <url>
+    <loc>https://jasonlugo85.github.io/icarus-sky/guides/dns-logs/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://jasonlugo85.github.io/icarus-sky/families/</loc>

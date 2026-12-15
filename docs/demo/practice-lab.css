@@ -34,7 +34,8 @@
 .lab-nav-shortcuts a { flex:1; justify-content:center; text-align:center; color:var(--lab-nav-muted); }
 .lab-main { min-width:0; background:var(--lab-paper); }
 .lab-head { display:flex; gap:.6rem; justify-content:space-between; align-items:center; padding:.75rem clamp(.8rem,2vw,1.55rem); border-bottom:1px solid var(--lab-line); }
-.lab-head h1 { margin:0; font:730 clamp(1.15rem,2.3vw,1.55rem)/1.2 "Segoe UI",system-ui,sans-serif; letter-spacing:-.024em; color:var(--lab-ink); }
+.lab-titlebar .lab-name { font:inherit; color:inherit; letter-spacing:-.025em; flex:1 1 12rem }
+.lab-head #lab-title { margin:0; font:730 clamp(1.15rem,2.3vw,1.55rem)/1.2 "Segoe UI",system-ui,sans-serif; letter-spacing:-.024em; color:var(--lab-ink); }
 .lab-workspace,.lab-tools { margin:.65rem clamp(.65rem,1.6vw,1rem); }
 .lab-head-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.6rem 1rem; font:.7rem var(--lab-mono); color:var(--lab-quiet); }
 .lab-sample { display:inline-flex; align-items:center; gap:.45rem; }

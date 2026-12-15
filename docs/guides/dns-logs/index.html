@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Do DNS Logs Show Browsing History? | Icarus Sky</title>
+    <meta name="description" content="Read a sample AdGuard Home query log. See why one app can request several names, why a device might be missing and how to test its DNS settings.">
+    <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/guides/dns-logs/">
+    <meta name="robots" content="max-image-preview:large">
+    <meta property="og:site_name" content="Icarus Sky">
+    <meta property="og:title" content="Do DNS Logs Show Browsing History? | Icarus Sky">
+    <meta property="og:description" content="Read a sample AdGuard Home query log. See why one app can request several names, why a device might be missing and how to test its DNS settings.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://jasonlugo85.github.io/icarus-sky/guides/dns-logs/">
+    <meta property="og:image" content="https://jasonlugo85.github.io/icarus-sky/assets/icarus-living-room-1140.jpg">
+    <meta property="og:image:alt" content="A TV and streaming box in a living room.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Icarus Sky",
+      "item": "https://jasonlugo85.github.io/icarus-sky/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Understanding DNS logs",
+      "item": "https://jasonlugo85.github.io/icarus-sky/guides/dns-logs/"
+    }
+  ]
+}</script>
+    <meta name="theme-color" content="#142823">
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="preload" href="../../fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../guides.css">
+</head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="masthead">
+        <div class="frame masthead-inner">
+            <a class="wordmark" href="../../">
+                <img class="wordmark-plane" src="../../assets/paper-plane-wordmark.png" width="96" height="32" alt="">
+                <span>Icarus Sky</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="../../demo/">Try demo</a>
+                <a href="../../coverage/">Coverage</a>
+                <a class="nav-download" href="../../#download">Download</a>
+            </nav>
+        </div>
+    </header>
+    <main class="guide-page frame" id="main-content" tabindex="-1">
+        <header class="guide-intro">
+            <div class="guide-intro-copy">
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Icarus Sky</a><span aria-hidden="true">/</span><span aria-current="page">Understanding DNS logs</span></nav>
+                <h1>Can DNS logs show which websites someone visited?</h1>
+                <p>A DNS log can show that a device asked for a domain name. That request alone can’t tell you who used the device, which page opened or whether anyone visited the site.</p>
+                <div class="guide-actions"><a class="button" href="#example">Read a sample DNS log</a></div>
+            </div>
+            <figure class="guide-intro-art">
+                <img src="../../assets/icarus-living-room-640.jpg" srcset="../../assets/icarus-living-room-640.jpg 640w, ../../assets/icarus-living-room-1140.jpg 1140w" sizes="(max-width: 52rem) 90vw, 29rem" width="1140" height="760" alt="A television and streaming box in a living room." fetchpriority="high" decoding="async">
+            </figure>
+        </header>
+        <div class="guide-layout">
+            <nav class="guide-nav" aria-label="On this page">
+                <p>On this page</p>
+                <a href="#example">Read a sample log</a>
+                <a href="#meaning">Interpret a request</a>
+                <a href="#missing">Find missing requests</a>
+                <a href="#compare">Check a router change</a>
+            </nav>
+            <article class="guide-content" aria-label="Can DNS logs show which websites someone visited?">
+
+                <section id="example">
+                    <h2>One app can ask for several names</h2>
+                    <p>DNS helps a device find the network address for a name. Imagine opening a streaming app on a Fire TV Stick. It might ask one service for a list of movies and a second for the cover images. Those two requests can appear within a second.</p>
+                    <figure class="log-sample">
+                        <figcaption>Sample query log · Fictional Fire TV Stick</figcaption>
+                        <dl><div><dt>10:15:01</dt><dd>catalog.stream.example</dd></div>
+                        <div><dt>10:15:02</dt><dd>images.stream.example</dd></div></dl>
+                    </figure>
+                    <p>The two names fit the story, but neither entry identifies a particular movie. An app can also refresh in the background. A browser may <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/dns-prefetch">look up a name before a link is opened</a>.</p>
+                    <div class="guide-actions"><a class="button" href="../../demo/#demo-devices">Add a sample Fire TV Stick</a></div>
+                    <p>In <strong>Home Wi-Fi devices</strong>, choose <strong>Fire TV Stick</strong> and select <strong>Add device</strong>. Open the <strong>Live DNS</strong> tab, pick the stick and choose <strong>Open a streaming app</strong>. Select <strong>Generate sample requests</strong>. Repeat with <strong>Start a movie</strong> and compare the names. The demo uses made-up names and never reads your home traffic.</p>
+                </section>
+                <section id="meaning">
+                    <h2>How to read an AdGuard Home entry</h2>
+                    <p>AdGuard Home is an optional service that answers DNS requests. Icarus Sky can show entries that reach its query log when you connect it. Use it on networks and devices you manage, with the people in your home informed.</p>
+                    <dl>
+                        <dt>Time</dt><dd>When the service received the lookup. Watching a video for an hour doesn’t necessarily create an hour of lookups.</dd>
+                        <dt>Client</dt><dd>The device or forwarder that sent the request. If the router forwards everything under its own address, a log entry alone can’t identify the phone behind it.</dd>
+                        <dt>Domain</dt><dd>A name such as <code>www.news.example</code>. The DNS request doesn’t include the page path, typed message or search terms from a web address.</dd>
+                        <dt>Result</dt><dd>A blocked lookup means a rule applied to that request. An allowed lookup can still be followed by a failed connection.</dd>
+                    </dl>
+                    <p><a href="../../demo/#activity-lab">Try the tablet in Activity Lab</a>. Choose <strong>iPad</strong> under Sample device, then select <strong>Repeat experiment</strong> to compare the two weather refreshes. A different count can reflect a cached answer even when the person did the same thing.</p>
+                    <p>Unsure which device sent a request? <a href="../unknown-device/">Match a Wi-Fi device to your router’s list</a>.</p>
+                </section>
+                <section id="missing">
+                    <h2>Why is a device missing from the log?</h2>
+                    <p>A device can reuse a saved answer or use a different DNS service. For instance, <a href="https://support.google.com/chrome/answer/10468685?hl=en">Chrome can use a custom secure DNS provider</a>. A blank log cannot establish that the device was idle.</p>
+                    <ol>
+                        <li>Check the Wi-Fi network, time window and filters. Confirm that <a href="https://adguard-dns.io/kb/adguard-home/faq/">AdGuard Home’s query log</a> is recording the test.</li>
+                        <li>Run a fresh lookup that names AdGuard Home as the server. A match shows that the device could reach it.</li>
+                        <li>Run a different lookup using the device’s default settings. A match shows that this request reached AdGuard Home through the usual route. Other apps may behave differently.</li>
+                    </ol>
+                    <div class="guide-actions"><a class="utility-link" href="../android/">Check DNS on Android</a><a class="utility-link" href="../windows/#second-computer">Test a Windows or Linux computer</a></div>
+                </section>
+                <section id="compare">
+                    <h2>Did changing your router affect DNS?</h2>
+                    <p>Suppose both tests matched yesterday. After replacing the router, only the direct test matches. The device can still reach AdGuard Home, but you haven’t confirmed where its usual request went. Check which DNS server the new router gives out, then repeat the default test.</p>
+                    <p>Free Icarus Sky can save an individual test result. Icarus Pro compares two saved results and helps you explain what changed without sharing the household’s raw query log.</p>
+                    <div class="guide-actions"><a class="button" href="../../demo/#pro-change-example">Try the Pro comparison</a><a class="utility-link" href="../../#pro">Compare Free and Pro</a></div>
+                </section>
+                <p class="guide-credit">C4 Industries 26 LLC · Updated <time datetime="2026-12-13">December 13, 2026</time></p>
+            </article>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="frame footer-inner">
+            <a class="wordmark" href="../../">Icarus Sky</a>
+            <div class="footer-links"><a href="https://jasonlugo85.github.io/c4-industries-public/">C4 Industries studio</a>
+                <a href="https://github.com/jasonlugo85/icarus-sky">GitHub repository</a>
+                <a href="https://github.com/jasonlugo85/icarus-sky/issues/new">Report a bug</a>
+            </div>
+            <nav class="footer-links footer-social" aria-label="C4 Industries social media">
+                <span class="footer-social-label" aria-hidden="true">Follow C4 Industries</span>
+                <a href="https://www.instagram.com/c4industries26/" title="Instagram"><img src="../../assets/social-instagram.svg" width="22" height="22" alt="Instagram"></a>
+                <a href="https://www.facebook.com/profile.php?id=61595058843138" title="Facebook"><img src="../../assets/social-facebook.svg" width="22" height="22" alt="Facebook"></a>
+                <a href="https://www.pinterest.com/c4industriesstudio/" title="Pinterest"><img src="../../assets/social-pinterest.svg" width="22" height="22" alt="Pinterest"></a>
+                <a href="https://x.com/JasonLu38859247" title="C4 Industries on X" rel="noopener noreferrer"><img src="../../assets/social-x.svg" width="22" height="22" alt="X"></a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

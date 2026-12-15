@@ -1,3 +1,4 @@
+@import url("type.css");
 :root {
     color-scheme: light;
     --paper: #f8f5ee;
@@ -11,8 +12,8 @@
     --mist: #d3e2df;
     --amber: #f6cd93;
     --gutter: clamp(1.125rem, 5vw, 4.75rem);
-    --display: Georgia, "Times New Roman", serif;
-    --body: "Segoe UI", system-ui, sans-serif;
+    --display: "Newsreader", Georgia, "Times New Roman", serif;
+    --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
     --mono: Consolas, "Courier New", monospace;
 }
 
@@ -785,3 +786,9 @@ nav .nav-download {
 @media (max-width: 540px) {
     .footer-social { width: 100%; }
 }
+
+.crumbs {display:flex;align-items:center;gap:.25rem .75rem;font:600 .92rem/1.45 var(--body);color:var(--teal)}
+.crumbs a {min-height:2.6rem;text-decoration:underline}
+.crumbs [aria-hidden] {opacity:.65}
+.coverage-hero .crumbs {color:var(--amber)}
+@media(max-width:42rem){#main-content,main [id]{scroll-margin-top:7.85rem}}

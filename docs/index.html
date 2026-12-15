@@ -1,459 +1,246 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="google-site-verification" content="A5kGTjkSfawsHRABWM7r7Bt_nFyuILifRDCjHEVObic">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Icarus Sky | Home Wi-Fi Monitoring for Windows 11</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Icarus Sky | Free Home Wi-Fi Monitor for Windows 11</title>
     <meta name="description" content="Spot a new device on your Wi-Fi? Icarus Sky helps you check what changed and see which apps on your Windows 11 PC stay connected. Try the free demo.">
     <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/">
-    <meta property="og:type" content="website">
+    <meta name="robots" content="max-image-preview:large">
     <meta property="og:site_name" content="Icarus Sky">
     <meta property="og:title" content="Icarus Sky, protect my Wi-Fi. | C4 Industries">
     <meta property="og:description" content="Spot a new device on your Wi-Fi? Icarus Sky helps you check what changed and see which apps on your Windows 11 PC stay connected. Try the free demo.">
+    <meta property="og:type" content="website">
     <meta property="og:url" content="https://jasonlugo85.github.io/icarus-sky/">
     <meta property="og:image" content="https://jasonlugo85.github.io/icarus-sky/assets/dashboard-preview10.jpg">
-    <meta property="og:image:width" content="1360">
-    <meta property="og:image:height" content="900">
-    <meta property="og:image:alt" content="Icarus Sky Preview 10 for Windows showing the Home network dashboard with fictional Demo data.">
+    <meta property="og:image:alt" content="Icarus Sky dashboard with fictional Wi-Fi devices and network changes.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#142823">
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="home-editorial.css">
-    <style>
-        .editorial-hero h1 { font-size: clamp(2.65rem, 5.62vw, 6.15rem); }
-        @media (max-width: 51rem) { .editorial-hero h1 { font-size: clamp(2.15rem, 9.85vw, 5.1rem); } }
-    </style>
-    <script src="flight-art.js" defer></script>
-    <script src="explore.js" defer></script>
+    <meta name="twitter:site" content="@JasonLu38859247">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jasonlugo85.github.io/icarus-sky/#site",
+      "name": "Icarus Sky",
+      "url": "https://jasonlugo85.github.io/icarus-sky/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://jasonlugo85.github.io/icarus-sky/#publisher"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://jasonlugo85.github.io/icarus-sky/#publisher",
+      "name": "C4 Industries",
+      "legalName": "C4 Industries 26 LLC",
+      "url": "https://jasonlugo85.github.io/icarus-sky/",
+      "sameAs": [
+        "https://jasonlugo85.github.io/c4-industries-public/",
+        "https://www.instagram.com/c4industries26/",
+        "https://www.facebook.com/profile.php?id=61595058843138",
+        "https://www.pinterest.com/c4industriesstudio/",
+        "https://x.com/JasonLu38859247"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jasonlugo85.github.io/icarus-sky/#icarus-sky",
+      "name": "Icarus Sky",
+      "url": "https://jasonlugo85.github.io/icarus-sky/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 11 x64",
+      "softwareVersion": "0.1.0 Preview 11",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@id": "https://jasonlugo85.github.io/icarus-sky/#publisher"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://jasonlugo85.github.io/icarus-sky/#download"
+      },
+      "description": "Icarus Sky flags new devices that a Windows 11 PC can see. Activity Lab compares the PC’s Wi-Fi traffic and app connections before, during, and after a task.",
+      "softwareHelp": "https://jasonlugo85.github.io/icarus-sky/guides/windows/",
+      "downloadUrl": "https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip"
+    }
+  ]
+}</script>
+  <meta name="theme-color" content="#073b36">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preload" as="font" href="fonts/newsreader-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/newsreader-latin-wght-italic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/coast.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="landing.css">
+  <style>
+    .horizon h1 { font-size:clamp(3.3rem,5.95vw,6.6rem) }
+    @media(max-width:56rem) { .horizon h1 { font-size:clamp(3rem,6.8vw,4.15rem) } }
+    @media(max-width:44rem) { .horizon h1 { font-size:clamp(2.2rem,10.1vw,5.1rem) } }
+  </style>
+  <script src="landing.js" defer></script>
+  <script src="flight-art.js" defer></script>
 </head>
 <body>
-    <a class="skip" href="#main-content">Skip to content</a>
-    <header class="masthead editorial-masthead">
-        <div class="frame masthead-inner">
-            <a class="wordmark" href="./">
-                <img class="wordmark-plane" src="assets/paper-plane-wordmark.png" width="96" height="32" alt="">
-                <span>Icarus Sky</span>
-            </a>
-            <nav aria-label="Main navigation">
-                <a href="demo/">Demo</a>
-                <a href="#product">Product tour</a>
-                <a href="coverage/">Coverage</a>
-                <a class="nav-download" href="#download">Download</a>
-            </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="frame bar">
+      <a class="brand" href="./"><img src="assets/paper-plane-wordmark.png" alt="" width="96" height="32">Icarus Sky</a>
+      <nav id="primary" aria-label="Main navigation">
+        <a href="#product">Product tour</a>
+        <a href="demo/">Demo</a>
+        <a href="#pro">Icarus Pro</a>
+        <a href="#support">Guides &amp; help</a>
+      </nav>
+      <a href="#download" class="get"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3l7-1v7H1zm9-1.3L19 .5V9h-9zM1 11h7v7l-7-1zm9 0h9v8.5l-9-1.2z"/></svg><span class="full">Get Icarus Sky</span><span class="compact">Download</span></a>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="primary" aria-label="Open navigation" hidden><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="horizon" aria-labelledby="headline">
+      <div class="landscape"></div>
+      <div class="flight" aria-hidden="true">
+        <img data-flight-fallback src="assets/paper-plane-wordmark.png" width="288" height="96" alt="">
+        <canvas data-flight-canvas width="960" height="640" hidden></canvas>
+      </div>
+      <div class="frame introduction">
+        <div class="kicker">Free home Wi-Fi monitor for Windows&nbsp;11</div>
+        <h1 id="headline">Icarus Sky,<br> <em>protect my Wi-Fi.</em></h1>
+        <p>Icarus Sky flags new devices your PC can see. That unfamiliar name could be your family’s TV. <a href="guides/unknown-device/" style="color:inherit;text-underline-offset:.18em">Check for a match</a> before you change everyone’s Wi-Fi password.</p>
+        <div class="cta">
+          <a class="btn sun" href="demo/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 2.8q0-1.5 1.4-.7l12 7q1.4.9 0 1.8l-12 7q-1.4.8-1.4-.7z" fill="currentColor"/></svg>Try the free demo</a>
+          <a class="inline" href="#pro">Explore <span class="full">Icarus </span>Pro</a>
         </div>
-    </header>
+        <p class="subnote"><a href="demo/#activity-lab">Try Activity Lab</a> · Sample data · No download</p>
+      </div>
+    </section>
 
-    <main id="main-content" tabindex="-1">
-        <section class="hero editorial-hero" aria-labelledby="product-title">
-            <div class="frame hero-inner">
-                <div class="hero-copy">
-                    <p class="eyebrow">Free home Wi-Fi monitor for Windows 11</p>
-                    <h1 id="product-title">Icarus Sky,<br> <em>protect my Wi-Fi.</em></h1>
-                    <p class="hero-description">Icarus Sky flags new devices your PC can see. That unfamiliar name could be your family’s TV. Check for a match before you change everyone’s Wi-Fi password.</p>
-                    <div class="actions">
-                        <a class="button button-warm" href="demo/">Try the free demo</a>
-                        <a class="utility-link hero-tour" href="#download">Download for Windows</a>
-                    </div>
-                    <p class="hero-platform">Sample data · No installation needed</p>
-                </div>
-                <figure class="flight-art">
-                    <div class="flight-board" aria-hidden="true">
-                        <img data-flight-fallback src="assets/paper-flight-hero.webp" width="960" height="640" alt="">
-                        <canvas data-flight-canvas width="960" height="640" hidden></canvas>
-                    </div>
-                </figure>
-            </div>
-        </section>
-
-        <section class="getting-started editorial-intro frame" aria-labelledby="principles-heading">
-            <div class="section-heading">
-                <h2 id="principles-heading">Why should I have Icarus Sky?</h2>
-                <p>You can check what changed on your Wi-Fi and see which apps on your PC stay connected after you close a video.</p>
-                <p>Your child’s friend came over with a tablet. Now there’s a device you don’t recognize. Here’s how to check whether it’s the tablet.</p>
-                <p><a href="families/">Explore the illustrated family tour</a></p>
-            </div>
-            <ol class="steps" aria-label="Get started with Icarus Sky">
-                <li><h3><a href="demo/#demo-devices">Try the device demo</a></h3><p>Add a tablet to a sample home network. The demo runs in your browser and leaves your own Wi-Fi alone.</p></li>
-                <li><h3>Check for a match</h3><p>Ask your guest to open the tablet’s Wi-Fi settings. Compare its address for your network with the one in your router app.</p></li>
-                <li><h3>Decide what to do</h3><p>If the addresses match, you’ve found the tablet. Use the <a href="#download">free Windows app</a> to spot the next change your PC can see.</p></li>
-            </ol>
-        </section>
-
-        <section class="product-difference editorial-reasons frame" aria-labelledby="why-icarus-sky">
-            <div class="section-heading">
-                <h2 id="why-icarus-sky">Why use it with<br class="editorial-break"> my router app?</h2>
-                <p>Your router app is a good place to see which devices are connected. Icarus Sky helps you take a closer look at your PC. After you close a video, for example, you can see which apps still have connections open and whether your PC’s Wi-Fi traffic drops. <a href="demo/#activity-lab">Try Activity Lab with sample data</a>.</p>
-            </div>
-            <div class="editorial-use-cases">
-                <article>
-                    <figure class="editorial-plate">
-                        <img src="assets/icarus-living-room-640.jpg"
-                             srcset="assets/icarus-living-room-640.jpg 640w, assets/icarus-living-room-1140.jpg 1140w"
-                             sizes="(max-width: 42rem) calc(100vw - 2.25rem), 40rem"
-                             width="1140" height="760" alt="" loading="lazy" decoding="async">
-                    </figure>
-                    <h3>Why does my phone look new?</h3>
-                    <p>Your phone can use a private Wi-Fi address that changes over time. That can make the same phone look like a new device. Check the address in your phone’s Wi-Fi settings before you block it. <a href="https://support.apple.com/en-us/102509">How private Wi-Fi addresses work</a></p>
-                </article>
-                <article>
-                    <figure class="editorial-plate">
-                        <img src="assets/icarus-router-wifi-640.jpg"
-                             srcset="assets/icarus-router-wifi-640.jpg 640w, assets/icarus-router-wifi-1140.jpg 1140w"
-                             sizes="(max-width: 42rem) calc(100vw - 2.25rem), 40rem"
-                             width="1140" height="760" alt="An untethered tablet beside a home Wi-Fi router, a paper plane, and an open notebook." loading="lazy" decoding="async">
-                    </figure>
-                    <h3>Did my new router change anything?</h3>
-                    <p>If your tablet’s requests disappear from AdGuard Home after a router change, Icarus Sky can help you check where the tablet looks up website addresses. <a href="https://support.google.com/chrome/answer/10468685">How Chrome handles secure DNS</a></p>
-                </article>
-            </div>
-            <div class="editorial-monitoring-scope">
-                <p><strong>What you can see.</strong> Icarus Sky shows the devices your Windows PC can observe. Live DNS shows domain names from lookups sent to AdGuard Home. Apps may make those requests for updates or other background activity, so a name in the log gives you a clue about network activity. Your browser keeps its own page history.</p>
-                <a class="utility-link" href="demo/#guided-lab">Investigate a router change in the demo <span aria-hidden="true">↗</span></a>
-            </div>
-        </section>
-
-        <section class="explorer editorial-showcase frame" id="product" aria-labelledby="explore-heading" data-feature-showcase>
-            <div class="section-heading">
-                <h2 id="explore-heading">What can I do with Icarus Sky?</h2>
-                <div>
-                    <p>See how the Windows app helps with everyday home Wi-Fi questions. The examples below use fictional data.</p>
-                    <a class="utility-link" href="demo/">Try the demo in your browser <span aria-hidden="true">↗</span></a>
-                </div>
-            </div>
-            <noscript><p class="static-note">All five feature previews are shown below.</p></noscript>
-
-            <div class="feature-tabs" data-feature-tabs role="tablist" aria-label="Explore Icarus Sky features" aria-describedby="sample-scope" hidden>
-                <button type="button" role="tab" id="tab-dashboard" aria-selected="true" aria-controls="panel-dashboard">Dashboard</button>
-                <button type="button" role="tab" id="tab-devices" aria-selected="false" aria-controls="panel-devices" tabindex="-1">Observed Devices</button>
-                <button type="button" role="tab" id="tab-dns" aria-selected="false" aria-controls="panel-dns" tabindex="-1">Live DNS</button>
-                <button type="button" role="tab" id="tab-docker" aria-selected="false" aria-controls="panel-docker" tabindex="-1">Docker Checks</button>
-                <button type="button" role="tab" id="tab-lab" aria-selected="false" aria-controls="panel-lab" tabindex="-1">Learning Lab</button>
-            </div>
-            <p class="sample-label" id="sample-scope">Windows app tour · Fictional data</p>
-
-            <section class="feature-panel" data-feature-panel id="panel-dashboard">
-                <figure class="feature-figure">
-                    <a class="image-link" href="assets/dashboard-preview10.jpg" aria-label="Open the full-size Dashboard screenshot">
-                        <img src="assets/dashboard-preview10.jpg" width="1360" height="900" decoding="async" alt="The Icarus Sky Windows dashboard with paper-plane artwork, Wi-Fi status, a TCP peer chart, and two fictional findings in Demo mode.">
-                        <span class="screenshot-caption">Windows Demo · Preview 10 <span aria-hidden="true">Full size ↗</span></span>
-                    </a>
-                </figure>
-                <div class="feature-copy">
-                    <h3>See what changed on your Wi-Fi</h3>
-                    <p>See the Wi-Fi network your PC is connected to and check whether details such as the router address have changed since you saved them.</p>
-                    <details class="sample-module sample-finding">
-                        <summary>Open a sample finding</summary>
-                        <div class="finding-body">
-                            <strong>Router address changed</strong>
-                            <p>If you replaced your router, confirm the new address before saving it in Icarus Sky for future comparisons.</p>
-                        </div>
-                    </details>
-                    <a class="utility-link" href="#start">Try the desktop Demo <span aria-hidden="true">↗</span></a>
-                </div>
-            </section>
-
-            <section class="feature-panel" data-feature-panel id="panel-devices">
-                <figure class="feature-figure">
-                    <a class="image-link" href="assets/observed-devices.jpg" aria-label="Open the full-size Observed Devices screenshot">
-                        <img src="assets/observed-devices.jpg" width="1142" height="792" loading="lazy" decoding="async" alt="The Observed Devices drawer listing Windows neighbor-cache entries in the desktop Demo.">
-                        <span class="screenshot-caption">Observed Devices · desktop Demo <span aria-hidden="true">Full size ↗</span></span>
-                    </a>
-                </figure>
-                <div class="feature-copy">
-                    <h3>Check the device list</h3>
-                    <p>Look for a phone, tablet, or speaker in the list. If you don’t recognize an entry, compare its address with your router’s device list.</p>
-                    <div class="sample-module" data-sample-interaction hidden>
-                        <label for="sample-device">Choose a sample device</label>
-                        <select id="sample-device" data-sample-device>
-                            <option value="laptop">Studio laptop</option>
-                            <option value="tablet">Hallway tablet</option>
-                            <option value="speaker">Kitchen speaker</option>
-                        </select>
-                        <div class="sample-device-result" aria-live="polite">
-                            <strong data-device-name>Studio laptop</strong>
-                            <code data-device-address>192.0.2.31</code>
-                            <span data-device-note>Sample device observed on the Wi-Fi adapter.</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="feature-panel" data-feature-panel id="panel-dns">
-                <figure class="feature-figure">
-                    <a class="image-link" href="assets/live-dns.jpg" aria-label="Open the full-size Live DNS screenshot">
-                        <img src="assets/live-dns.jpg" width="1142" height="792" loading="lazy" decoding="async" alt="The desktop Live DNS view with a client filter and fictional domain activity.">
-                        <span class="screenshot-caption">Live DNS · desktop Demo <span aria-hidden="true">Full size ↗</span></span>
-                    </a>
-                </figure>
-                <div class="feature-copy">
-                    <h3>See website and app address requests</h3>
-                    <p>Devices use DNS to look up addresses for names like <code>weather.example</code>. AdGuard Home is an optional tool that runs on your Windows PC. Icarus Sky shows the names in requests that reach AdGuard Home.</p>
-                    <div class="sample-module dns-module">
-                        <div class="dns-controls" data-dns-interaction hidden>
-                            <label for="sample-dns">Show requests from a sample device</label>
-                            <select id="sample-dns" data-dns-filter>
-                                <option value="all">All sample devices</option>
-                                <option value="laptop">Studio laptop</option>
-                                <option value="tablet">Hallway tablet</option>
-                                <option value="speaker">Kitchen speaker</option>
-                            </select>
-                            <p class="sample-status" data-dns-count role="status">4 sample lookups</p>
-                        </div>
-                        <table>
-                            <caption class="sr-only">Fictional DNS lookups</caption>
-                            <thead><tr><th scope="col">Device</th><th scope="col">Domain</th></tr></thead>
-                            <tbody>
-                                <tr data-dns-client="laptop"><td>Studio laptop</td><td>updates.example</td></tr>
-                                <tr data-dns-client="tablet"><td>Hallway tablet</td><td>weather.example</td></tr>
-                                <tr data-dns-client="speaker"><td>Kitchen speaker</td><td>audio.example</td></tr>
-                                <tr data-dns-client="laptop"><td>Studio laptop</td><td>docs.example</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p>For example, a tablet may ask for <code>weather.example</code> while updating the weather. <a href="https://adguard-dns.io/kb/adguard-home/overview/">Learn about AdGuard Home</a>.</p>
-                    <a class="utility-link" href="guides/windows/#second-computer">Test Live DNS on Windows or Linux <span aria-hidden="true">↗</span></a>
-                </div>
-            </section>
-
-            <section class="feature-panel" data-feature-panel id="panel-docker">
-                <figure class="feature-figure">
-                    <a class="image-link" href="assets/docker-checks.jpg" aria-label="Open the full-size Docker Controls screenshot">
-                        <img src="assets/docker-checks.jpg" width="1142" height="792" loading="lazy" decoding="async" alt="The Dedicated Docker engine and isolation check controls in the desktop Demo’s Containment view.">
-                        <span class="screenshot-caption">Docker isolation controls · desktop Demo <span aria-hidden="true">Full size ↗</span></span>
-                    </a>
-                </figure>
-                <div class="feature-copy">
-                    <h3>Check a container’s network and file access</h3>
-                    <p>Docker runs software in an isolated space called a container. Add Docker if you want to run Icarus Sky’s optional container tools. Everyday Wi-Fi monitoring works on its own.</p>
-                    <p>The isolation check reads the network and file settings of a container Icarus Sky manages. It also runs a test to check whether the isolated container can reach a network outside itself. <a href="https://docs.docker.com/learn/content/what-is-a-container/">Learn how Docker containers work</a>.</p>
-                </div>
-            </section>
-
-            <section class="feature-panel" data-feature-panel id="panel-lab">
-                <figure class="feature-figure">
-                    <a class="image-link" href="assets/learning-lab.jpg" aria-label="Open the full-size Learning Lab screenshot">
-                        <img src="assets/learning-lab.jpg" width="1142" height="792" loading="lazy" decoding="async" alt="The Learning Lab’s sample exercise checks with the export report control visible.">
-                        <span class="screenshot-caption">Learning Lab · desktop Demo <span aria-hidden="true">Full size ↗</span></span>
-                    </a>
-                </figure>
-                <div class="feature-copy">
-                    <h3>Practice in the Learning Lab</h3>
-                    <p>Try security exercises with made-up data. You can review a sample setting, record your answer, and save your results as a PDF from the Windows app.</p>
-                    <a class="utility-link" href="#start">Open the desktop Demo to try an exercise <span aria-hidden="true">↗</span></a>
-                </div>
-            </section>
-        </section>
-
-        <section class="verification frame" id="tools-explained" aria-labelledby="tools-explained-heading">
-            <div class="verification-copy">
-                <h2 id="tools-explained-heading">AdGuard Home and Docker</h2>
-                <p>Open the Windows app to see devices and changes to your Wi-Fi. Add either tool below only if you want the extra features it provides.</p>
-                <figure class="editorial-plate">
-                    <img src="assets/icarus-tools-study-640.jpg"
-                         srcset="assets/icarus-tools-study-640.jpg 640w, assets/icarus-tools-study-1140.jpg 1140w"
-                         sizes="(max-width: 48rem) calc(100vw - 2.25rem), 39rem"
-                         width="1140" height="760" alt="" loading="lazy" decoding="async">
-                </figure>
-            </div>
-            <div class="verification-steps">
-                <article class="sample-module">
-                    <h3>What is AdGuard Home?</h3>
-                    <p>Apps use DNS to look up the names of sites and services they need to reach. AdGuard Home runs on a computer you control. It can record those requests and filter ad and tracking domains based on its settings.</p>
-                    <p>Icarus Sky’s Live DNS view shows requests sent to AdGuard Home. For example, a weather app might look up <code>weather.example</code> in the background.</p>
-                    <p><a href="https://adguard-dns.io/kb/adguard-home/overview/">AdGuard Home’s official overview</a> · <a href="https://adguard-dns.io/kb/adguard-home/faq/">AdGuard Home FAQ</a></p>
-                </article>
-                <article class="sample-module">
-                    <h3>What is Docker?</h3>
-                    <p>Docker runs software in containers. A container gives a program a separate place to run with the files it needs. Its settings control which files and network connections the program can use.</p>
-                    <p>Icarus Sky can read the network and file settings of a container it manages. It can also test whether its isolated test container can reach a network outside itself.</p>
-                    <p><a href="https://docs.docker.com/learn/content/what-is-a-container/">Docker’s introduction to containers</a> · <a href="https://docs.docker.com/engine/network/drivers/none/">Docker’s network isolation guide</a></p>
-                </article>
-            </div>
-        </section>
-
-        <section class="release" id="download" aria-labelledby="download-heading">
-            <div class="frame release-inner">
-                <div class="release-copy">
-                    <p class="eyebrow">Free Setup Preview 11 · Windows 11 x64</p>
-                    <h2 id="download-heading">Download Icarus Sky for Windows</h2>
-                    <p class="release-description">Download one setup ZIP to install Icarus Sky. Open Monitor to check home Wi-Fi with any internet provider, or use Learn to practice DNS recovery with sample data.</p>
-                    <div class="actions">
-                        <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip">Download free Windows setup <span aria-hidden="true">↓</span></a>
-                    </div>
-                    <p class="release-artifact">22.7 MB <a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">Release notes <span aria-hidden="true">↗</span></a></p>
-                </div>
-                <div class="requirements">
-                    <h3>Windows requirements</h3>
-                    <ul>
-                        <li>Windows 11 x64</li>
-                        <li>Setup includes the Python components the app needs.</li>
-                        <li>Live monitoring uses Windows PowerShell 5.1, included with Windows 11.</li>
-                        <li>Microsoft’s WebView2 Runtime displays the dashboard inside the app. You can keep Google Chrome as your default browser. If the runtime is unavailable, the app can use its built-in Windows dashboard.</li>
-                    </ul>
-                    <p><a class="utility-link" href="guides/windows/">Full Windows setup guide <span aria-hidden="true">↗</span></a></p>
-                    <p><a class="utility-link" href="#pro">Explore Icarus Pro <span aria-hidden="true">↓</span></a></p>
-                </div>
-            </div>
-        </section>
-
-        <section class="getting-started frame" id="start" aria-labelledby="start-heading">
-            <div class="section-heading">
-                <h2 id="start-heading">Try Demo mode on Windows</h2>
-                <p>After downloading the Windows app, use Demo mode to explore its dashboard and Learning Lab with fictional data.</p>
-            </div>
-            <ol class="steps">
-                <li><h3>Extract the ZIP</h3><p>In File Explorer, right-click the downloaded ZIP and select <strong>Extract All</strong>. Open the folder Windows creates.</p></li>
-                <li><h3>Run setup</h3><p>Open <strong>Install Icarus Sky.exe</strong>, choose a setup language, and follow the prompts. Setup takes care of the app files.</p></li>
-                <li><h3>Open Demo</h3><p>On the final screen, choose to open Demo. Select <strong>Learn → DNS recovery</strong> to follow six steps from first lookup to verified recovery.</p></li>
-            </ol>
-            <div class="actions">
-                <a class="utility-link" href="guides/windows/#test-feedback">Share Windows test results <span aria-hidden="true">↗</span></a>
-            </div>
-        </section>
-
-        <section class="verification frame" id="verify" aria-labelledby="verify-heading">
-            <div class="verification-copy">
-                <h2 id="verify-heading">Optional download check</h2>
-                <p>Compare the free Preview 11 ZIP’s checksum with the value below and the linked checksum file. A checksum is a code calculated from the contents of a file. The Windows installer is unsigned.</p>
-                <div class="actions">
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum file</a>
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">Preview 11 release notes</a>
-                </div>
-            </div>
-            <div class="verification-steps">
-                <p>Open the folder containing the ZIP in File Explorer. Open PowerShell in that folder and paste this command. The <a href="guides/windows/">Windows setup guide</a> shows each click.</p>
-                <pre><code>(Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash</code></pre>
-                <p>Extract the ZIP when the result matches the checksum file and this <strong>Windows ZIP SHA-256</strong> value. Letter case can differ.</p>
-                <pre><code>046067854e2a73751665b72fbc47f930c22e19e284b3babc042366bda33fb130</code></pre>
-                <p><a href="guides/windows/#activity-lab">Start your first Activity Lab comparison</a>.</p>
-                <p><a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Windows-Preview-11-Guide.txt">Setup corrections</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/WebView2-LICENSE.txt">WebView2 license</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/WebView2-NOTICE.txt">Third-party notices</a></p>
-            </div>
-        </section>
-
-        <section class="setup-paths frame" aria-labelledby="setup-heading">
-            <div class="section-heading">
-                <h2 id="setup-heading">Set up live monitoring</h2>
-                <p>Start with the Windows guide. If you turn on Live DNS, the app can show address requests from devices that send them to AdGuard Home.</p>
-            </div>
-            <div class="setup-index">
-                <article>
-                    <p class="setup-label">Windows 11</p>
-                    <h3><a href="guides/windows/">Windows setup guide <span aria-hidden="true">↗</span></a></h3>
-                    <p>Check what you need, open the app, and select the home Wi-Fi you manage. <a href="guides/windows/#second-computer">Test Live DNS from a second Windows or Linux computer</a>.</p>
-                </article>
-                <article>
-                    <p class="setup-label">Android &amp; home Wi-Fi</p>
-                    <h3><a href="guides/android/">Android Live DNS guide <span aria-hidden="true">↗</span></a></h3>
-                    <p>Check whether your Android phone can reach AdGuard Home and uses it for its usual lookups. <a href="guides/android/#xfinity-test">See the Preview 4 Xfinity test result</a>.</p>
-                </article>
-                <article>
-                    <p class="setup-label">Interactive checker</p>
-                    <h3><a href="coverage/">What can I monitor? <span aria-hidden="true">↗</span></a></h3>
-                    <p>Compare what Windows, Live DNS, and Docker can show for the setup you select.</p>
-                    <p>In Icarus Pro, use <strong>Coverage receipt</strong> to keep a record of which DNS test passed and when. <a href="coverage/#receipt">See a sample result <span aria-hidden="true">↗</span></a></p>
-                </article>
-            </div>
-        </section>
-
-        <section class="verification frame" id="questions" aria-labelledby="questions-heading">
-            <div class="verification-copy">
-                <h2 id="questions-heading">Common setup questions</h2>
-                <p>Check what the Windows app can see and which tools you need for your setup.</p>
-            </div>
-            <div class="verification-steps">
-                <details class="sample-module sample-finding">
-                    <summary>Will I see every device on my Wi-Fi?</summary>
-                    <p>Icarus Sky lists the devices your Windows computer can see. Devices that are asleep or connected to a separate guest network may be missing. Your router’s device list can help you check what’s connected.</p>
-                </details>
-                <details class="sample-module sample-finding">
-                    <summary>Can’t I just ask AI?</summary>
-                    <p>An AI assistant can help explain a device name. Icarus Sky shows you what your own PC has spotted. You can compare the Wi-Fi address in your TV’s settings with the one in your router app to see if they match. The Windows monitor works without a cloud account. <a href="https://consumer.ftc.gov/articles/securing-your-internet-connected-devices-home">Read the FTC’s guide to connected devices</a>.</p>
-                </details>
-                <details class="sample-module sample-finding">
-                    <summary>Does Live DNS show browsing history?</summary>
-                    <p>No. Live DNS shows domain names, and your browser keeps its own history of the pages you open. Background apps can also make domain requests, and some apps or VPNs use a different DNS service. Icarus Sky shows only the requests that reach your AdGuard Home server.</p>
-                </details>
-                <details class="sample-module sample-finding">
-                    <summary>How do I try AdGuard Home?</summary>
-                    <p>In the Windows app, start with <strong>Try on this PC</strong>. It sends a local test lookup and leaves your DNS settings in place. If you want to add a home device, start with one you own. Setup varies by device and router, and lookup speed depends on your connection and configuration. <a href="guides/windows/#optional">See the Windows setup steps</a>.</p>
-                </details>
-                <details class="sample-module sample-finding">
-                    <summary>Do I need Docker for everyday Wi-Fi monitoring?</summary>
-                    <p>Docker is optional. Icarus Sky checks a container it manages. Windows Firewall controls connections to this PC, and your router controls connections that pass through it.</p>
-                </details>
-            </div>
-        </section>
-
-        <section class="verification editorial-try frame" aria-labelledby="try-before-install">
-            <div class="verification-copy">
-                <h2 id="try-before-install">Try it before you install</h2>
-                <p>Both the free browser demo and the Windows app open on the Monitor screen. Add a fictional device, generate a DNS request, or inspect a sample packet. Select Respond to investigate a router change, or use Learn to practice recording your findings. The demo runs entirely in your browser.</p>
-                <p><strong>Activity Lab.</strong> You’ve closed the video. Is your laptop still sending or receiving data? Compare a sample laptop’s Wi-Fi traffic before, during, and after playback. The free Windows app also shows which apps stayed connected.</p>
-                <div class="actions">
-                    <a class="utility-link" href="demo/#activity-lab">Try Activity Lab <span aria-hidden="true">↗</span></a>
-                    <a class="utility-link" href="demo/#guided-lab">Start the free walkthrough <span aria-hidden="true">↗</span></a>
-                </div>
-            </div>
-            <figure class="editorial-plate">
-                <img src="assets/icarus-signal-study-640.jpg"
-                     srcset="assets/icarus-signal-study-640.jpg 640w, assets/icarus-signal-study-1140.jpg 1140w"
-                     sizes="(max-width: 43rem) calc(100vw - 2.25rem), 36rem"
-                     width="1140" height="760" alt="" loading="lazy" decoding="async">
-            </figure>
-        </section>
-
-        <section class="verification editorial-pro frame" id="pro" aria-labelledby="pro-heading">
-            <div class="verification-copy">
-                <h2 id="pro-heading">Icarus Pro for Windows</h2>
-                <p>Buy Icarus Pro from C4 Industries for a <strong>one-time payment of $19.99 USD</strong>.</p>
-                <p>Compare device tests and packet captures after a router or DNS change. Share the results with someone helping you troubleshoot.</p>
-                <div class="actions">
-                    <a class="button button-warm" href="https://payhip.com/b/ZkY5D">Buy Icarus Pro on Payhip <span aria-hidden="true">↗</span></a>
-                    <a class="utility-link" href="guides/windows/#pro-setup">Set up Icarus Pro <span aria-hidden="true">↗</span></a>
-                </div>
-                <p>Extract the Payhip ZIP, open <strong>Install Icarus Pro.exe</strong>, and use the activation code from your receipt.</p>
-                <p><strong>Free Icarus Sky</strong> includes Windows monitoring, Demo mode, Learning Lab reports, and device-level Live DNS verification.</p>
-            </div>
-            <div class="verification-steps editorial-pro-features">
-                <p><strong>DNS Receipt Comparison.</strong> Compare two saved results and see when each test was recorded.</p>
-                <p><strong>Investigation Reports.</strong> Share event types and counts from the last 24 hours, 7 days, or 30 days.</p>
-                <aside class="pro-feature-preview" aria-labelledby="pro-change-heading">
-                    <h4 id="pro-change-heading">Did your network change help?</h4>
-                    <p><strong>Review a network change.</strong> Test the same device before and after a change. Check whether its usual requests reached AdGuard Home and see what to test next.</p>
-                    <p><strong>Packet Viewer and Capture Comparison.</strong> Packets are small pieces of data sent across a network. Inspect addresses, protocols, and sizes in a saved capture. Compare two recordings to see which traffic groups and counts changed.</p>
-                    <p>Add packet counts to a shareable report that leaves out addresses and raw DNS history. <a href="demo/#sample-packets">Try the packet example</a>.</p>
-                    <a class="utility-link" href="demo/#pro-change-example">Try a fictional Pro example <span aria-hidden="true">↗</span></a>
-                </aside>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="frame footer-inner">
-            <a class="wordmark" href="./">Icarus Sky</a>
-            <div class="footer-links">
-                <a href="guides/windows/">Windows setup</a>
-                <a href="guides/android/">Android Live DNS</a>
-                <a href="https://github.com/jasonlugo85/icarus-sky">GitHub repository</a>
-                <a href="https://github.com/jasonlugo85/icarus-sky/issues/new">Report a bug</a>
-            </div>
-            <nav class="footer-links footer-social" aria-label="C4 Industries social media">
-                <span class="footer-social-label" aria-hidden="true">Follow C4 Industries</span>
-                <a href="https://www.instagram.com/c4industries26/" title="Instagram"><img src="assets/social-instagram.svg" width="22" height="22" alt="Instagram"></a>
-                <a href="https://www.facebook.com/profile.php?id=61595058843138" title="Facebook"><img src="assets/social-facebook.svg" width="22" height="22" alt="Facebook"></a>
-                <a href="https://www.pinterest.com/c4industriesstudio/" title="Pinterest"><img src="assets/social-pinterest.svg" width="22" height="22" alt="Pinterest"></a>
-                <a href="https://x.com/JasonLu38859247" title="C4 Industries on X" rel="noopener noreferrer"><img src="assets/social-x.svg" width="22" height="22" alt="X"></a>
-            </nav>
+    <section id="product" class="frame tour" aria-labelledby="tour-title">
+      <div class="tour-controls">
+        <div class="kicker">For parents</div>
+        <h2 id="tour-title">Why should I have Icarus Sky?</h2>
+        <p style="margin:0 0 1.2em">You can check what changed on your Wi-Fi and see which apps on your PC stay connected after you close a video. <a href="families/">Explore the illustrated family tour</a>.</p>
+        <div class="tour-options">
+          <details open name="tour" data-image="dashboard-preview10.jpg" data-alt="Preview 10 dashboard with seven sample devices and two network changes to review." data-caption="Windows dashboard · Preview 10 · Sample data">
+            <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="1"/><path d="M9 21h6M12 18v3M6 12h3l2-4 2 6 2-3h3"/></svg>Whose device is that?</summary>
+            <p>Your child’s friend came over with a tablet. Now there’s a device you don’t recognize. Ask your guest to check the tablet’s Wi-Fi address for your network. If it matches the address in your router app, you’ve found the tablet.</p>
+            <div class="tour-links"><a href="demo/#demo-devices">Try it in the demo</a><a href="guides/unknown-device/">Compare Wi-Fi addresses</a></div>
+          </details>
+          <details name="tour" data-image="icarus-router-wifi-1140.jpg" data-alt="A tablet, a Wi-Fi router, and a notebook on a sunlit table." data-caption="Guided exercise · A router change">
+            <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8q10-9 20 0M5.5 12q6.5-6 13 0M9 16q3-3 6 0"/><circle cx="12" cy="20" r="1"/></svg>Did my new router change anything?</summary>
+            <p>Your tablet still works, but its activity has disappeared from Live DNS. In this guided example, check where the tablet looks up website addresses, restore the old setting, and see whether the requests return.</p>
+            <div class="tour-links"><a href="demo/#guided-lab">Try the router exercise</a><a href="guides/android/">Check Android DNS settings</a></div>
+          </details>
+          <details name="tour" data-image="icarus-signal-study-1140.jpg" data-alt="" data-caption="Activity Lab · A fictional video test">
+            <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 17v-5m7 5V4m7 13v-8"/></svg>Why is my laptop still busy?</summary>
+            <p>You’ve closed the video. Is your laptop still sending or receiving data? Use Activity Lab to compare traffic before, during, and after playback. On Windows, you can also check which apps stayed connected.</p>
+            <div class="tour-links"><a href="demo/#activity-lab">Try the video example</a><a href="guides/windows/#activity-lab">What Windows can measure</a></div>
+          </details>
+          <details name="tour" data-image="icarus-tools-study-1140.jpg" data-alt="A paper plane with a row of organized wooden compartments." data-caption="Network tools · A sample connection">
+            <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20M6 3v6M17 9v6M10 15v6"/></svg>What happens when I press play?</summary>
+            <p>When you open a streaming app, your device exchanges small pieces of data called packets. Follow three sample packets to see how it works.</p>
+            <div class="tour-links"><a href="demo/#sample-packets">Inspect sample packets</a><a href="guides/dns-logs/">Read a DNS log</a></div>
+          </details>
         </div>
-    </footer>
-    <dialog class="screenshot-dialog" data-screenshot-dialog aria-labelledby="screenshot-title">
-        <div class="screenshot-dialog-header">
-            <h2 id="screenshot-title"></h2>
-            <form method="dialog"><button type="submit" autofocus>Close</button></form>
+      </div>
+      <figure class="tour-figure">
+        <a class="enlarge" href="assets/dashboard-preview10.jpg" aria-label="Enlarge product tour image">
+          <img id="tour-image" src="assets/dashboard-preview10.jpg" alt="Preview 10 dashboard with seven sample devices and two network changes to review." width="1360" height="900" loading="lazy">
+        </a>
+        <figcaption><span id="tour-caption">Windows dashboard · Preview 10 · Sample data</span><button type="button" id="zoom" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg>Enlarge</button></figcaption>
+      </figure>
+    </section>
+
+    <section class="field" aria-labelledby="coverage-title">
+      <picture><source media="(max-width: 650px)" srcset="assets/icarus-living-room-640.jpg"><img src="assets/icarus-living-room-1140.jpg" width="1140" height="760" alt="A TV, smart speaker, and media player in a living room." loading="lazy"></picture>
+      <div class="field-copy">
+        <div class="kicker">Coverage checker</div>
+        <h2 id="coverage-title">What can my<br> <em>PC see?</em></h2>
+        <p>Your PC may miss devices that are asleep or on a separate guest network. Answer a few questions to see what your setup can show. The checker won’t scan your network.</p>
+        <a href="coverage/" class="btn outline">Check my setup</a>
+      </div>
+    </section>
+
+    <section class="frame editions" id="download" aria-labelledby="edition-title">
+      <div class="kicker">Windows 11 x64 · Sky Preview 11 · Pro Preview 10</div>
+      <h2 id="edition-title">Icarus Sky or Icarus Pro?</h2>
+      <div class="versions">
+        <article>
+          <h3>Icarus Sky</h3>
+          <p class="price">Free</p>
+          <p>Start here if you’ve spotted an unfamiliar device or want to see what stays connected on your PC.</p>
+          <ul>
+            <li>See which devices your PC detects and check for changes to your Wi-Fi settings.</li>
+            <li>Compare your PC’s Wi-Fi activity and app connections in Activity Lab. If you use AdGuard Home, check which devices send it requests.</li>
+            <li>Practice in the Learning Lab and save your results as a PDF.</li>
+          </ul>
+          <a class="btn green" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip">Download free Windows ZIP · 22.7 MB</a>
+          <div class="edition-links"><a href="guides/windows/">Windows setup</a><a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum</a><a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">Preview 11 release notes</a></div>
+        </article>
+        <article id="pro">
+          <h3>Icarus Pro</h3>
+          <p class="price">$19.99 <span>USD · one-time purchase</span></p>
+          <p>Choose Pro to compare saved tests after a router change or share a report with someone helping you.</p>
+          <ul>
+            <li>Compare two saved DNS tests to see whether a device’s usual requests reached AdGuard Home.</li>
+            <li>Inspect two saved packet captures and find connections that appeared, disappeared or changed.</li>
+            <li>Share a 24-hour, 7-day, or 30-day report without device addresses or raw DNS history.</li>
+          </ul>
+          <a class="btn green" href="https://payhip.com/b/ZkY5D">Buy Icarus Pro on Payhip</a>
+          <div class="edition-links"><a href="demo/#pro-change-example">Try a Pro comparison free</a><a href="guides/windows/#pro-setup">Activate Pro</a></div>
+        </article>
+      </div>
+      <div class="save-setup" hidden>
+        <span>On your phone? Copy the setup link to open later on your Windows PC.</span>
+        <button type="button" id="copy-setup">Copy setup link</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+      <p class="install-note"><strong>Before installing</strong> &nbsp; Both installers are unsigned. Windows may show “Unknown publisher.” <a href="guides/windows/#verify">Learn how to verify the download</a>.<br><a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Windows-Preview-11-Guide.txt">Setup corrections</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/WebView2-LICENSE.txt">WebView2 license</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/WebView2-NOTICE.txt">Third-party notices</a></p>
+    </section>
+
+    <section id="support" class="help" aria-labelledby="help-title">
+      <div class="frame help-inner">
+        <div>
+          <div class="kicker">Guides &amp; help</div>
+          <h2 id="help-title">Home Wi-Fi guides.</h2>
+          <nav aria-label="Setup guides" class="guides">
+            <a href="guides/unknown-device/">Who’s connected to my Wi-Fi?</a>
+            <a href="guides/dns-logs/">Do DNS logs show browsing history?</a>
+            <a href="guides/windows/">Install Icarus Sky on Windows 11</a>
+            <a href="guides/android/">Is Android using AdGuard Home?</a>
+            <a href="guides/windows/#second-computer">Test another Windows or Linux computer</a>
+          </nav>
         </div>
-        <img src="assets/dashboard-preview10.jpg" alt="">
-    </dialog>
+        <div class="questions">
+          <details><summary>I already have a router app. Why use Icarus Sky?</summary><p>Your router app is a good place to see which devices are connected. Icarus Sky helps you take a closer look at your PC. After you close a video, for example, you can see which apps still have connections open and whether your PC’s Wi-Fi traffic drops. <a href="demo/#activity-lab">Try the video example</a>.</p></details>
+          <details><summary>Can’t I just ask AI?</summary><p>An AI assistant can help explain a device name. Icarus Sky shows you what your own PC has spotted. You can compare the Wi-Fi address in your TV’s settings with the one in your router app to see if they match. The Windows monitor works without a cloud account. <a href="guides/unknown-device/">See how to check a device</a>.</p></details>
+          <details><summary>Does it work with my internet provider?</summary><p>Yes. You can monitor your home Wi-Fi with any provider. Your router, guest network, and device settings affect which devices your PC can see.</p></details>
+          <details><summary>Can I try it without installing anything?</summary><p>Yes. The <a href="demo/">browser demo</a> lets you connect fictional devices, generate sample requests and test a router change. It doesn’t scan your network.</p></details>
+          <details><summary>Do I need Pro to check a new device?</summary><p>No. The free Windows app flags new devices your PC detects. With Pro, you can compare saved network tests and share reports. <a href="demo/#pro-change-example">See an example before buying</a>.</p></details>
+          <details><summary>What does AdGuard Home show?</summary><p>DNS translates a website name into a network address. AdGuard Home is an optional service you run at home to handle those requests. Live DNS shows domain names sent to that service. Apps also make requests in the background. A lookup alone can’t tell you which pages someone visited. <a href="https://adguard-dns.io/kb/adguard-home/overview/">Read about AdGuard Home</a>.</p></details>
+          <details><summary>Do I need Docker?</summary><p>No. Docker gives programs separate spaces called containers. If you use the optional Docker tools, Icarus Sky can check whether its test container is isolated from the network. <a href="https://docs.docker.com/learn/content/what-is-a-container/">How containers work</a>.</p></details>
+          <details><summary>How do I update Icarus Pro?</summary><p>Open your original Payhip receipt, download the Preview 10 ZIP and matching checksum, and follow the <a href="guides/windows/#pro-setup">Pro setup guide</a>. Keep your existing activation code.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="frame bottom">
+      <a class="brand" href="./"><img src="assets/paper-plane-wordmark.png" alt="" width="96" height="32">Icarus Sky</a>
+      <div class="links"><a href="https://jasonlugo85.github.io/c4-industries-public/">C4 Industries studio</a><a href="https://payhip.com/C4Industries/contact">Contact</a><a href="https://github.com/jasonlugo85/icarus-sky">GitHub</a></div>
+      <nav class="social" aria-label="Follow C4 Industries">
+        <a href="https://www.instagram.com/c4industries26/"><img src="assets/social-instagram.svg" alt="Instagram" width="22" height="22"></a>
+        <a href="https://www.facebook.com/profile.php?id=61595058843138"><img src="assets/social-facebook.svg" alt="Facebook" width="22" height="22"></a>
+        <a href="https://www.pinterest.com/c4industriesstudio/"><img src="assets/social-pinterest.svg" alt="Pinterest" width="22" height="22"></a>
+        <a href="https://x.com/JasonLu38859247" title="C4 Industries on X" rel="noopener noreferrer"><img src="assets/social-x.svg" width="22" height="22" alt="X"></a>
+      </nav>
+    </div>
+    <div class="frame credit">© 2026 C4 Industries 26 LLC</div>
+  </footer>
+  <dialog aria-label="Enlarged tour image" id="lightbox">
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    <img src="assets/dashboard-preview10.jpg" alt="" loading="lazy">
+  </dialog>
 </body>
 </html>

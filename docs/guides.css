@@ -142,3 +142,51 @@
     .guide-layout { grid-template-columns: minmax(0, 1fr); }
     .guide-nav { position: static; }
 }
+
+.guide-intro {padding-top:clamp(1.15rem,2.8vw,2.8rem)}
+.guide-intro h1 {font-size:clamp(2.48rem,5.05vw,4.85rem);text-wrap:balance;line-height:1.035;font-weight:525;letter-spacing:-.04em}
+.guide-intro .crumbs {margin-bottom:.75rem}
+.guide-nav {max-height:calc(100vh - 6.25rem);overflow:auto}
+.guide-content {overflow-wrap:anywhere}
+.guide-content h2 {text-wrap:balance;line-height:1.08;font-weight:540;letter-spacing:-.035em}
+.guide-content .guide-credit {color:var(--muted);font-size:.92rem;margin-top:1.75rem}
+.guide-content dt {margin-top:1rem}
+.guide-actions .button {justify-content:center;text-align:center}
+.device-help {margin-block:1.35rem;max-width:68ch;border-top:1px solid var(--line)}
+.device-help details {margin:0;border-bottom:1px solid var(--line)}
+.device-help summary {font-weight:680;list-style:none;padding:.9rem .2rem;cursor:pointer;color:var(--teal);display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.device-help summary::-webkit-details-marker {display:none}
+.device-help summary::after {content:'+';font:1.3rem/1 var(--mono)}
+.device-help details[open] summary::after {content:'−'}
+.device-help p {margin:0 0 1rem}
+.guide-tool,.log-sample {
+    --focus:var(--amber);
+    margin-block:1.5rem;
+    max-width:68ch;
+    padding:clamp(1.1rem,3vw,2.15rem);
+    color:var(--ivory);
+    background:radial-gradient(ellipse at right top,#24594d,transparent 82%),#0c302c;
+    border-top:3px solid #d7a764;
+    color-scheme:dark;
+}
+.tool-label,.log-sample figcaption {font:510 clamp(1.68rem,3vw,2.16rem)/1.12 var(--display);letter-spacing:-.03em;color:#ffdc9b}
+.guide-tool p {color:#eef5ec}
+.tool-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;margin-top:1.3rem}
+.tool-grid label {font-size:.945rem;font-weight:650;min-width:0}
+.tool-grid input,.tool-grid select {font:400 1rem/1.4 var(--body);display:block;border:1px solid #adccc3;min-height:3.1rem;background:var(--ivory);width:100%;color:var(--ink);padding:.7rem .85rem;margin-top:.4rem;border-radius:2px;color-scheme:light}
+.tool-grid select {appearance:none;padding-right:2.2rem;background-image:linear-gradient(45deg,transparent 50%,#19584b 50%),linear-gradient(135deg,#19584b 50%,transparent 50%);background-position:calc(100% - 1.32rem) center,calc(100% - .95rem) center;background-size:.4rem .4rem;background-repeat:no-repeat}
+.tool-grid input {font-family:var(--mono)}
+.tool-grid input::placeholder {color:#61736a}
+.tool-grid input[aria-invalid=true] {border:2px solid #f2a673}
+.tool-row {display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;align-items:center;margin-top:1.25rem}
+.tool-row button {padding:.6rem 0;background:transparent;color:var(--ivory);border:0;min-height:2.85rem;font-weight:620;text-decoration:underline;text-underline-offset:.3em}
+.tool-row button:first-child {padding-inline:1rem;background:#ffcf85;color:#122f29;text-decoration:none;border-radius:2px}
+.tool-row button:hover {text-decoration-thickness:2px}
+.tool-row button:first-child:hover {background:#ffe0ae}
+.tool-response:not(:empty) {margin-top:1.25rem;padding-top:1rem;border-top:1px solid #84aa99}
+.log-sample dl div {display:grid;grid-template-columns:auto 1fr;gap:1.1rem;border-top:1px solid #84aa99;padding:.85rem 0;font:1rem/1.45 var(--mono)}
+.log-sample dl dt,.log-sample dl dd {margin:0}
+.log-sample dl dt {color:#c2dbcc}
+@media(max-width:53rem){.tool-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:45rem){.guide-nav{max-height:none;overflow:visible}.guide-nav a{padding-block:.4rem}.guide-intro h1{max-width:22ch}}
+@media(max-width:34rem){.log-sample dl div{grid-template-columns:minmax(0,1fr);gap:.3rem}}

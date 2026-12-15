@@ -77,113 +77,11 @@
         ctx.restore();
     }
 
-    // A fixed seed makes the matte, paper and reduced-motion frame reproducible.
+    // A fixed seed makes the paper texture and reduced-motion frame reproducible.
     function grain(x, y, seed) {
         let value = Math.imul(x + seed, 374761393) ^ Math.imul(y + seed, 668265263);
         value = Math.imul(value ^ (value >>> 13), 1274126177);
         return ((value ^ (value >>> 16)) >>> 0) / 4294967295;
-    }
-
-    function noise(x, y, seed) {
-        const left = Math.floor(x);
-        const top = Math.floor(y);
-        const across = ease(x - left);
-        const down = ease(y - top);
-        return blend(
-            blend(grain(left, top, seed), grain(left + 1, top, seed), across),
-            blend(grain(left, top + 1, seed), grain(left + 1, top + 1, seed), across),
-            down,
-        );
-    }
-
-    function cloudMatte(seed, near) {
-        const ctx = layer(440, 294);
-        const { width: w, height: h } = ctx.canvas;
-        const shape = new Float32Array(w * h);
-        const pixels = ctx.createImageData(w, h);
-        for (let y = 0; y < h; y += 1) {
-            for (let x = 0; x < w; x += 1) {
-                const u = x / w;
-                const v = y / h;
-                const cloud = .61 * noise(u * 7 + 12, v * 6 + 4, seed)
-                    + .25 * noise(u * 17 - 6, v * 15 + 2, seed + 3)
-                    + .10 * noise(u * 39, v * 36, seed + 9)
-                    + .04 * noise(u * 95, v * 92, seed + 21);
-                const horizon = near ? .93 - u * .17 : .72 - u * .14;
-                const band = ease(1 - Math.abs(v - horizon) / (near ? .27 : .36));
-                const edge = ease(x / (w * .28)) * ease(y / 12) * ease((h - 1 - y) / 13);
-                shape[y * w + x] = ease((cloud + band * .26 - (near ? .49 : .42)) / .32) * band * edge;
-            }
-        }
-        for (let y = 1; y < h - 1; y += 1) {
-            for (let x = 0; x < w; x += 1) {
-                const offset = y * w + x;
-                const density = shape[offset];
-                const rim = clamp((shape[offset + w] - shape[offset - w]) * 6);
-                const amber = ease((x / w - .62) / .35);
-                const color = near
-                    ? [17 + rim * 18, 46 + rim * 24, 54 + rim * 24]
-                    : [49 + amber * 46 + rim * 85, 88 + amber * 6 + rim * 65, 95 - amber * 13 + rim * 57];
-                const pixel = offset * 4;
-                for (let channel = 0; channel < 3; channel += 1) pixels.data[pixel + channel] = color[channel];
-                pixels.data[pixel + 3] = density * (near ? 116 : 128 + rim * 56);
-            }
-        }
-        ctx.putImageData(pixels, 0, 0);
-        return ctx.canvas;
-    }
-
-    function makeBackdrop() {
-        const ctx = layer(width, height);
-        haze(ctx, 829, 122, 466, 291, -.38, [199, 162, 109], .32);
-        haze(ctx, 632, 275, 554, 226, -.38, [112, 151, 151], .22);
-        haze(ctx, 704, 552, 590, 202, -.13, [14, 37, 46], .69);
-        for (const [dx, dy, thickness, opacity] of [[-29, 18, 22, .08], [7, 0, 57, .10], [53, -22, 112, .072]]) {
-            haze(ctx, 694 + dx, 207 + dy, 493, thickness, -.51, [231, 198, 151], opacity);
-        }
-        return ctx.canvas;
-    }
-
-    function makePlot() {
-        const ctx = layer(width, height);
-        ctx.save();
-        ctx.translate(609, 397);
-        ctx.rotate(-.31);
-        ctx.scale(1, .62);
-        for (const [r, start, end, opacity] of [[328, -.98, 2.74, .27], [316, .25, 2.42, .16], [246, .46, 2.35, .17]]) {
-            ctx.beginPath();
-            ctx.arc(0, 0, r, start, end);
-            ctx.strokeStyle = rgba([181, 209, 198], opacity);
-            ctx.lineWidth = 1;
-            ctx.stroke();
-        }
-        for (let i = 0; i <= 32; i += 1) {
-            const angle = .21 + i * .073;
-            const inner = i % 5 === 0 ? 314 : 322;
-            stroke(ctx, [
-                [Math.cos(angle) * inner, Math.sin(angle) * inner],
-                [Math.cos(angle) * 328, Math.sin(angle) * 328],
-            ], rgba([174, 207, 195], i % 5 === 0 ? .40 : .24));
-        }
-        ctx.restore();
-
-        ctx.setLineDash([3, 8]);
-        ctx.beginPath();
-        ctx.moveTo(178, 521);
-        ctx.bezierCurveTo(389, 576, 688, 470, 854, 236);
-        ctx.strokeStyle = 'rgba(239, 198, 128, .30)';
-        ctx.lineWidth = 1.25;
-        ctx.stroke();
-        ctx.setLineDash([]);
-        for (const [x, y] of [[197, 373], [326, 536], [810, 346], [866, 213]]) {
-            stroke(ctx, [[x - 5, y], [x + 5, y]], 'rgba(182, 213, 202, .29)');
-            stroke(ctx, [[x, y - 5], [x, y + 5]], 'rgba(182, 213, 202, .29)');
-        }
-        ctx.setLineDash([2, 7]);
-        stroke(ctx, [[312, 536], [312, 454], [395, 454]], 'rgba(160, 196, 188, .22)');
-        stroke(ctx, [[810, 347], [870, 347], [870, 248]], 'rgba(189, 210, 195, .20)');
-        ctx.setLineDash([]);
-        return ctx.canvas;
     }
 
     function makeFibers() {
@@ -212,10 +110,6 @@
         return ctx.canvas;
     }
 
-    const backdrop = makeBackdrop();
-    const distantCloud = cloudMatte(41, false);
-    const closerCloud = cloudMatte(92, true);
-    const plot = makePlot();
     const fibers = makeFibers();
     const gusts = [
         { time: 2850, width: 2200, lift: 72, push: 44, y: 306, shear: .65 },
@@ -530,10 +424,6 @@
         });
         context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
         context.clearRect(0, 0, width, height);
-        context.drawImage(backdrop, 0, 0);
-        context.drawImage(distantCloud, -18 + (pose.x - center[0]) * .10, -7 + (pose.y - center[1]) * .06, width + 42, height + 13);
-        context.drawImage(plot, 0, 0);
-        context.drawImage(closerCloud, -27 + (pose.x - center[0]) * .17, 22 + (pose.y - center[1]) * .14, width + 46, height);
         drawAir(time, false);
         wake('leftWing', wakeSamples, screen, -13, [184, 219, 212]);
         wake('heel', wakeSamples, screen, 2, [231, 194, 135]);

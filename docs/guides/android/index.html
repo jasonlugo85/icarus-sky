@@ -3,16 +3,40 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Set up Android Live DNS | Icarus Sky</title>
-    <meta name="description" content="Use two tests to check whether an Android phone on your Wi-Fi can reach AdGuard Home and whether its usual DNS requests use it.">
+    <title>How to Check Your DNS Server on Android | Icarus Sky</title>
+    <meta name="description" content="Find Android Private DNS settings and check if your phone uses AdGuard Home. Compare a direct lookup with a default lookup and see what each result means.">
     <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/guides/android/">
-    <meta property="og:type" content="article">
+    <meta name="robots" content="max-image-preview:large">
     <meta property="og:site_name" content="Icarus Sky">
-    <meta property="og:title" content="Set up Android Live DNS | Icarus Sky">
-    <meta property="og:description" content="Check whether your Android phone can reach AdGuard Home and whether a test using the phone’s usual DNS settings goes there.">
+    <meta property="og:title" content="How to Check Your DNS Server on Android | Icarus Sky">
+    <meta property="og:description" content="Find Android Private DNS settings and check if your phone uses AdGuard Home. Compare a direct lookup with a default lookup and see what each result means.">
+    <meta property="og:type" content="article">
     <meta property="og:url" content="https://jasonlugo85.github.io/icarus-sky/guides/android/">
+    <meta property="og:image" content="https://jasonlugo85.github.io/icarus-sky/assets/icarus-setup-study-1140.jpg">
+    <meta property="og:image:alt" content="Home network setup on a desk.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Icarus Sky",
+      "item": "https://jasonlugo85.github.io/icarus-sky/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Android DNS check",
+      "item": "https://jasonlugo85.github.io/icarus-sky/guides/android/"
+    }
+  ]
+}</script>
+    <script src="../../guide-tools.js" defer></script>
     <meta name="theme-color" content="#142823">
     <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="preload" href="../../fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../guides.css">
 </head>
@@ -27,40 +51,67 @@
             <nav aria-label="Main navigation">
                 <a href="../../#product">Product tour</a>
                 <a href="../../coverage/">Coverage</a>
-                <a class="nav-download" href="../../#download">Download <span aria-hidden="true">↓</span></a>
+                <a class="nav-download" href="../../#download">Download</a>
             </nav>
         </div>
     </header>
     <main class="guide-page frame" id="main-content" tabindex="-1">
         <header class="guide-intro">
             <div class="guide-intro-copy">
-                <p class="eyebrow">Android · Home Wi-Fi</p>
-                <h1>Set up Live DNS on Android</h1>
-                <p>When your phone needs to reach a site or service by name, it sends a request called a DNS lookup. This guide shows you how to check whether AdGuard Home on your Windows PC receives those requests. Changing where they go depends on your router and phone settings.</p>
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Icarus Sky</a><span aria-hidden="true">/</span><span aria-current="page">Android DNS check</span></nav>
+                <h1>How to check which DNS server Android uses</h1>
+                <p>On most Android phones, open <strong>Settings</strong>, then <strong>Network &amp; internet</strong> and <strong>Private DNS</strong>. This shows your preference. To check whether AdGuard Home actually received a request, match a fresh test lookup to its log.</p>
                 <div class="guide-actions">
-                    <a class="button button-warm" href="#verify-phone">Go to the two DNS tests <span aria-hidden="true">↓</span></a>
-                    <a class="utility-link" href="#xfinity-test">See the Xfinity test result <span aria-hidden="true">↓</span></a>
+                    <a class="button button-warm" href="#result-check">Interpret my DNS tests</a>
+                    <a class="utility-link" href="#xfinity-test">See the Xfinity test result</a>
                 </div>
             </div>
             <figure class="guide-intro-art">
                 <img src="../../assets/icarus-setup-study-640.jpg"
                      srcset="../../assets/icarus-setup-study-640.jpg 640w, ../../assets/icarus-setup-study-1140.jpg 1140w"
                      sizes="(max-width: 52rem) calc(100vw - 2.25rem), 29rem"
-                     width="1140" height="760" alt="" loading="lazy" decoding="async">
+                     width="1140" height="760" alt="" fetchpriority="high" decoding="async">
             </figure>
         </header>
         <div class="guide-layout">
             <nav class="guide-nav" aria-label="On this page">
                 <p>On this page</p>
-                <a href="#before-you-start">Before you start</a>
+                <a href="#android-settings">Check Android settings</a>
+                <a href="#result-check">Interpret two results</a>
+                <a href="#before-you-start">What you need</a>
                 <a href="#choose-resolver">Choose how to run AdGuard Home</a>
                 <a href="#verify-phone">Verify your phone</a>
                 <a href="#read-results">Read the results</a>
                 <a href="#restore-dns">Restore previous DNS</a>
             </nav>
             <article class="guide-content" aria-label="Android Live DNS setup instructions">
+                <section id="android-settings">
+                    <h2>Check the phone before changing anything</h2>
+                    <p>DNS looks up a network address for a name. If the Private DNS menu is hard to find, search Settings for “Private DNS.” Leave your current option selected.</p>
+                    <dl>
+                        <dt>Private DNS provider hostname</dt><dd>Android lists a provider you chose. This is a useful clue if requests are missing from your home log.</dd>
+                        <dt>Automatic or Off</dt><dd>This screen alone doesn’t identify which server answered a particular lookup. “Off” applies to the Private DNS setting. Your phone can still use DNS.</dd>
+                    </dl>
+                    <p>With AdGuard Home already running, open its <strong>Query Log</strong>. Look for a fresh request from your phone at the time of your test. If you see only the router’s address, you may be unable to identify the phone. <a href="../dns-logs/">Read a sample DNS log</a>.</p>
+                    <p>Android’s <a href="https://support.google.com/android/answer/9654714?hl=en">Private DNS settings</a>, a VPN and <a href="https://support.google.com/chrome/answer/10468685?hl=en">Chrome’s Secure DNS settings</a> can affect where requests go. Keep privacy protections in place while you investigate.</p>
+                </section>
+                <section id="result-check">
+                    <h2>Is my Android phone using AdGuard Home?</h2>
+                    <p>A <strong>direct</strong> test sends one request to the server you specify. A <strong>default</strong> test lets the phone choose. Only a matching default request confirms that the usual route worked for that test.</p>
+                    <div class="guide-tool" data-dns-reader hidden>
+                        <div class="tool-label">Check your two results</div>
+                        <p>Choose what appeared in the log for each fresh test name. Try a sample pair if you haven’t run the tests yet. This tool explains your answers without contacting your phone.</p>
+                        <div class="tool-grid">
+                            <label>Direct test<select id="direct-result"><option value="">Choose a result</option><option value="yes">Match in log</option><option value="no">No match</option></select></label>
+                            <label>Default test<select id="default-result"><option value="">Choose a result</option><option value="yes">Match in log</option><option value="no">No match</option></select></label>
+                        </div>
+                        <div class="tool-row"><button type="button" data-sample>Try a sample pair</button><button type="button" data-clear>Reset</button></div>
+                        <div class="tool-response" role="status" aria-live="polite" aria-atomic="true"></div>
+                    </div>
+                    <div class="guide-actions"><a class="button" href="#verify-phone">Run the two tests</a><a class="utility-link" href="../../demo/#guided-lab">Try a fictional router change</a></div>
+                </section>
                 <section id="before-you-start">
-                    <h2>Before you start</h2>
+                    <h2>What you need for the Icarus Sky tests</h2>
                     <p>Use a network and phone you manage. On the Windows PC, <a href="../windows/#live">start Icarus Sky in live mode</a> and approve the network details. Connect your Android phone to the same home Wi-Fi. In the phone’s Wi-Fi settings, open the connected network’s details and find its IPv4 address. You’ll also need a DNS lookup app such as <a href="https://techet.net/netanalyzer/help-android#dns">Network Analyzer</a>.</p>
                     <p>If your router lets you set the DNS address given to devices on your Wi-Fi, use the address shown by AdGuard Home. If that router setting is locked, check whether your phone lets you set a DNS address for this Wi-Fi network. Record your existing settings before making changes. <a href="https://adguard-dns.io/kb/adguard-home/getting-started/#configuring-devices">AdGuard Home device setup</a> · <a href="https://www.xfinity.com/support/articles/xfi-advanced-settings">Xfinity gateway settings</a></p>
                 </section>
@@ -99,7 +150,7 @@
                     <p>If you changed the phone or router DNS settings, restore the settings you saved. Open a site you normally use on the phone to check that it loads before stopping the AdGuard Home service started by the app or closing Icarus Sky. For a separate AdGuard Home installation, use its own controls.</p>
                 </section>
                 <div class="guide-actions">
-                    <a class="utility-link" href="../windows/">Windows setup</a>
+                    <a class="utility-link" href="../windows/">Windows setup</a><a class="utility-link" href="../../demo/#pro-change-example">Compare sample test results in Pro</a>
                     <a class="utility-link" href="../../coverage/">Monitoring coverage</a>
                     <a class="utility-link" href="../../#download">Download Icarus Sky</a>
                 </div>
@@ -109,7 +160,7 @@
     <footer class="site-footer">
         <div class="frame footer-inner">
             <a class="wordmark" href="../../">Icarus Sky</a>
-            <div class="footer-links">
+            <div class="footer-links"><a href="https://jasonlugo85.github.io/c4-industries-public/">C4 Industries studio</a>
                 <a href="https://github.com/jasonlugo85/icarus-sky">GitHub repository</a>
                 <a href="https://github.com/jasonlugo85/icarus-sky/issues/new">Report a bug</a>
             </div>

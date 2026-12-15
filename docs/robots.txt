@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jasonlugo85.github.io/icarus-sky/sitemap.xml

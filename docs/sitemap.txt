@@ -3,4 +3,6 @@ https://jasonlugo85.github.io/icarus-sky/demo/
 https://jasonlugo85.github.io/icarus-sky/guides/windows/
 https://jasonlugo85.github.io/icarus-sky/guides/android/
 https://jasonlugo85.github.io/icarus-sky/coverage/
+https://jasonlugo85.github.io/icarus-sky/guides/unknown-device/
+https://jasonlugo85.github.io/icarus-sky/guides/dns-logs/
 https://jasonlugo85.github.io/icarus-sky/families/

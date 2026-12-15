@@ -3,16 +3,39 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Set up Icarus Sky on Windows 11</title>
-    <meta name="description" content="Check the Icarus Sky Windows download, try Demo mode with sample data, and set up monitoring on your home Wi-Fi.">
+    <title>Install Icarus Sky or Icarus Pro on Windows 11</title>
+    <meta name="description" content="Download and verify the Windows 11 setup ZIP, try Demo mode, activate Icarus Pro or start monitoring devices on your home Wi-Fi.">
     <link rel="canonical" href="https://jasonlugo85.github.io/icarus-sky/guides/windows/">
-    <meta property="og:type" content="article">
+    <meta name="robots" content="max-image-preview:large">
     <meta property="og:site_name" content="Icarus Sky">
-    <meta property="og:title" content="Set up Icarus Sky on Windows 11">
-    <meta property="og:description" content="Check the Windows download, open Demo mode, and find out what your PC needs for live monitoring.">
+    <meta property="og:title" content="Install Icarus Sky or Icarus Pro on Windows 11">
+    <meta property="og:description" content="Download and verify the Windows 11 setup ZIP, try Demo mode, activate Icarus Pro or start monitoring devices on your home Wi-Fi.">
+    <meta property="og:type" content="article">
     <meta property="og:url" content="https://jasonlugo85.github.io/icarus-sky/guides/windows/">
+    <meta property="og:image" content="https://jasonlugo85.github.io/icarus-sky/assets/dashboard-preview10.jpg">
+    <meta property="og:image:alt" content="Icarus Sky dashboard with fictional Wi-Fi devices and network changes.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Icarus Sky",
+      "item": "https://jasonlugo85.github.io/icarus-sky/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Windows 11 setup",
+      "item": "https://jasonlugo85.github.io/icarus-sky/guides/windows/"
+    }
+  ]
+}</script>
     <meta name="theme-color" content="#142823">
     <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="preload" href="../../fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../guides.css">
 </head>
@@ -27,7 +50,7 @@
             <nav aria-label="Main navigation">
                 <a href="../../#product">Product tour</a>
                 <a href="../../coverage/">Coverage</a>
-                <a class="nav-download" href="../../#download">Download <span aria-hidden="true">↓</span></a>
+                <a class="nav-download" href="../../#download">Download</a>
             </nav>
         </div>
     </header>
@@ -35,20 +58,20 @@
     <main class="guide-page frame" id="main-content" tabindex="-1">
         <div class="guide-intro">
             <div class="guide-intro-copy">
-                <p class="eyebrow">Windows 11 x64 · Setup Preview 11</p>
-                <h1>Set up Icarus Sky on Windows</h1>
-                <p>Download one setup ZIP, extract it, and open the installer. The setup wizard installs the app and creates Start menu shortcuts. Try Monitor, Respond, and Learn in the browser demo using Google Chrome or Microsoft Edge, with no download.</p>
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Icarus Sky</a><span aria-hidden="true">/</span><span aria-current="page">Windows 11 setup</span></nav>
+                <h1>Set up Icarus Sky on Windows 11</h1>
+                <p>On a Windows 11 x64 PC, download the free Preview 11 ZIP, extract it and open the installer. The setup wizard installs the app and creates Start menu shortcuts. Try Monitor, Respond, and Learn in the browser demo using Google Chrome or Microsoft Edge, with no download.</p>
                 <div class="guide-actions">
-                    <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip">Download free Windows setup <span aria-hidden="true">↓</span></a>
-                    <a class="utility-link" href="../../demo/">Try the browser demo <span aria-hidden="true">↗</span></a>
-                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">Preview 11 release notes <span aria-hidden="true">↗</span></a>
+                    <a class="button button-warm" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip">Download free Windows setup</a>
+                    <a class="utility-link" href="../../demo/">Try the browser demo</a>
+                    <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">Preview 11 release notes</a>
                 </div>
             </div>
             <figure class="guide-intro-art">
                 <img src="../../assets/icarus-setup-study-640.jpg"
                      srcset="../../assets/icarus-setup-study-640.jpg 640w, ../../assets/icarus-setup-study-1140.jpg 1140w"
                      sizes="(max-width: 52rem) calc(100vw - 2.25rem), 29rem"
-                     width="1140" height="760" alt="" loading="lazy" decoding="async">
+                     width="1140" height="760" alt="" fetchpriority="high" decoding="async">
             </figure>
         </div>
 
@@ -131,12 +154,13 @@ Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup-Preview10.sha256</code></pre
                     <p>Tell us whether the checksum matched and Demo opened. If you tried <a href="#activity-lab">Activity Lab</a>, tell us whether <strong>Replay example</strong> or a live comparison finished. You can also share which step you reached in <strong>Learn → DNS recovery</strong> or a Live DNS test.</p>
                     <p>Keep Wi-Fi and device names, addresses, hostnames, credentials, personal paths, logs, screenshots and device reports out of public feedback. <a href="https://github.com/jasonlugo85/icarus-sky/security/advisories/new">Report a vulnerability privately</a>.</p>
                     <div class="guide-actions">
-                        <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/issues/new?template=windows-preview.yml">Share Windows test results <span aria-hidden="true">↗</span></a>
+                        <a class="utility-link" href="https://github.com/jasonlugo85/icarus-sky/issues/new?template=windows-preview.yml">Share Windows test results</a>
                     </div>
                 </section>
 
                 <section id="live" aria-labelledby="live-heading">
                     <h2 id="live-heading">Start live monitoring</h2>
+                    <p>Set your home Wi-Fi so the app can flag changes from the settings you approved. A new device alert is a reason to check the router. <a href="../unknown-device/">Learn how to recognize an unfamiliar device</a>.</p>
                     <ol>
                         <li>Close Demo and open <strong>Icarus Sky (Setup Preview)</strong> or <strong>Icarus Pro (Setup Preview)</strong> from the Windows Start menu. In <strong>Overview</strong>, choose <strong>Set home Wi-Fi</strong> and type the Wi-Fi name as it appears in Windows. Choose <strong>Refresh</strong> if the displayed connection is out of date.</li>
                         <li>Choose <strong>Set home Wi-Fi</strong> again. Compare the displayed details with your home network before approving them. Icarus Sky saves these details so it can flag changes later.</li>
@@ -191,6 +215,7 @@ Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup-Preview10.sha256</code></pre
 
                 <section id="optional" aria-labelledby="optional-heading">
                     <h2 id="optional-heading">Set up Live DNS or Docker</h2>
+                    <p>Both are optional. For a first look at what AdGuard Home records, <a href="../dns-logs/">read a sample query log</a> before you change any settings.</p>
                     <p>In the live app, go to <strong>Network → Live DNS → Set up Live DNS</strong>. Try a local lookup with <strong>Try on this PC</strong>, use <strong>Enable for home devices</strong> if you want other devices to send their DNS requests to this PC, or connect to an existing AdGuard Home installation on this PC. For an existing installation, turn on its query log so Icarus Sky can read the requests.</p>
                     <div class="guide-note">
                         <p><strong>Windows Firewall.</strong> Dismiss any prompt during the PC-only trial. For home-device DNS, allow <strong>Private networks</strong> only when the prompt identifies <strong>AdGuard Home</strong> and you intend to accept those requests. Cancel prompts for Python or Public networks.</p>
@@ -200,9 +225,9 @@ Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup-Preview10.sha256</code></pre
                     <p>The optional dedicated Docker engine uses Windows Subsystem for Linux (WSL 2). Follow the package’s <code>engine/README.md</code>, then use <strong>Containment → Dedicated Docker engine → Run isolation check</strong> to test the container Icarus Sky manages.</p>
                     <p>Try the DNS tests on a second Windows or Linux computer or on an Android phone you manage. The Android guide includes the Preview 4 test on Xfinity.</p>
                     <div class="guide-actions">
-                        <a class="utility-link" href="#second-computer">Test a Windows or Linux computer <span aria-hidden="true">↓</span></a>
-                        <a class="utility-link" href="../android/">Verify Android Live DNS <span aria-hidden="true">↗</span></a>
-                        <a class="utility-link" href="../../coverage/">See what Icarus Sky can monitor <span aria-hidden="true">↗</span></a>
+                        <a class="utility-link" href="#second-computer">Test a Windows or Linux computer</a>
+                        <a class="utility-link" href="../android/">Verify Android Live DNS</a>
+                        <a class="utility-link" href="../../coverage/">See what Icarus Sky can monitor</a>
                     </div>
                 </section>
 
@@ -228,7 +253,7 @@ Get-Content -LiteralPath .\Icarus-Pro-Windows-Setup-Preview10.sha256</code></pre
     <footer class="site-footer">
         <div class="frame footer-inner">
             <a class="wordmark" href="../../">Icarus Sky</a>
-            <div class="footer-links">
+            <div class="footer-links"><a href="https://jasonlugo85.github.io/c4-industries-public/">C4 Industries studio</a>
                 <a href="https://github.com/jasonlugo85/icarus-sky">GitHub repository</a>
                 <a href="https://github.com/jasonlugo85/icarus-sky/issues/new">Report a bug</a>
             </div>
