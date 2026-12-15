@@ -2,7 +2,11 @@
 
 Icarus Sky is a Windows 11 app that shows devices your PC has seen on home Wi‑Fi and flags changes worth checking. Start with the interactive browser demo to see how it works on a fictional home network.
 
-**[Download free Windows Setup Preview 11](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip)** · [Try the demo in your browser](https://jasonlugo85.github.io/icarus-sky/demo/) · [Project website](https://jasonlugo85.github.io/icarus-sky/)
+**[Download free Windows Setup Preview 12](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.12/Icarus-Sky-Windows-Setup.zip)** · [Try the demo in your browser](https://jasonlugo85.github.io/icarus-sky/demo/) · [Project website](https://jasonlugo85.github.io/icarus-sky/)
+
+**What changed in Preview 12?** The free Windows installer now includes corrected setup instructions, the WebView2 loader license and third-party notices. The app and its features are unchanged from Preview 11. If you already use Preview 11, you can keep using it.
+
+**The Windows installer is unsigned.** Windows may show **Unknown publisher**. [Verify the ZIP](#verify-the-windows-download) before opening it.
 
 **Requirements**  
 Windows 11 x64. Setup includes the Python components the app needs. Live monitoring uses Windows PowerShell 5.1, included with Windows 11. Microsoft’s WebView2 Runtime displays the dashboard inside the Windows app. You can keep Google Chrome as your default browser. The built-in Windows dashboard is available when WebView2 cannot load.
@@ -11,7 +15,7 @@ Windows 11 x64. Setup includes the Python components the app needs. Live monitor
 
 ## Try Activity Lab
 
-Activity Lab is included in free Icarus Sky Preview 11 for Windows. [Run the fictional browser experiment](https://jasonlugo85.github.io/icarus-sky/demo/#activity-lab) to compare a laptop before, during and after a video. Turn off DNS estimates and repeat the experiment. Switch to the TV to see how little an online status can tell you.
+The free Windows app includes Activity Lab, introduced in Preview 11. [Run the fictional browser experiment](https://jasonlugo85.github.io/icarus-sky/demo/#activity-lab) to compare a laptop before, during and after a video. Turn off DNS estimates and repeat the experiment. Switch to the TV to see how little an online status can tell you.
 
 In the free Windows desktop monitor, open **Activity Lab → This PC** to check Wi-Fi rates and app connection counts. **Pin reading** holds one sample on screen. In **Run a comparison**, start with **Replay example**, then repeat one task on your own PC.
 
@@ -28,13 +32,15 @@ The Wi-Fi meter covers this PC, including local traffic. An open app connection 
 
 ## Verify the Windows download
 
-For an optional integrity check, save the [SHA-256 checksum file](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.sha256) next to the setup ZIP. Open PowerShell in that folder and run the following command.
+Save the [SHA-256 checksum file](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.12/Icarus-Sky-Windows-Setup.sha256) next to the setup ZIP. Open PowerShell in that folder and run the following command.
 
 ```powershell
 (Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash
 ```
 
-Compare the result with the checksum file and the free Preview 11 **Windows ZIP SHA-256** value `046067854e2a73751665b72fbc47f930c22e19e284b3babc042366bda33fb130`. Letter case can differ. The Windows installer is unsigned. [Preview 11 release notes](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11) · [Repository tags](https://github.com/jasonlugo85/icarus-sky/tags)
+Compare the result with the checksum file and the Preview 12 **Windows ZIP SHA-256** value `36b1c7cbfe36897b650103aaeb60d57ae6f1d061fa03b8b26d7a2665e789ac96`. Letter case can differ. If the values differ, do not open the ZIP. This check covers file integrity only.
+
+[Preview 12 release notes](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.12) · [Repository tags](https://github.com/jasonlugo85/icarus-sky/tags)
 
 ## Monitor your home Wi‑Fi
 

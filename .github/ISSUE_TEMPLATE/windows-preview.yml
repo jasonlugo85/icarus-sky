@@ -12,8 +12,10 @@ body:
   - type: dropdown
     id: release
     attributes:
-      label: Icarus Sky version
+      label: Icarus Sky setup version
+      description: Preview 12 includes the same app as Preview 11. Choose the version of the setup package you downloaded.
       options:
+        - Preview 12
         - Preview 11
         - Preview 10
         - Another version or unsure
@@ -34,6 +36,7 @@ body:
     attributes:
       label: ZIP verification
       options:
+        - Hash matched the checksum file and release notes
         - Hash matched the checksum file and signed tag
         - Hash matched the checksum file only
         - Hash mismatch

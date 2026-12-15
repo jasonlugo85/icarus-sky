@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security review focuses on [Icarus Sky Preview 11 for Windows](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11). If you found an issue in an older preview, include its version. Let us know if you can reproduce the issue safely in Preview 11.
+Security review focuses on [Icarus Sky Setup Preview 12 for Windows](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.12). This unsigned installer updates the documentation and notices. It includes the same app components as Preview 11. Please tell us which setup package you used and whether the issue affects setup or the installed app.
 
 ## Report a vulnerability privately
 
