@@ -1,0 +1,64 @@
+* {box-sizing:border-box}
+:root {color-scheme:light;--pine:#0a3c37;--teal:#12634f;--paper:#faf7ef;--rule:#c5cfc3;--body:#354e47;--gold:#ffda98}
+body {margin:0;color:var(--pine);background:var(--paper);font:1rem/1.5 "Segoe UI",system-ui,sans-serif}
+header,main,footer {width:min(92%,74rem);margin-inline:auto}
+header,footer,.brand,.toolbar,.controls {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header {padding-block:1.2rem;border-bottom:1px solid var(--rule)}
+.brand,h1,h2 {font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.044em}
+.brand {font-size:1.75rem;gap:.6rem;text-decoration:none}
+.brand img {width:4.2rem;height:auto}
+a {color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover {color:var(--teal)}
+a:focus-visible,button:focus-visible,select:focus-visible {outline:3px solid #af5413;outline-offset:4px}
+.skip {position:fixed;top:-10rem;padding:1em;background:#fff;z-index:3}
+.skip:focus {top:1rem}
+.cta {background:var(--pine);color:white;display:inline-block;padding:.75em 1.4em;font-weight:600;font-size:.98rem;border-radius:2rem;text-decoration:none}
+.cta:hover {background:var(--teal);color:#fff}
+main {display:grid;grid-template-columns:1fr minmax(18rem,29rem);gap:8%;align-items:start;padding-block:clamp(2rem,4.25vw,4.2rem)}
+.kicker {font-size:.8rem;color:var(--teal);text-transform:uppercase;letter-spacing:.15em;font-weight:700;margin:0 0 1rem}
+h1 {font-size:clamp(3.2rem,5.3vw,5rem);line-height:1.04;margin:0;max-width:15ch;text-wrap:balance}
+h1 em {color:var(--teal);white-space:nowrap}
+.lead {font-size:clamp(1.08rem,1.45vw,1.3rem);line-height:1.47;max-width:46ch;color:var(--body);margin:1.3em 0}
+.topics {border-top:1px solid var(--rule);margin-top:1.9rem}
+.topics a {display:flex;align-items:center;gap:1.2rem;padding:.7rem .75rem;border-bottom:1px solid var(--rule);font-weight:550;text-decoration:none}
+.topics span {font-size:.78rem;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--teal)}
+.topics a::after {content:'→';margin-left:auto}
+.topics a:hover {background:#e8eee4;color:var(--pine)}
+.topics [aria-current=true],.topics [aria-current=true]:hover {background:var(--pine);color:white}
+.topics [aria-current=true] span {color:var(--gold)}
+.toolbar {padding-bottom:.8rem;font-variant-numeric:tabular-nums}
+.controls {gap:.55rem}
+button {font-size:1.5rem;line-height:1;background:transparent;cursor:pointer;color:var(--pine);width:2.7rem;height:2.7rem;border-radius:50%;border:1px solid #818f83}
+button:hover {color:#fff;background:var(--pine)}
+article {margin:0 0 3rem;scroll-margin-block:1rem}
+.enhanced article {margin:0}
+article img {display:block;width:100%;height:auto;box-shadow:0 .8rem 2rem #092e2710}
+h2 {font-size:1.75rem;line-height:1.14;margin:1.1rem 0 .55rem}
+article p {margin:0 0 .8rem;color:var(--body)}
+article a {font-weight:650;color:var(--teal)}
+article a+a {margin-left:1rem}
+.mobile,[hidden] {display:none!important}
+footer {border-top:1px solid var(--rule);font-size:.93rem;flex-wrap:wrap;padding:1.5rem 0 2rem}
+footer a {font-weight:600}
+@media(min-width:53rem) and (max-height:850px) {
+  main {grid-template-columns:1fr minmax(20rem, min(36vw,51vh));gap:6%;padding-block:2rem;max-width:67rem}
+  h1 {font-size:clamp(2.85rem,5vw,4.1rem)}
+  .topics a {padding:.57rem .85rem}
+  .lead {font-size:1.12rem}
+}
+@media(max-width:52.99rem) {
+  header,footer {width:91%}
+  main {display:block;width:min(90%,33rem)}
+  header {padding-block:.9rem}
+  .brand {font-size:1.32rem;gap:.3rem}
+  .brand img {width:2.65rem}
+  .cta {font-size:.88rem;padding:.67rem 1rem}
+  h1 {font-size:clamp(2.2rem,9.5vw,3.65rem)}
+  .kicker {font-size:.7rem;margin-bottom:.8rem}
+  .lead {font-size:1rem;margin:1rem 0}
+  .enhanced .topics {display:none}
+  .enhanced .mobile {display:block!important;width:100%;min-height:3rem;border:1px solid #74857d;background:#fffdf7;color:var(--pine);font:inherit;font-weight:600;padding:.5rem}
+  .toolbar {margin-top:1rem}
+  footer {font-size:.86rem;gap:.8rem}
+}
+@media(max-width:360px) {.brand img{display:none}.cta{padding:.65rem .8rem}}
