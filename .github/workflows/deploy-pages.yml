@@ -45,6 +45,8 @@ jobs:
           persist-credentials: false
       - name: Verify the installer, prepare both sites and stamp the release
         id: build
+        env:
+          RELEASE_METADATA_TOKEN: ${{ github.token }}
         run: |
           python3 -I -B scripts/prepare_site.py "$GITHUB_SHA"
           echo "manifest=$(sha256sum _site/sky-release.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"

@@ -2,8 +2,10 @@
 import hashlib
 import io
 import json
+import os
 import re
 import sys
+import time
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -33,17 +35,32 @@ class ReleaseRedirects(HTTPRedirectHandler):
 
 
 def _get(url, limit):
-    req = Request(url, headers={"User-Agent": "Icarus-Sky-public-release-check"})
-    try:
-        with build_opener(ReleaseRedirects()).open(req, timeout=45) as response:
-            if response.status != 200:
-                raise ValueError("unexpected status")
-            data = response.read(limit + 1)
-    except HTTPError as error:
-        raise RuntimeError(f"GitHub release request failed (HTTP {error.code})") from None
-    except Exception:
-        # Redirects to release storage contain temporary query credentials.
-        raise RuntimeError("GitHub release request failed or was redirected off-site") from None
+    what = "release metadata" if url == API else "public installer asset"
+    for attempt in range(3):
+        req = Request(url, headers={"User-Agent": "Icarus-Sky-public-release-check",
+                                    "Cache-Control": "no-cache"})
+        # Restrict the job's read-only token to the exact GitHub API endpoint.
+        # Release downloads and all redirects must work without authentication.
+        if url == API and os.environ.get("RELEASE_METADATA_TOKEN"):
+            req.add_unredirected_header("Authorization", "Bearer " + os.environ["RELEASE_METADATA_TOKEN"])
+        try:
+            with build_opener(ReleaseRedirects()).open(req, timeout=35) as response:
+                if response.status != 200:
+                    raise ValueError("unexpected status")
+                data = response.read(limit + 1)
+            break
+        except HTTPError as error:
+            if error.code not in {403, 408, 429, 500, 502, 503, 504} or attempt == 2:
+                raise RuntimeError(f"GitHub {what} failed (HTTP {error.code})") from None
+        except ValueError:
+            raise RuntimeError(f"Unexpected {what} response or redirect") from None
+        except OSError:
+            if attempt == 2:
+                raise RuntimeError(f"GitHub {what} unavailable") from None
+        except Exception:
+            raise RuntimeError(f"Could not retrieve {what}") from None
+        print(f"Retrying GitHub {what} after a transient failure", flush=True)
+        time.sleep(5 * (attempt + 1))
     if len(data) > limit:
         raise ValueError("GitHub release response exceeds its size limit")
     return data
