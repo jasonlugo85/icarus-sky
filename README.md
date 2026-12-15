@@ -50,7 +50,7 @@ Preview 4 passed both lookups on a physical Android phone connected to Xfinity W
 
 **Free Icarus Sky** includes Windows monitoring, Activity Lab, Demo mode, Learning Lab reports, and device-level Live DNS verification.
 
-**Icarus Pro for Windows** is available from C4 Industries for **$19.99 USD one time**. [Buy Icarus Pro on Payhip](https://payhip.com/b/ZkY5D)
+**Icarus Pro for Windows** is available from C4 Industries for **$19.99 USD one time**. [Buy Icarus Pro from C4 Industries](https://shop.c4industries26.com/b/ZkY5D) · [30-day refund policy](https://c4industries26.com/about/#refunds)
 
 - **DNS Receipt Comparison.** Compare two saved Preview 6 receipt text files to see what changed between DNS checks.
 - **Investigation Reports.** Review locally recorded findings from the last 24 hours, 7 days, or 30 days and export a redacted summary to share.
