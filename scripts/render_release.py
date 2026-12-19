@@ -2,6 +2,8 @@
 
 import re
 
+from verified_release import DIRECT, DIRECT_SUM
+
 
 BASE_TAG = "v0.1.0-preview.11"
 BASE_SHA256 = "046067854e2a73751665b72fbc47f930c22e19e284b3babc042366bda33fb130"
@@ -17,8 +19,11 @@ def _extras(tag, version, preview, assets):
     guides = [f"Windows-{version}-Guide.txt", "Windows-Guide.txt", "Windows-Setup-Guide.txt"]
     if preview is not None:
         guides.insert(0, f"Windows-Preview-{preview}-Guide.txt")
+    # Legacy text guides for Preview 11/12 ask customers to run commands.
+    if preview in (11, 12) and version == "0.1.0":
+        guides = ["Windows-Easy-Setup.txt"]
     guide = next((name for name in guides if name in assets), None)
-    options = [(guide, "Windows setup guide"), ("WebView2-LICENSE.txt", "WebView2 license"),
+    options = [(guide, "Printable setup steps"), ("WebView2-LICENSE.txt", "WebView2 license"),
                ("WebView2-NOTICE.txt", "Third-party notices")]
     return " · ".join(f'<a href="{DOWNLOAD}{tag}/{name}">{label}</a>'
                       for name, label in options if name and name in assets)
@@ -37,7 +42,12 @@ def render(files, release):
     if tag == BASE_TAG:
         if digest != BASE_SHA256 or BASE_SHA256.encode() not in files[WINDOWS]:
             raise ValueError("Preview 11 checksum differs from the reviewed release")
-        return
+
+    direct = release.get("direct_sha256")
+    if direct is not None and (not re.fullmatch(r"[0-9a-f]{64}", direct)
+                               or not 0 < release["direct_size"] <= 128 * 1024 * 1024
+                               or not {DIRECT, DIRECT_SUM} <= set(release["assets"])):
+        raise ValueError("Invalid standalone installer metadata")
 
     label = version if preview is None else f"Preview {preview}"
     software_version = version if preview is None else f"{version} {label}"
@@ -45,7 +55,7 @@ def render(files, release):
     downloads = DOWNLOAD + tag + "/"
     extras = _extras(tag, version, preview, release["assets"])
     notes_link = f'<a href="{notes}">release notes</a>'
-    unsigned_setup = tag == "v0.1.0-preview.12"
+    unsigned_setup = tag in {BASE_TAG, "v0.1.0-preview.12"}
     unsigned_notice = f"Icarus Sky {label} is unsigned. Windows may show “Unknown publisher.”"
     changes = {}
     for path in (HOME, WINDOWS, "coverage/index.html", "demo/index.html"):
@@ -66,15 +76,12 @@ def render(files, release):
                                     f'"softwareVersion": "{software_version}"')
             else:
                 pattern = r"<p>For the installed app, see the additional release files\.\s*" + group + "</p>"
-                new = "<p>" + extras + "</p>" if extras else ""
+                new = ('<details class="guide-note"><summary>Optional release files and notices</summary>'
+                       '<p>' + extras + '</p></details>') if extras else ""
                 text = text.replace(BASE_SHA256, digest)
-                if unsigned_setup:
-                    text = text.replace("download the free Preview 11 ZIP, extract it and open the installer.",
-                                        f"download the free Sky {label} ZIP. {unsigned_notice} "
-                                        '<a href="#verify">Check the ZIP before you open it</a>.')
-                else:
-                    text = text.replace("The setup file is unsigned, so Windows may show a publisher warning.",
-                                        f"If Windows shows a warning, check the {notes_link} before continuing.")
+                text = text.replace("Icarus Sky Preview 11 is unsigned. Windows may show “Unknown publisher.”",
+                                    unsigned_notice if unsigned_setup else
+                                    f"Check the {notes_link} for the installer’s signing status.")
             text, count = re.subn(pattern, new, text)
             if count != 1:
                 raise ValueError(f"{path}: review the optional Windows download links")
@@ -87,7 +94,38 @@ def render(files, release):
             if unsigned_setup:
                 required.append(unsigned_notice)
             required.append(f'"softwareVersion": "{software_version}"' if path == HOME else digest)
-            if BASE_TAG in text or any(value not in text for value in required):
+            if direct:
+                url = downloads + DIRECT
+                zip_url = downloads + SETUP + ".zip"
+                # Keep the alternate ZIP and its digest even when setup is the main button.
+                text = text.replace(f'href="{zip_url}" data-sky-download',
+                                    f'href="{url}" data-sky-download')
+                text = text.replace(f'"downloadUrl": "{zip_url}"', f'"downloadUrl": "{url}"')
+                text = text.replace("Download free Windows ZIP", "Download free Windows installer")
+                text = text.replace(f"{size / 1_000_000:.1f} MB", f"{release['direct_size'] / 1_000_000:.1f} MB")
+                text = text.replace("Save the ZIP from GitHub", f"Save <strong>{DIRECT}</strong> from GitHub")
+                text = text.replace("Download the free setup ZIP", "Download the free Windows installer")
+                text = text.replace("Check the ZIP before you open it", "Check the file before you open it")
+                text = text.replace('accept=".zip"', 'accept=".exe,.zip"')
+                text = text.replace("Select the ZIP you downloaded", "Select the installer or ZIP you downloaded")
+                if path == WINDOWS:
+                    text = re.sub(r'<li id="sky-start">.*?</li>',
+                                  f'<li id="sky-start">In Downloads, double-click <strong>{DIRECT}</strong>.</li>', text)
+                    text = text.replace("<!-- sky-zip-help -->",
+                                        '<details class="guide-note"><summary>Did you download a Sky ZIP?</summary>'
+                                        '<p id="sky-zip">Right-click the ZIP in Downloads and choose <strong>Extract All</strong>. '
+                                        'In the new folder, double-click <strong>Install Icarus Sky.exe</strong>. '
+                                        'Continue with step 2 above. You don’t need another download.</p></details>')
+                    required.extend(['id="sky-zip"', f'double-click <strong>{DIRECT}</strong>'])
+                text = text.replace("<!-- direct-fingerprint -->",
+                                    f'<p>{DIRECT} · <a href="{url}.sha256">Installer checksum</a></p>'
+                                    f'<pre><code id="exe-sha256">{direct}</code></pre>')
+                text = text.replace("<!-- zip-alternative -->",
+                                    f'<a href="{url}.sha256">Installer checksum</a> · <a href="{zip_url}">ZIP version</a> · ')
+                required.append(f'href="{url}" data-sky-download')
+                if path == WINDOWS:
+                    required.extend([f'id="exe-sha256">{direct}</code>', url + ".sha256"])
+            if (tag != BASE_TAG and BASE_TAG in text) or any(value not in text for value in required):
                 raise ValueError(f"{path}: incomplete Windows release update")
 
         # Keep the independent Payhip edition, screenshots and historical test results unchanged.

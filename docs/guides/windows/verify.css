@@ -1,0 +1,71 @@
+.zip-check {
+    background:
+        linear-gradient(119deg, transparent 75%, #ffffff06 75.2%, transparent 89%),
+        radial-gradient(ellipse at top right, #306657, transparent 76%), #0c302c;
+}
+.zip-top, .zip-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.zip-top svg { color: #ffcf85; flex: none; }
+.zip-top strong {
+    display: block;
+    font: 540 clamp(1.65rem, 3vw, 2.05rem)/1.15 var(--display);
+    letter-spacing: -.025em;
+}
+.zip-top span { color: #cce3d8; font-size: .96rem; }
+.zip-actions {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #87afa4;
+    flex-wrap: wrap;
+}
+.zip-pick {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: .7rem 1.15rem;
+    min-height: 3rem;
+    font-weight: 700;
+    background: #ffcf85;
+    color: #102c26;
+}
+.zip-pick:focus-within { outline: 3px solid #fffdf7; outline-offset: 4px; }
+.zip-pick:hover { background: #ffe0ae; }
+.zip-pick input {
+    cursor: pointer;
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+.zip-pick input::file-selector-button { cursor: pointer; }
+#zip-privacy { flex: 1 1 14rem; font-size: .94rem; line-height: 1.45; }
+#zip-status:not(:empty) { margin-top: 1.25rem; overflow-wrap: anywhere; }
+#zip-status strong { display: block; margin-bottom: .25rem; font-size: 1.1rem; }
+[data-result="stop"] #zip-status strong { color: #ffcf9f; }
+[data-result="match"] #zip-status strong { color: #abf2cf; }
+#zip-next:not([hidden]) {
+    color: #ffdc9b;
+    display: inline-block;
+    margin-top: .55rem;
+    font-weight: 650;
+}
+.guide-note summary { font-weight: 650; color: var(--teal); cursor: pointer; }
+#sky-zip { scroll-margin-top: 7rem; }
+#manual-check code { font-family: var(--mono); }
+@media (max-width: 34rem) {
+    .zip-pick { width: 100%; }
+    .zip-top { gap: .65rem; }
+    .zip-top svg { width: 2rem; }
+}
+@media (forced-colors: active) {
+    .zip-pick { border: 2px solid ButtonText; }
+}
+@media print {
+    .zip-check { display: none; }
+}

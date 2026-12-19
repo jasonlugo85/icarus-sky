@@ -198,11 +198,11 @@
           <ul>
             <li>See which devices your PC detects and check for changes to your Wi-Fi settings.</li>
             <li>Compare your PC’s Wi-Fi activity and app connections in Activity Lab. If you use AdGuard Home, check which devices send it requests.</li>
-            <li>Practice in the Learning Lab and save your results as a PDF.</li>
+            <li>Inspect a saved packet capture, practice in the Learning Lab and save lab results as a PDF.</li>
           </ul>
-          <a class="btn green" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip">Download free Windows ZIP · 22.7 MB</a>
-          <p class="delivery">Get the installer from GitHub. Extract the ZIP, then open <strong>Install Icarus Sky.exe</strong>. No payment or activation code required.</p>
-          <div class="edition-links"><a href="guides/windows/">Windows setup</a><a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.sha256">SHA-256 checksum</a><a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">Preview 11 release notes</a></div>
+          <a class="btn green" href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip" data-sky-download>Download free Windows ZIP · 22.7 MB</a>
+          <p class="delivery">Save the ZIP from GitHub, then <a href="guides/windows/#verify">check your download</a> before opening it. No payment, activation code or commands required.</p>
+          <div class="edition-links"><a href="guides/windows/#start-demo">How to install Sky</a><a href="https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.11">Preview 11 release notes</a></div>
         </article>
         <article id="pro">
           <h3>Icarus Pro</h3>
@@ -214,8 +214,8 @@
             <li>Share a 24-hour, 7-day, or 30-day report without device addresses or raw DNS history.</li>
           </ul>
           <a class="btn green" href="https://shop.c4industries26.com/b/ZkY5D">Buy Icarus Pro from C4 Industries</a>
-          <p class="delivery">Digital download only. Your Payhip receipt links to the Windows installer ZIP, checksum and activation code. No shipping or subscription. <a href="about/#refunds">30-day refund policy</a></p>
-          <div class="edition-links"><a href="demo/#pro-change-example">Try a Pro comparison free</a><a href="guides/windows/#pro-setup">Activate Pro</a><a href="about/#orders">Order help</a></div>
+          <p class="delivery">Already bought Pro? Open your Payhip receipt. Download only <strong>Icarus-Pro-Windows-Setup-Preview10.zip</strong> and <a href="guides/windows/#verify">check the ZIP</a>. Your code is on the download page.</p>
+          <div class="edition-links"><a href="guides/windows/#pro-setup">Install and activate Pro</a><a href="about/#orders">Order help</a><a href="about/#refunds">30-day refund policy</a></div>
         </article>
       </div>
       <div class="save-setup" hidden>
@@ -223,7 +223,10 @@
         <button type="button" id="copy-setup">Copy setup link</button>
         <span id="copy-status" role="status"></span>
       </div>
-      <p class="install-note"><strong>Before installing</strong> &nbsp; Both installers are unsigned. Windows may show “Unknown publisher.” <a href="guides/windows/#verify">Learn how to verify the download</a>.<br><a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Windows-Preview-11-Guide.txt">Setup corrections</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/WebView2-LICENSE.txt">WebView2 license</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/WebView2-NOTICE.txt">Third-party notices</a></p>
+      <p class="install-note"><strong>Before installing</strong> &nbsp; Both installers are unsigned. Windows may show “Unknown publisher.” If Windows blocks setup, stop and leave its protections on. <a href="guides/windows/#verify">Check your file in your browser</a>.</p>
+      <details><summary>Optional Sky downloads and technical details</summary>
+        <p><!-- zip-alternative --><a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.sha256">ZIP checksum</a><br><a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Windows-Preview-11-Guide.txt">Setup corrections</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/WebView2-LICENSE.txt">WebView2 license</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/WebView2-NOTICE.txt">Third-party notices</a></p>
+      </details>
     </section>
 
     <section id="support" class="help" aria-labelledby="help-title">
@@ -247,7 +250,7 @@
           <details><summary>Do I need Pro to check a new device?</summary><p>No. The free Windows app flags new devices your PC detects. With Pro, you can compare saved network tests and share reports. <a href="demo/#pro-change-example">See an example before buying</a>.</p></details>
           <details><summary>What does AdGuard Home show?</summary><p>DNS translates a website name into a network address. AdGuard Home is an optional service you run at home to handle those requests. Live DNS shows domain names sent to that service. Apps also make requests in the background. A lookup alone can’t tell you which pages someone visited. <a href="https://adguard-dns.io/kb/adguard-home/overview/">Read about AdGuard Home</a>.</p></details>
           <details><summary>Do I need Docker?</summary><p>No. Docker gives programs separate spaces called containers. If you use the optional Docker tools, Icarus Sky can check whether its test container is isolated from the network. <a href="https://docs.docker.com/learn/content/what-is-a-container/">How containers work</a>.</p></details>
-          <details><summary>How do I update Icarus Pro?</summary><p>Open your original Payhip receipt, download the Preview 10 ZIP and matching checksum, and follow the <a href="guides/windows/#pro-setup">Pro setup guide</a>. Keep your existing activation code.</p></details>
+          <details><summary>How do I update Icarus Pro?</summary><p>Open the download link in your original Payhip receipt. Choose <strong>Icarus-Pro-Windows-Setup-Preview10.zip</strong> and follow the <a href="guides/windows/#pro-setup">Pro setup guide</a>. You can keep using your activation code.</p></details>
         </div>
       </div>
     </section>

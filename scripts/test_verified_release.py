@@ -131,6 +131,61 @@ class WindowsRelease(unittest.TestCase):
             prepare_site.build(self.commit)
         self.assertFalse(Path("_site").exists())
 
+    def add_direct(self, payload, *, checksum=True):
+        metadata = json.loads(self.responses[release.API])
+        self.direct_hash = sha256(payload).hexdigest()
+        additions = {release.DIRECT: payload}
+        if checksum:
+            additions[release.DIRECT_SUM] = f"{self.direct_hash}  {release.DIRECT}\n".encode()
+        for name, data in additions.items():
+            metadata[1]["assets"].append({"name": name, "state": "uploaded", "size": len(data)})
+            self.responses[release.DOWNLOAD + self.tag + "/" + name] = data
+        self.responses[release.API] = json.dumps(metadata).encode()
+
+    def test_direct_installer_and_fallback_zip(self):
+        self.publish_fixture(self.digest)
+        with ZipFile(io.BytesIO(self.archive)) as archive:
+            self.add_direct(archive.read(release.INSTALLER))
+        prepare_site.build(self.commit)
+        manifest = json.loads(Path("_site/sky-release.json").read_bytes())
+        self.assertEqual(manifest["windows"]["direct_sha256"], self.direct_hash)
+        for route in ("", "guides/windows/"):
+            page = manifest["html"][route + "index.html"]
+            self.assertIn('Icarus-Sky-Setup.exe" data-sky-download', page)
+            self.assertIn("Icarus-Sky-Windows-Setup.zip", page)
+            self.assertNotIn("Get-FileHash", page)
+            self.assertNotIn("Sky Preview 11", page)
+            check_live.check(check_live.IO, route, page.encode(), self.commit,
+                             manifest["files"], manifest["windows"])
+        guide = manifest["html"]["guides/windows/index.html"]
+        self.assertIn(f'id="sky-sha256">{self.digest}</code>', guide)
+        self.assertIn(f'id="exe-sha256">{self.direct_hash}</code>', guide)
+        self.assertIn("Icarus Pro Preview 10 is unsigned", guide)
+        self.assertIn('accept=".exe,.zip"', guide)
+        self.assertLess(guide.index('id="verify"'), guide.index('id="start-demo"'))
+
+    def test_reject_different_exe_even_with_matching_sidecar(self):
+        self.publish_fixture(self.digest)
+        self.add_direct(b"MZ different")
+        with self.assertRaisesRegex(ValueError, "standalone setup differs"):
+            prepare_site.build(self.commit)
+        self.assertFalse(Path("_site").exists())
+
+    def test_reject_exe_missing_checksum(self):
+        self.publish_fixture(self.digest)
+        self.add_direct(b"MZ", checksum=False)
+        with self.assertRaisesRegex(ValueError, "missing published"):
+            release.latest()
+
+    def test_reject_corrupt_exe_checksum(self):
+        self.publish_fixture(self.digest)
+        with ZipFile(io.BytesIO(self.archive)) as archive:
+            self.add_direct(archive.read(release.INSTALLER))
+        self.responses[release.DOWNLOAD + self.tag + "/" + release.DIRECT_SUM] = (
+            "0" * 64 + "  " + release.DIRECT + "\n").encode()
+        with self.assertRaisesRegex(ValueError, "standalone setup differs"):
+            release.latest()
+
     def test_unpublished_event_tag_is_rejected(self):
         self.publish_fixture(self.digest)
         with self.assertRaisesRegex(ValueError, "requested tag missing"):

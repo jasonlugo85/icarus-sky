@@ -1,17 +1,18 @@
 # Icarus Sky
 
-Icarus Sky is a Windows 11 app that shows devices your PC has seen on home Wi‑Fi and flags changes worth checking. Start with the interactive browser demo to see how it works on a fictional home network.
+Icarus Sky helps you answer “Which devices has my Windows PC detected on my home Wi-Fi?” and “What’s changed since my last check?” Try adding a tablet to the fictional network in the browser demo. No installation or account is needed for the demo.
 
-**[Download free Windows Setup Preview 12](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.12/Icarus-Sky-Windows-Setup.zip)** · [Try the demo in your browser](https://jasonlugo85.github.io/icarus-sky/demo/) · [Project website](https://jasonlugo85.github.io/icarus-sky/)
+**[Get free Icarus Sky for Windows](https://c4industries26.com/#download)** · [Try the browser demo](https://c4industries26.com/demo/) · [Already bought Icarus Pro?](https://c4industries26.com/guides/windows/#pro-setup)
+
+On a **Windows 11 x64** PC, use the free download button, then [check the file in your browser](https://c4industries26.com/guides/windows/#verify). You only need one download. There are no commands to type. Sky is free and needs no activation code.
 
 **What changed in Preview 12?** The free Windows installer now includes corrected setup instructions, the WebView2 loader license and third-party notices. The app and its features are unchanged from Preview 11. If you already use Preview 11, you can keep using it.
 
-**The Windows installer is unsigned.** Windows may show **Unknown publisher**. [Verify the ZIP](#verify-the-windows-download) before opening it.
+**The Windows installers are unsigned.** Windows may show **Unknown publisher**. If Windows blocks setup, stop and leave its protections on.
 
-**Requirements**  
-Windows 11 x64. Setup includes the Python components the app needs. Live monitoring uses Windows PowerShell 5.1, included with Windows 11. Microsoft’s WebView2 Runtime displays the dashboard inside the Windows app. You can keep Google Chrome as your default browser. The built-in Windows dashboard is available when WebView2 cannot load.
+Setup includes the components the app needs. You can keep Chrome as your default browser. [Windows requirements and setup help](https://c4industries26.com/guides/windows/)
 
-[![Icarus Sky Demo dashboard showing sample Wi-Fi status, traffic, and findings](screenshots/v0.1.0-preview.1/Icarus-Sky-Dashboard.jpg)](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.2#screenshots)
+[![Icarus Sky Preview 10 dashboard with fictional Wi-Fi devices and network changes](docs/assets/dashboard-preview10.jpg)](https://jasonlugo85.github.io/icarus-sky/demo/)
 
 ## Try Activity Lab
 
@@ -21,26 +22,22 @@ In the free Windows desktop monitor, open **Activity Lab → This PC** to check 
 
 The Wi-Fi meter covers this PC, including local traffic. An open app connection and a simultaneous lookup alone cannot identify which app requested a domain. Review reports only for your own devices or with permission. [Read the Activity Lab guide](https://jasonlugo85.github.io/icarus-sky/guides/windows/#activity-lab)
 
+## Verify the Windows download
+
+1. Open [Check your download](https://c4industries26.com/guides/windows/#verify) in Chrome or Edge. Select the file you just saved in **Downloads**. Skip the separate `.sha256` files.
+2. Look for a match for your edition and version. The check runs on your device. It compares your file with the published copy and cannot confirm who published it or scan it for malware.
+3. If the check fails or shows the wrong edition, leave the file closed. Get a fresh copy from the free download page or your original Payhip receipt for Pro. [Get help](https://c4industries26.com/about/#orders)
+
+[Preview 12 release notes](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.12) · [Repository tags](https://github.com/jasonlugo85/icarus-sky/tags)
+
 ## Try Demo mode
 
 [Open the browser demo](https://jasonlugo85.github.io/icarus-sky/demo/) in Google Chrome or Microsoft Edge. Use **Monitor** to add fictional devices and generate DNS requests, **Respond** to investigate a router change, and **Learn** to practice recording your findings. Follow these steps to try the Windows app’s Demo mode.
 
-1. Right-click **Icarus-Sky-Windows-Setup.zip** (22.7 MB) in File Explorer and choose **Extract All**.
-2. Open the extracted folder and double-click **Install Icarus Sky.exe**. Choose a setup language and follow the prompts. Setup installs the app files and creates Start menu shortcuts.
+1. After [checking the download](#verify-the-windows-download), find your file in **Downloads**. For **Icarus-Sky-Setup.exe**, double-click the file. For the **Sky ZIP**, right-click it, choose **Extract All**, and open **Install Icarus Sky.exe** in the new folder.
+2. Choose a setup language and follow the prompts.
 3. Leave **Open the demo when I finish** selected and click **Finish**. Open **Learn → DNS recovery** to practice comparing a tablet’s DNS lookups before and after a simulated router change.
 4. Select **Monitor** to return to the dashboard, then open **Network** to check devices or Live DNS.
-
-## Verify the Windows download
-
-Save the [SHA-256 checksum file](https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.12/Icarus-Sky-Windows-Setup.sha256) next to the setup ZIP. Open PowerShell in that folder and run the following command.
-
-```powershell
-(Get-FileHash -LiteralPath .\Icarus-Sky-Windows-Setup.zip -Algorithm SHA256).Hash
-```
-
-Compare the result with the checksum file and the Preview 12 **Windows ZIP SHA-256** value `36b1c7cbfe36897b650103aaeb60d57ae6f1d061fa03b8b26d7a2665e789ac96`. Letter case can differ. If the values differ, do not open the ZIP. This check covers file integrity only.
-
-[Preview 12 release notes](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.12) · [Repository tags](https://github.com/jasonlugo85/icarus-sky/tags)
 
 ## Monitor your home Wi‑Fi
 
@@ -56,17 +53,19 @@ Preview 4 passed both lookups on a physical Android phone connected to Xfinity W
 
 **Free Icarus Sky** includes Windows monitoring, Activity Lab, Demo mode, Learning Lab reports, and device-level Live DNS verification.
 
+**Both editions** include Packet Viewer. Open a saved capture to inspect the headers of individual packets, the small pieces of data that devices exchange. [Inspect sample packets in the demo](https://jasonlugo85.github.io/icarus-sky/demo/#sample-packets)
+
 **Icarus Pro for Windows** is available from C4 Industries for **$19.99 USD one time**. [Buy Icarus Pro from C4 Industries](https://shop.c4industries26.com/b/ZkY5D) · [30-day refund policy](https://c4industries26.com/about/#refunds)
 
-- **DNS Receipt Comparison.** Compare two saved Preview 6 receipt text files to see what changed between DNS checks.
+- **DNS Receipt Comparison.** Compare two text receipts saved in Pro for the same device to see what changed between DNS checks.
 - **Investigation Reports.** Review locally recorded findings from the last 24 hours, 7 days, or 30 days and export a redacted summary to share.
 - **Review a network change.** Compare DNS evidence from the same device before and after a change. See what the later test confirmed, what to check again, and save a report with optional packet totals.
-- **Packet Viewer and Capture Comparison.** Inspect saved packet headers and compare changes in traffic groups, packet counts, and bytes. [See what a packet is in the browser demo](https://jasonlugo85.github.io/icarus-sky/demo/#sample-packets)
+- **Capture Comparison.** Compare two saved captures to see which groups of connections appeared or disappeared and how their packet and byte counts changed.
 
-After checkout, extract **Icarus-Pro-Windows-Setup-Preview10.zip** from Payhip and open **Install Icarus Pro.exe**. In Demo, open **Learn → DNS recovery** to try the same exercise. Use the activation code from your Payhip receipt for Pro. [Set up Icarus Pro on Windows](https://jasonlugo85.github.io/icarus-sky/guides/windows/#pro-setup)
+Open the link in your Payhip receipt. Download only **Icarus-Pro-Windows-Setup-Preview10.zip** and keep the page open for your activation code. [Check the ZIP](#verify-the-windows-download), right-click it and choose **Extract All**. Open **Install Icarus Pro.exe** in the new folder. After setup, open **License** in Pro, paste your code, choose **Activate** and look for **Activated**. [Step-by-step Pro setup](https://c4industries26.com/guides/windows/#pro-setup)
 
 ## Help test the preview
 
-Verify the ZIP, open Demo, and try **Learn → DNS recovery**. Share which step you reached. If you already use Live DNS, you can also check a second device you manage under **Network → Live DNS → Device coverage**. [Share Windows test results](https://github.com/jasonlugo85/icarus-sky/issues/new?template=windows-preview.yml)
+Check your download, open Demo, and try **Learn → DNS recovery**. Share which step you reached. If you already use Live DNS, you can also check a second device you manage under **Network → Live DNS → Device coverage**. [Share Windows test results](https://github.com/jasonlugo85/icarus-sky/issues/new?template=windows-preview.yml)
 
 Keep public feedback free of Wi-Fi and device names, addresses, browsing history, credentials, personal paths, and full logs. [Report a vulnerability privately](https://github.com/jasonlugo85/icarus-sky/security/advisories/new)

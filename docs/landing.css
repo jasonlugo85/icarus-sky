@@ -215,7 +215,14 @@ body:has(dialog[open]) {overflow:hidden}
 .tour-options .tour-links a {margin:0}
 .save-setup {display:none}
 .versions .btn {white-space:normal;text-align:center;max-width:100%}
-.versions .delivery { margin-top:1rem; font-size:.96rem; line-height:1.55; color:#39514c; max-width:54ch }
+.versions .delivery { margin-top:1rem; font-size:1rem; line-height:1.55; color:#39514c; max-width:54ch; overflow-wrap:anywhere }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width:44.01rem) {
+    .versions { row-gap:0; grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .versions article { display:grid; grid-row:span 7; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr); justify-items:start; row-gap:0 }
+    .versions article .btn { align-self:start }
+  }
+}
 @media (max-width:56rem),(pointer:coarse) {
   .save-setup:not([hidden]) {margin-top:1.6rem;display:flex;align-items:center;gap:.3rem 1rem;flex-wrap:wrap;border-left:3px solid #287263;background:var(--sage);padding:.9rem 1rem}
   .save-setup button {text-decoration:underline;padding-block:.6rem;font-weight:650;color:#105744}

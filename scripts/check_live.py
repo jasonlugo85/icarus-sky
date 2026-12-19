@@ -17,7 +17,8 @@ ROOTS = (IO, COM, WWW)
 PAGES = ("", "about/", "demo/", "coverage/", "families/", "guides/android/",
          "guides/windows/", "guides/dns-logs/", "guides/unknown-device/")
 MAPS = ("sitemap.xml", "sitemap.txt")
-ASSETS = ("about/publisher.css", "demo/demo.js", "demo/practice-lab.js", "demo/activity-lab.js",
+ASSETS = ("about/publisher.css", "guides/windows/verify.js", "guides/windows/verify.css",
+          "demo/demo.js", "demo/practice-lab.js", "demo/activity-lab.js",
           "demo/network-lab.js", "families/tour.js", "assets/sky-tour/sky-tour-01.jpg")
 MANIFEST = "sky-release.json"
 PATHS = PAGES + MAPS + ASSETS
@@ -104,6 +105,12 @@ def check(root, path, data, commit, files, windows):
                     raise ValueError("installer links do not match the verified release")
             if path and windows["sha256"].encode() not in data:
                 raise ValueError("published Windows checksum differs from the verified release")
+            if "direct_sha256" in windows:
+                setup = f'https://github.com/jasonlugo85/icarus-sky/releases/download/{windows["tag"]}/Icarus-Sky-Setup.exe'
+                if f'href="{setup}" data-sky-download'.encode() not in data:
+                    raise ValueError("direct Windows download is missing or stale")
+                if path and f'id="exe-sha256">{windows["direct_sha256"]}</code>'.encode() not in data:
+                    raise ValueError("direct Windows checksum differs from the verified installer")
     elif path in MAPS:
         if path.endswith(".xml"):
             urls = {e.text for e in ElementTree.fromstring(data).iterfind(".//{*}loc")}

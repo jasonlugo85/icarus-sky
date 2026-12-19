@@ -16,16 +16,31 @@ also affect C4.
 
 ## Free Windows downloads
 
+Run `python -I -B scripts/test_verified_release.py -v` and
+`node scripts/test_checker.cjs` locally. The checker tests use synthetic data.
+For Preview 12, attach the optional `Windows-Easy-Setup.txt` once the standalone
+installer is available. It supersedes the original command-line guide on the
+website. Review both the printed version names and the Payhip checksum when
+either edition changes. Never include a paid package in the public site.
+
 1. Prepare a draft GitHub release using `vX.Y.Z-preview.N` or `vX.Y.Z`.
    Use a tag that includes the release workflow. Choose an increasing version.
 2. Attach `Icarus-Sky-Windows-Setup.zip` containing `Install Icarus Sky.exe`
    at the archive root. Add `Icarus-Sky-Windows-Setup.sha256` with the 64-digit
    ZIP SHA-256, two spaces and the exact ZIP filename on a single line.
-3. Publish the verified draft. **Verify public Sky release** checks the highest
+3. To enable direct downloads, attach a byte-for-byte copy of that installer
+   named `Icarus-Sky-Setup.exe` and `Icarus-Sky-Setup.exe.sha256` with its own
+   lowercase SHA-256, two spaces and the exact standalone filename. Keep the ZIP
+   and ZIP checksum attached. The site uses the ZIP if both extra files are absent.
+   Missing, incomplete or mismatched pairs stop publication. Never attach Pro files.
+4. Publish the verified draft. **Verify public Sky release** checks the highest
    supported public version, including previews. Its successful completion
    triggers **Deploy Icarus Sky to GitHub Pages** on the protected main branch.
    The build verifies the download again and updates the free download links,
    version, size, checksum and release notes. Payhip remains independent.
+   For a previously published release, run the verification workflow again after
+   both uploads finish. Confirm the download button and browser check for each
+   edition before updating the release text. Keep signing notices current.
 
 The verifier checks integrity and packaging. It does not sign or run installers.
 Keep the Preview 11 source placeholders and its reviewed checksum in sync with

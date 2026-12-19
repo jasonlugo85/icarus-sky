@@ -164,8 +164,11 @@ def build(commit):
     # The custom domain needs a single, coherent read while CDN caches switch.
     # Include the exact tagged HTML so a fresh manifest never requires older pages.
     html = {name: files[name].decode("utf-8") for name in pages}
+    windows = {"tag": tag, "sha256": digest}
+    if "direct_sha256" in release:
+        windows["direct_sha256"] = release["direct_sha256"]
     manifest = json.dumps({"commit":commit, "files":hashes, "html":html,
-                           "windows":{"tag":tag, "sha256":digest}},
+                           "windows":windows},
                           ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     if len(manifest) > 512 * 1024:
         raise ValueError("Release manifest exceeds the .com reader's 512 KiB limit")

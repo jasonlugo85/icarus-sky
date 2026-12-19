@@ -18,6 +18,8 @@ DOWNLOAD = f"https://github.com/{REPO}/releases/download/"
 ZIP = "Icarus-Sky-Windows-Setup.zip"
 CHECKSUM = "Icarus-Sky-Windows-Setup.sha256"
 INSTALLER = "Install Icarus Sky.exe"
+DIRECT = "Icarus-Sky-Setup.exe"
+DIRECT_SUM = DIRECT + ".sha256"
 FLOOR = "v0.1.0-preview.11"
 NUMBER = r"(0|[1-9][0-9]*)"
 TAG = re.compile(rf"v{NUMBER}\.{NUMBER}\.{NUMBER}(?:-preview\.{NUMBER})?")
@@ -98,11 +100,12 @@ def _verify_zip(data):
                 raise ValueError()
             if archive.namelist().count(INSTALLER) != 1:
                 raise ValueError()
-            with archive.open(INSTALLER) as installer:
-                if installer.read(2) != b"MZ":
-                    raise ValueError()
+            installer = archive.read(INSTALLER)
+            if not installer.startswith(b"MZ"):
+                raise ValueError()
             if archive.testzip() is not None:
                 raise ValueError()
+            return installer
     except Exception:
         raise ValueError(f"Invalid ZIP or missing valid {INSTALLER}") from None
 
@@ -132,9 +135,18 @@ def latest(required_tag=""):
     data, digest = _asset(tag, assets, ZIP, 128 * 1024 * 1024)
     if digest != line.group(1).decode("ascii").lower():
         raise ValueError(f"{tag} ZIP does not match its SHA-256 checksum")
-    _verify_zip(data)
-    return {"tag": tag, "sha256": digest, "size": len(data), "assets": set(assets),
-            "version": f"{major}.{minor}.{patch}", "preview": None if stable else preview}
+    installer = _verify_zip(data)
+    result = {"tag": tag, "sha256": digest, "size": len(data), "assets": set(assets),
+              "version": f"{major}.{minor}.{patch}", "preview": None if stable else preview}
+    if DIRECT in assets or DIRECT_SUM in assets:
+        # Only advertise the standalone download if it is exactly the tested ZIP member.
+        direct, direct_hash = _asset(tag, assets, DIRECT, 128 * 1024 * 1024)
+        sidecar, _ = _asset(tag, assets, DIRECT_SUM, 256)
+        if direct != installer or sidecar.splitlines() != [f"{direct_hash}  {DIRECT}".encode("ascii")]:
+            raise ValueError(f"{tag} standalone setup differs from the verified ZIP or checksum")
+        result["direct_sha256"] = direct_hash
+        result["direct_size"] = len(direct)
+    return result
 
 
 if __name__ == "__main__":
