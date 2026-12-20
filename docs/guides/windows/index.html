@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../guides.css">
     <link rel="stylesheet" href="verify.css">
-    <script src="verify.js" defer></script>
+    <script src="verify.js?v=12-2" defer></script>
 </head>
 <body>
     <a class="skip" href="#main-content">Skip to content</a>
@@ -106,7 +106,7 @@
 
                 <section id="verify" aria-labelledby="verify-heading">
                     <h2 id="verify-heading">Check your download</h2>
-                    <p>Select the ZIP you downloaded for free Sky or your lifetime copy of Pro. Look for your edition and version in the result before opening the file. You can skip the separate <code>.sha256</code> file.</p>
+                    <p>Select the ZIP you downloaded. Look for your edition and version in the result before opening the file. You can skip the separate <code>.sha256</code> file.</p>
                     <div class="guide-tool zip-check" id="zip-check" hidden>
                         <div class="zip-top">
                             <svg viewBox="0 0 40 44" width="40" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
@@ -115,7 +115,7 @@
                             </svg>
                             <div>
                                 <strong>Windows download check</strong>
-                                <span id="zip-editions">Sky Preview 11 · Pro Preview 12</span>
+                                <span id="zip-editions">Sky Preview 11 · Pro Preview 12 · Lifetime and monthly</span>
                             </div>
                         </div>
                         <div class="zip-actions">
@@ -129,7 +129,7 @@
                         <a id="zip-next" hidden></a>
                     </div>
                     <p id="zip-fallback">The file checker couldn’t start. Open this guide in an up-to-date version of Chrome or Edge with JavaScript enabled, or <a href="../../about/#orders">contact C4 for help</a>.</p>
-                    <p>A match means your file is identical to the published copy. This check does not scan for malware. To verify who signed the installer, follow the steps below. <strong>If Windows blocks setup, stop and leave its protections on.</strong> <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">About Windows warnings</a></p>
+                    <p>A match means your file is identical to a reviewed copy listed below. This check does not scan for malware. To verify who signed the installer, follow the steps below. <strong>If Windows blocks setup, stop and leave its protections on.</strong> <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">About Windows warnings</a></p>
                     <h3 id="publisher">Check the publisher before opening setup</h3>
                     <ol>
                         <li>If you downloaded a ZIP, right-click it and choose <strong>Extract All</strong>. Open the new folder.</li>
@@ -143,15 +143,16 @@
                         <!-- direct-fingerprint -->
                         <p><a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip">Sky ZIP</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.sha256">ZIP checksum</a></p>
                         <pre><code id="sky-sha256">046067854e2a73751665b72fbc47f930c22e19e284b3babc042366bda33fb130</code></pre>
-                        <h3 id="pro-release">Icarus Pro Preview 12</h3>
+                        <h3 id="pro-release">Icarus Pro Preview 12 (lifetime)</h3>
                         <p>Expected SHA-256 from <code>Icarus-Pro-Preview-12-Signed.sha256</code> on your Payhip download page</p>
                         <pre><code id="pro-sha256">56b79fa4967a1dcc5468e34ce55e7ce49772924efac3c45698e08452d050ede1</code></pre>
+                        <!-- additional-fingerprints -->
                     </details>
                 </section>
 
                 <section id="start-demo" aria-labelledby="demo-heading">
                     <h2 id="demo-heading">Install Icarus Sky and open Demo</h2>
-                    <p>First, <a href="#verify">check your file</a>. If you downloaded Pro, use the <a href="#pro-setup">Pro setup steps</a>.</p>
+                    <p>First, <a href="#verify">check your file</a>. For Pro, use the steps for your <a href="#pro-setup">lifetime copy</a> or <a href="#pro-monthly-setup">monthly plan</a>.</p>
                     <ol>
                         <li id="sky-start">In Downloads, right-click the Sky ZIP, choose <strong>Extract All</strong> and open <strong>Install Icarus Sky.exe</strong> in the new folder.</li>
                         <li>Choose a language and select <strong>Next</strong>. Leave <strong>Create a desktop shortcut</strong> checked if you want one. Select <strong>Install</strong>. Setup is available in English, Spanish, French, German, Brazilian Portuguese, and Japanese. Icarus Sky itself opens in English.</li>
@@ -163,7 +164,7 @@
 
                 <section id="pro-setup" aria-labelledby="pro-setup-heading">
                     <h2 id="pro-setup-heading">Set up your lifetime copy of Icarus Pro</h2>
-                    <p>Keep your existing license. You don’t need a subscription to use it. <a href="../../#pro">Pro Monthly</a> uses a separate installer from the Payhip member area and a new code for each paid month. The file checker above covers free Sky and lifetime Pro downloads.</p>
+                    <p>Keep your existing license. You don’t need a subscription to use it. <a href="#pro-monthly-setup">Pro Monthly</a> uses a separate installer and activation codes.</p>
                     <p>Open the download link in your Payhip receipt. Choose just <strong>Icarus-Pro-Preview-12-Signed.zip</strong>. You can skip the older ZIPs and the files ending in <code>.sha256</code>. Keep the page open for your activation code.</p>
 
                     <p><strong>C4 Industries 26 LLC signed Icarus Pro Preview 12.</strong> <a href="#verify">Check the Pro ZIP and the publisher</a> before installing. Updating Pro? Close it first, then run setup from the same Windows account. Keep your existing activation code.</p>
@@ -181,6 +182,14 @@
                         <p><strong>Recover your activation code.</strong> Open the download link in your Payhip receipt to find your code. When contacting support, share the step that failed and keep your activation code private.</p>
                     </div>
                     <p>For purchase questions, see <a href="../../about/#orders">order help</a> or the <a href="../../about/#refunds">30-day refund policy for lifetime purchases</a>.</p>
+                </section>
+
+                <section id="pro-monthly-setup" aria-labelledby="pro-monthly-heading">
+                    <h2 id="pro-monthly-heading">Icarus Pro Monthly</h2>
+                    <p><a href="../../#pro">Check enrollment status and plan terms</a>. Checking a file never enrolls you. If you already own a lifetime license, keep using <a href="#pro-setup">your original download and code</a>.</p>
+                    <p>For members with a private trial or monthly code, use the ZIP from your Payhip member area. <a href="#verify">Check the ZIP and publisher</a>. Choose <strong>Extract All</strong>, then open <strong>Install Icarus Pro.exe</strong> from the extracted folder.</p>
+                    <p>Under <strong>License</strong>, paste your private trial code and select <strong>Activate</strong>. Check the end date. After each monthly payment, enter your new code using <strong>Replace license</strong> while your access is active or <strong>Activate</strong> if it has expired.</p>
+                    <p>Cancel anytime under <strong>Settings → Subscriptions</strong> in Payhip. Cancel before the trial ends to avoid the first charge. Uninstalling the app doesn’t cancel billing.</p>
                 </section>
 
                 <section id="test-feedback" aria-labelledby="test-feedback-heading">

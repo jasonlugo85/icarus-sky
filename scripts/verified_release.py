@@ -21,11 +21,19 @@ INSTALLER = "Install Icarus Sky.exe"
 DIRECT = "Icarus-Sky-Setup.exe"
 DIRECT_SUM = DIRECT + ".sha256"
 FLOOR = "v0.1.0-preview.11"
-# Only this reviewed reissue has a signed suffix. Never infer the publisher
+# Only these reviewed reissues have signed suffixes. Never infer the publisher
 # from an arbitrary release name or an uploader-supplied checksum.
 SIGNED_TAG = "v0.1.0-preview.12.signed"
 SIGNED_ZIP_SHA256 = "25696e0d6633253d671a3bce1ff5a15c2cd66e366b962dc1c4720f7202d8a00d"
 SIGNED_EXE_SHA256 = "2a385565742d967187c5c5dcfe14bd7d07587cf897c0e5d4c22fb11782bbfc33"
+REFRESH_TAG = "v0.1.0-preview.12.signed.2"
+SIGNED_REVISIONS = {SIGNED_TAG: 1, REFRESH_TAG: 2}
+# Reviewed Windows build 2026.12.20. Only the monthly ZIP's digest is public.
+REFRESH_PINS = {
+    "zip": "f74977422fb5f0cc8ff06ed1b91da5dd99190fd93488422eeb184bc07fe46e60",
+    "exe": "225a6cdfc720a7d6b2e8ff1dd4d33947910321151655ae33e0626d0e00cd6632",
+    "monthly": "e220138b00a7739e862e8131361f88db4e00c1d53e65a162a44d0d315e26ef67",
+}
 NUMBER = r"(0|[1-9][0-9]*)"
 TAG = re.compile(rf"v{NUMBER}\.{NUMBER}\.{NUMBER}(?:-preview\.{NUMBER})?")
 HASH_LINE = re.compile(rb"([0-9a-fA-F]{64})  " + re.escape(ZIP.encode()) + rb"(?:\r?\n)?")
@@ -74,7 +82,7 @@ def _get(url, limit):
 
 
 def _match(tag):
-    return TAG.fullmatch(tag.removesuffix(".signed") if tag == SIGNED_TAG else tag)
+    return TAG.fullmatch(tag.partition(".signed")[0] if tag in SIGNED_REVISIONS else tag)
 
 
 def _key(tag):
@@ -82,12 +90,24 @@ def _key(tag):
     if not match:
         raise ValueError("unsupported Icarus Sky release tag")
     major, minor, patch, preview = match.groups()
-    return int(major), int(minor), int(patch), preview is None, int(preview or 0), tag == SIGNED_TAG
+    return int(major), int(minor), int(patch), preview is None, int(preview or 0), SIGNED_REVISIONS.get(tag, 0)
+
+
+def check_refresh_pins():
+    if (set(REFRESH_PINS) != {"zip", "exe", "monthly"}
+            or any(not isinstance(value, str) or not re.fullmatch("[0-9a-f]{64}", value)
+                   for value in REFRESH_PINS.values())
+            or len(set(REFRESH_PINS.values()) | {SIGNED_ZIP_SHA256, SIGNED_EXE_SHA256}) != 5):
+        raise ValueError("Reviewed Sky and Pro Monthly release hashes are missing or ambiguous")
 
 
 def check_signed_pair(tag, archive_hash, installer_hash):
     if tag == SIGNED_TAG and (archive_hash != SIGNED_ZIP_SHA256 or installer_hash != SIGNED_EXE_SHA256):
         raise ValueError(f"{tag} requires the reviewed signed ZIP and standalone installer")
+    if tag == REFRESH_TAG:
+        check_refresh_pins()
+        if (archive_hash, installer_hash) != (REFRESH_PINS["zip"], REFRESH_PINS["exe"]):
+            raise ValueError(f"{tag} requires the reviewed signed ZIP and standalone installer")
 
 
 def _asset(tag, assets, name, limit):

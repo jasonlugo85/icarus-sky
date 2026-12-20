@@ -11,7 +11,8 @@ const source = readFileSync(process.argv[2] || resolve(__dirname,
   '../docs/guides/windows/verify.js'), 'utf8');
 const fingerprint = bytes => createHash('sha256').update(bytes).digest('hex');
 
-function boot({ direct = true, crypto = webcrypto, sky = fingerprint('sky') } = {}) {
+function boot({ direct = true, crypto = webcrypto, sky = fingerprint('sky'), refresh = false,
+  monthly = fingerprint('monthly') } = {}) {
   const events = {};
   const addEventListener = (type, handler) => { events[type] = handler; };
   const panel = { dataset: {}, hidden: true };
@@ -28,6 +29,11 @@ function boot({ direct = true, crypto = webcrypto, sky = fingerprint('sky') } = 
     'sky-sha256': text(sky), 'pro-sha256': text(fingerprint('pro')),
   };
   if (direct) Object.assign(ids, { 'exe-sha256': text(fingerprint('exe')), 'sky-zip': { closest: () => details } });
+  if (refresh) Object.assign(ids, {
+    'previous-release': text('Icarus Sky Preview 12 (earlier signed release)'),
+    'previous-exe-sha256': text(fingerprint('earlier exe')), 'previous-zip-sha256': text(fingerprint('earlier zip')),
+    'monthly-release': text('Icarus Pro Monthly Preview 12'), 'monthly-sha256': text(monthly)
+  });
   vm.runInNewContext(source, {
     window: { crypto, File, addEventListener },
     document: { getElementById: id => ids[id] ?? null, createElement: () => ({}), createTextNode: text },
@@ -59,6 +65,29 @@ test('a match links to the steps for the actual edition and file type', async ()
     ui.events['next-click']();
     assert.equal(ui.details.open, target === '#sky-zip');
   }
+});
+
+test('the signed refresh distinguishes earlier copies, monthly and lifetime Pro', async () => {
+  const ui = boot({ refresh: true });
+  for (const [bytes, filename, edition, target] of [
+    ['exe', 'Sky.exe', 'Sky Preview 12', '#start-demo'],
+    ['sky', 'Sky.zip', 'Sky Preview 12', '#sky-zip'],
+    ['earlier exe', 'Sky.exe', 'earlier signed release', '#start-demo'],
+    ['earlier zip', 'Sky.zip', 'earlier signed release', '#sky-zip'],
+    ['monthly', 'pro.zip', 'Pro Monthly', '#pro-monthly-setup'],
+    ['pro', 'pro.zip', 'Pro Preview 12', '#pro-setup'],
+  ]) {
+    await ui.choose(new File([bytes], filename));
+    ui.result('match', target);
+    assert.ok(ui.status.textContent.includes(edition));
+    ui.events['next-click']();
+  }
+  for (const [bytes, filename] of [['monthly', 'Pro.exe'], ['earlier exe', 'Sky.zip'], ['different', 'Pro.zip']]) {
+    await ui.choose(new File([bytes], filename));
+    ui.result('stop');
+  }
+  assert.equal(boot({refresh: true, monthly: fingerprint('pro')}).panel.hidden, true);
+  assert.equal(boot({refresh: true, monthly: 'invalid'}).panel.hidden, true);
 });
 
 test('the ZIP-only site still recognizes both editions and rejects EXEs', async () => {

@@ -16,6 +16,28 @@
         step: kind === "exe" ? "Open the installer in Downloads." :
             "Right-click this ZIP in Downloads and choose Extract All."
     }));
+    // These rows are only present when the build includes the reviewed hashes.
+    if (byId("previous-release")) {
+        if (!hasInstaller || !byId("previous-zip-sha256") || !byId("previous-exe-sha256")) return;
+        for (const type of ["zip", "exe"]) {
+            releases.push({
+                name: byId("previous-release").textContent.trim(),
+                hash: byId("previous-" + type + "-sha256").textContent.trim(),
+                extension: "." + type,
+                target: type === "exe" ? "#start-demo" : "#sky-zip",
+                step: "This is an earlier signed copy. Get the latest Sky update from the download button above."
+            });
+        }
+    }
+    if (byId("monthly-release")) {
+        if (!byId("monthly-sha256")) return;
+        releases.push({
+            name: byId("monthly-release").textContent.trim(),
+            hash: byId("monthly-sha256").textContent.trim(),
+            extension: ".zip", target: "#pro-monthly-setup",
+            step: "Use the member instructions. Checking a ZIP doesn’t start a trial."
+        });
+    }
     if (!window.crypto?.subtle || !window.File?.prototype.arrayBuffer ||
         releases.some(r => !/^[a-f0-9]{64}$/.test(r.hash)) ||
         new Set(releases.map(r => r.hash)).size !== releases.length) return;
@@ -64,7 +86,7 @@
             const value = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("");
             const match = candidates.find(r => r.hash === value);
             if (!match) {
-                show("stop", "No match. Keep the file closed.", file.name + " doesn’t match the current downloads. Get a fresh copy from GitHub for Sky or your Payhip receipt for Pro.");
+                show("stop", "No match. Keep the file closed.", file.name + " doesn’t match a reviewed download. Get Sky from GitHub, lifetime Pro from your Payhip receipt or Pro Monthly from your member area.")
                 return;
             }
             show("match", "Matches " + match.name, file.name + " matches this release. " + match.step);

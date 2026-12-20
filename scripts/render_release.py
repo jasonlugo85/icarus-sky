@@ -2,7 +2,8 @@
 
 import re
 
-from verified_release import DIRECT, DIRECT_SUM, SIGNED_TAG, check_signed_pair
+import verified_release as release_checks
+from verified_release import DIRECT, DIRECT_SUM, REFRESH_TAG, SIGNED_REVISIONS, check_signed_pair
 
 
 BASE_TAG = "v0.1.0-preview.11"
@@ -32,6 +33,23 @@ def _monthly_plan(home):
                'aria-describedby="pro-cancel">Review Pro Monthly on Payhip</a>')
 
 
+def _checker_details(tag):
+    notes = []
+    if tag == REFRESH_TAG:
+        notes.append(
+            '<h3 id="previous-release">Icarus Sky Preview 12 (earlier signed release)</h3>'
+            '<p>These checksums identify the original signed installer and ZIP. The download above is newer.</p>'
+            f'<p>Installer</p><pre><code id="previous-exe-sha256">{release_checks.SIGNED_EXE_SHA256}</code></pre>'
+            f'<p>ZIP</p><pre><code id="previous-zip-sha256">{release_checks.SIGNED_ZIP_SHA256}</code></pre>')
+    if release_checks.REFRESH_PINS:
+        release_checks.check_refresh_pins()
+        notes.append(
+            '<h3 id="monthly-release">Icarus Pro Monthly Preview 12</h3>'
+            '<p><code>Icarus-Pro-Preview-12-Trial-Signed.zip</code> is the member download. A match identifies the file only. It does not start a trial or confirm a subscription.</p>'
+            f'<pre><code id="monthly-sha256">{release_checks.REFRESH_PINS["monthly"]}</code></pre>')
+    return "\n".join(notes)
+
+
 def _extras(tag, version, preview, assets):
     # Never interpolate arbitrary GitHub asset names or release descriptions into HTML.
     guides = [f"Windows-{version}-Guide.txt", "Windows-Guide.txt", "Windows-Setup-Guide.txt"]
@@ -51,11 +69,11 @@ def render(files, release):
     """Update the dict in memory after verified_release.latest() has checked the ZIP."""
     tag, digest, size = release["tag"], release["sha256"], release["size"]
     version, preview = release["version"], release["preview"]
-    signed = tag == SIGNED_TAG
+    signed = tag in SIGNED_REVISIONS
     expected_tag = "v" + version + (f"-preview.{preview}" if preview is not None else "")
     if (not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version)
             or (preview is not None and (type(preview) is not int or preview < 0))
-            or tag != expected_tag + (".signed" if signed else "")
+            or (tag.partition(".signed")[0] if signed else tag) != expected_tag
             or not re.fullmatch(r"[0-9a-f]{64}", digest)
             or type(size) is not int or size <= 0):
         raise ValueError("Invalid verified Windows release metadata")
@@ -110,6 +128,14 @@ def render(files, release):
                 new = ('<details class="guide-note"><summary>Optional release files and notices</summary>'
                        '<p>' + extras + '</p></details>') if extras else ""
                 text = text.replace(BASE_SHA256, digest)
+                text = text.replace("<!-- additional-fingerprints -->", _checker_details(tag))
+                if tag == REFRESH_TAG:
+                    text = text.replace('id="sky-release">Icarus Sky Preview 11</h3>',
+                                        'id="sky-release">Icarus Sky Preview 12 (signed update 2)</h3>')
+                    text = text.replace('<!-- sky-zip-help -->',
+                                        '<p>In the latest Sky update, <strong>Learn → Try Pro</strong> '
+                                        'explains the optional plan. Viewing it never starts a trial. '
+                                        '<a href="../../#pro">Check enrollment status</a>.</p><!-- sky-zip-help -->')
                 text = text.replace("Icarus Sky Preview 11 is unsigned. Windows may show “Unknown publisher.”",
                                     sky_notice)
             text, count = re.subn(pattern, new, text)
@@ -154,6 +180,8 @@ def render(files, release):
                 required.append(f'href="{url}" data-sky-download')
                 if path == WINDOWS:
                     required.extend([f'id="exe-sha256">{direct}</code>', url + ".sha256"])
+            if path == WINDOWS and (tag == REFRESH_TAG or release_checks.REFRESH_PINS):
+                required.append(_checker_details(tag))
             if (tag != BASE_TAG and BASE_TAG in text) or any(value not in text for value in required):
                 raise ValueError(f"{path}: incomplete Windows release update")
 

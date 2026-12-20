@@ -196,9 +196,11 @@ class WindowsRelease(unittest.TestCase):
 
     def test_signed_reissue_order_and_exact_spelling(self):
         self.assertEqual(release.SIGNED_TAG, "v0.1.0-preview.12.signed")
-        ordered = [release.FLOOR, self.tag, release.SIGNED_TAG, "v0.1.0-preview.13", "v0.1.0"]
+        self.assertEqual(release.REFRESH_TAG, "v0.1.0-preview.12.signed.2")
+        ordered = [release.FLOOR, self.tag, release.SIGNED_TAG, release.REFRESH_TAG, "v0.1.0-preview.13", "v0.1.0"]
         self.assertEqual(sorted(reversed(ordered), key=release._key), ordered)
-        for tag in ("v0.1.0-preview.12-signed", "v0.1.0-preview.13.signed", "v0.1.0.signed"):
+        for tag in ("v0.1.0-preview.12-signed", "v0.1.0-preview.13.signed", "v0.1.0.signed",
+                    self.tag + ".signed.1", self.tag + ".signed.3", self.tag + ".signed.2.0"):
             with self.assertRaisesRegex(ValueError, "unsupported"):
                 release.latest(tag)
 
@@ -248,6 +250,48 @@ class WindowsRelease(unittest.TestCase):
         self.assertIn(f'"downloadUrl": "{release.DOWNLOAD}{self.tag}/{release.DIRECT}"', home)
         guide = manifest["html"]["guides/windows/index.html"]
         self.assertIn('id="pro-sha256">56b79fa4967a1dcc5468e34ce55e7ce49772924efac3c45698e08452d050ede1</code>', guide)
+
+    def refresh_fixture(self):
+        self.tag = release.REFRESH_TAG
+        self.publish_fixture(self.digest)
+        with ZipFile(io.BytesIO(self.archive)) as archive:
+            self.add_direct(archive.read(release.INSTALLER))
+        records = json.loads(self.responses[release.API])
+        records.insert(0, {"tag_name": release.SIGNED_TAG, "draft": False})
+        self.responses[release.API] = json.dumps(records).encode()
+        return {"zip": self.digest, "exe": self.direct_hash, "monthly": sha256(b"test monthly ZIP").hexdigest()}
+
+    def test_signed_refresh_pins_cannot_be_missing_mixed_or_reused(self):
+        pins = self.refresh_fixture()
+        for bad in ({}, {**pins, "zip": release.SIGNED_ZIP_SHA256}, {**pins, "exe": release.SIGNED_EXE_SHA256},
+                    {**pins, "zip": sha256(b"wrong ZIP").hexdigest()},
+                    {**pins, "exe": sha256(b"wrong EXE").hexdigest()}, {**pins, "monthly": pins["zip"]}):
+            with patch.object(release, "REFRESH_PINS", bad), self.assertRaises(ValueError):
+                release.latest(self.tag)
+
+    def test_signed_refresh_keeps_previous_hashes_and_separate_member_instructions(self):
+        pins = self.refresh_fixture()
+        with patch.object(release, "REFRESH_PINS", pins), patch.object(render_release, "PRO_MONTHLY_OPEN", False):
+            self.assertEqual(release.latest(release.SIGNED_TAG)["tag"], self.tag)
+            prepare_site.build(self.commit)
+        manifest = json.loads(Path("_site/sky-release.json").read_bytes())
+        self.assertEqual(manifest["windows"], {"tag": self.tag, "sha256": pins["zip"],
+                                               "direct_sha256": pins["exe"]})
+        guide = manifest["html"]["guides/windows/index.html"]
+        for name, digest in (("sky", pins["zip"]), ("exe", pins["exe"]), ("monthly", pins["monthly"]),
+                             ("previous-zip", release.SIGNED_ZIP_SHA256), ("previous-exe", release.SIGNED_EXE_SHA256),
+                             ("pro", "56b79fa4967a1dcc5468e34ce55e7ce49772924efac3c45698e08452d050ede1")):
+            self.assertEqual(guide.count(f'id="{name}-sha256">{digest}</code>'), 1)
+        self.assertIn('id="pro-monthly-setup"', guide)
+        self.assertIn('id="pro-setup"', guide)
+        self.assertIn("earlier signed release", guide)
+        self.assertNotIn(render_release.PRO_MONTHLY_URL, json.dumps(manifest))
+        self.assertIn("New enrollments aren’t open yet.", manifest["html"]["index.html"])
+        for origin in check_live.ROOTS:
+            for route in ("", "guides/windows/"):
+                page = manifest["html"][route + "index.html"]
+                markup = page if origin == check_live.IO else page.replace(check_live.IO, check_live.COM)
+                check_live.check(origin, route, markup.encode(), self.commit, manifest["files"], manifest["windows"])
 
     def test_later_preview_does_not_inherit_a_signed_claim(self):
         self.tag = "v0.1.0-preview.13"

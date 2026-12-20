@@ -33,9 +33,20 @@ This switch does not change Payhip visibility, subscriptions or app checkout.
 
 Run `python -I -B scripts/test_verified_release.py -v` and
 `node scripts/test_checker.cjs` locally. The checker tests use synthetic data.
-The reissue `v0.1.0-preview.12.signed` takes precedence over the original
-Preview 12 and ranks below Preview 13. Only this tag uses the signed suffix.
-The verifier pins the reviewed ZIP and EXE digests for this release.
+Preview 12 accepts exactly two signed tags. The original
+`v0.1.0-preview.12.signed` follows unsigned Preview 12. The update
+`v0.1.0-preview.12.signed.2` follows the first signed build and precedes
+Preview 13. Preserve the original tag, files and digests. Before publishing
+the update, confirm all three reviewed SHA-256 values in `REFRESH_PINS`
+in `scripts/verified_release.py`. They cover the Sky ZIP, its standalone
+installer and the separate Pro Monthly member ZIP. The publisher and
+timestamps of both installers and both embedded uninstallers are verified
+on the Windows build PC before these digests are recorded.
+
+Only the monthly ZIP's fingerprint goes on the website. Never upload the
+Pro archive or an activation code to GitHub. Check that the guide identifies
+both signed Sky installers and ZIPs, lifetime Pro and monthly Pro. Confirm
+the correct setup steps for each. This update leaves enrollment closed.
 Include `Windows-Easy-Setup.txt` for Preview 12. It supersedes the original
 command-line guide on the website. Review both the printed version names and the Payhip checksum when
 either edition changes. Never include a paid package in the public site.
