@@ -13,6 +13,24 @@ SETUP = "Icarus-Sky-Windows-Setup"
 HOME = "index.html"
 WINDOWS = "guides/windows/index.html"
 
+# Both domains use this build-time switch. Keep the source page safe on its own.
+PRO_MONTHLY_OPEN = False
+PRO_MONTHLY_URL = "https://shop.c4industries26.com/b/2kTuZ"
+
+
+def _monthly_plan(home):
+    status = '<strong id="pro-status">New enrollments aren’t open yet.</strong>'
+    trial = '<a class="btn green" id="pro-action" href="#checkups">Try a sample checkup</a>'
+    if home.count(status) != 1 or home.count(trial) != 1 or PRO_MONTHLY_URL in home:
+        raise ValueError("Review the Pro Monthly status and action before publishing")
+    if PRO_MONTHLY_OPEN is False:
+        return home
+    if PRO_MONTHLY_OPEN is not True:
+        raise ValueError("PRO_MONTHLY_OPEN must be a boolean")
+    return home.replace(status, '<strong id="pro-status">Enrollment is open.</strong>').replace(
+        trial, f'<a class="btn green" id="pro-action" href="{PRO_MONTHLY_URL}" '
+               'aria-describedby="pro-cancel">Review Pro Monthly on Payhip</a>')
+
 
 def _extras(tag, version, preview, assets):
     # Never interpolate arbitrary GitHub asset names or release descriptions into HTML.
@@ -59,7 +77,7 @@ def render(files, release):
     extras = _extras(tag, version, preview, release["assets"])
     notes_link = f'<a href="{notes}">release notes</a>'
     if signed:
-        home_notice = ("Both Preview 12 installers are signed by <strong>C4 Industries 26 LLC</strong>. "
+        home_notice = ("<strong>C4 Industries 26 LLC</strong> signed the Preview 12 installers for Sky and lifetime Pro. "
                        "If Windows shows a publisher, check that the name matches.")
         sky_notice = ("Icarus Sky Preview 12 is signed by <strong>C4 Industries 26 LLC</strong>. "
                       "To check the publisher, right-click the installer and select "
@@ -80,6 +98,7 @@ def render(files, release):
                      rf'<a href="{old}WebView2-LICENSE\.txt">[^<]+</a>\s*·\s*'
                      rf'<a href="{old}WebView2-NOTICE\.txt">[^<]+</a>')
             if path == HOME:
+                text = _monthly_plan(text)
                 pattern = r"<br>\s*" + group
                 new = "<br>" + extras if extras else ""
                 text = text.replace("Both installers are unsigned. Windows may show “Unknown publisher.”",

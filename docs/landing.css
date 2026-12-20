@@ -236,6 +236,9 @@ body:has(dialog[open]) {overflow:hidden}
 .tour-options .tour-links a {margin:0}
 .save-setup {display:none}
 .versions .btn {white-space:normal;text-align:center;max-width:100%}
+.monthly-terms { max-width:54ch; min-width:0; line-height:1.55 }
+.monthly-terms p { margin-bottom:1rem; font-size:1rem }
+#pro-status { display:block; color:#79401b; margin-bottom:.25rem }
 .versions .delivery { margin-top:1rem; font-size:1rem; line-height:1.55; color:#39514c; max-width:54ch; overflow-wrap:anywhere }
 @supports (grid-template-rows: subgrid) {
   @media (min-width:44.01rem) {

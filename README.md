@@ -55,14 +55,18 @@ Preview 4 passed both lookups on a physical Android phone connected to Xfinity W
 
 **Both editions** include Packet Viewer. Open a saved capture to inspect the headers of individual packets, the small pieces of data that devices exchange. [Inspect sample packets in the demo](https://jasonlugo85.github.io/icarus-sky/demo/#sample-packets)
 
-**Icarus Pro for Windows** is available from C4 Industries for **$19.99 USD one time**. [Buy Icarus Pro from C4 Industries](https://shop.c4industries26.com/b/ZkY5D) · [30-day refund policy](https://c4industries26.com/about/#refunds)
+**Icarus Pro Monthly** includes 90 days free (about three months) from signup, then renews automatically at **$4.99 USD per month until canceled**. Payhip requires payment details at signup. Cancel anytime under **Settings → Subscriptions** in Payhip. Cancel before the trial ends to avoid the first charge. Free Sky never starts a subscription. [Check enrollment status and membership details](https://c4industries26.com/#pro)
+
+The monthly app adds Checkups to repeat a task after one day and one week. Members use the separate installer from their Payhip member area and enter a private code in **License** for the trial and each paid month.
+
+**What can I do with Pro?**
 
 - **DNS Receipt Comparison.** Compare two text receipts saved in Pro for the same device to see what changed between DNS checks.
 - **Investigation Reports.** Review locally recorded findings from the last 24 hours, 7 days, or 30 days and export a redacted summary to share.
 - **Review a network change.** Compare DNS evidence from the same device before and after a change. See what the later test confirmed, what to check again, and save a report with optional packet totals.
 - **Capture Comparison.** Compare two saved captures to see which groups of connections appeared or disappeared and how their packet and byte counts changed.
 
-Open the link in your Payhip receipt. Download only **Icarus-Pro-Preview-12-Signed.zip** and keep the page open for your activation code. [Check the ZIP](#verify-the-windows-download), right-click it and choose **Extract All**. Open **Install Icarus Pro.exe** in the new folder. After setup, open **License** in Pro, paste your code, choose **Activate** and look for **Activated**. [Step-by-step Pro setup](https://c4industries26.com/guides/windows/#pro-setup)
+**Already own a lifetime copy?** Keep your original activation code. You don’t need a subscription. Open the link in your Payhip receipt. Download only **Icarus-Pro-Preview-12-Signed.zip** and keep the page open for your activation code. [Check the ZIP](#verify-the-windows-download), right-click it and choose **Extract All**. Open **Install Icarus Pro.exe** in the new folder. After setup, open **License** in Pro, paste your code, choose **Activate** and look for **Activated**. [Step-by-step Pro setup](https://c4industries26.com/guides/windows/#pro-setup) · [Lifetime purchase refunds](https://c4industries26.com/about/#refunds)
 
 ## Help test the preview
 

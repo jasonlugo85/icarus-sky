@@ -4,6 +4,7 @@ from hashlib import sha256
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 from tempfile import TemporaryDirectory
@@ -16,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import verified_release as release
 import prepare_site
 import check_live
+import render_release
 
 
 class ReleaseRequests(unittest.TestCase):
@@ -255,6 +257,65 @@ class WindowsRelease(unittest.TestCase):
         self.assertIn("Sky Preview 13", page)
         self.assertIn("signing status", page)
         self.assertNotIn("Sky Preview 13 is signed", page)
+
+    def check_monthly(self, active):
+        self.tag = release.SIGNED_TAG
+        self.publish_fixture(self.digest)
+        with ZipFile(io.BytesIO(self.archive)) as archive:
+            self.add_direct(archive.read(release.INSTALLER))
+        with patch.object(release, "SIGNED_ZIP_SHA256", self.digest), \
+                patch.object(release, "SIGNED_EXE_SHA256", self.direct_hash), \
+                patch.object(render_release, "PRO_MONTHLY_OPEN", active):
+            prepare_site.build(self.commit)
+
+        pages = json.loads(Path("_site/sky-release.json").read_bytes())["html"]
+        url = "https://shop.c4industries26.com/b/2kTuZ"
+        combined = "\n".join(pages.values())
+        self.assertNotIn("ZkY5D", combined)
+        self.assertNotIn("19.99", combined)
+        self.assertEqual(combined.count(url), 1 if active else 0)
+        for domain in (check_live.IO, check_live.COM):
+            home = pages["index.html"].replace(check_live.IO, domain)
+            graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',
+                                         home, re.S)[1])["@graph"]
+            sky = next(item for item in graph if item.get("name") == "Icarus Sky"
+                       and item["@type"] == "SoftwareApplication")
+            self.assertEqual(sky["offers"]["price"], "0")
+            self.assertTrue(sky["isAccessibleForFree"])
+            self.assertTrue(sky["downloadUrl"].endswith("/" + release.DIRECT))
+            plan = next(item for item in graph if item.get("@id") == domain + "#pro")
+            self.assertEqual(plan["name"], "Icarus Pro Monthly")
+            self.assertNotIn("offers", plan)
+            card = home.split('<article id="pro">', 1)[1].split("</article>", 1)[0]
+            for term in ("90 days free", "about three months", "requires payment details",
+                         "renews automatically", "$4.99 USD per month until canceled",
+                         "Cancel anytime", "Settings → Subscriptions", "before the trial ends",
+                         "without a subscription", "Icarus-Pro-Preview-12-Signed.zip"):
+                self.assertIn(term, card)
+            self.assertLess(card.index("Settings → Subscriptions"), card.index('id="pro-action"'))
+            self.assertEqual("New enrollments aren’t open yet." in card, not active)
+            self.assertEqual("Enrollment is open." in card, active)
+            self.assertIn(f'id="pro-action" href="{url if active else "#checkups"}"', card)
+        guide = pages["guides/windows/index.html"]
+        self.assertIn("lifetime copy", guide)
+        self.assertIn("original Payhip receipt", pages["index.html"])
+        self.assertIn("Settings → Subscriptions", pages["about/index.html"])
+        self.assertIn("30 days of purchase", pages["about/index.html"])
+
+    def test_monthly_closed_keeps_checkout_out_of_pages(self):
+        self.check_monthly(False)
+
+    def test_monthly_open_exposes_one_explicit_checkout_link(self):
+        self.check_monthly(True)
+
+    def test_monthly_invalid_switch_or_altered_template_cannot_enable_checkout(self):
+        home = Path("docs/index.html").read_text(encoding="utf-8")
+        with patch.object(render_release, "PRO_MONTHLY_OPEN", "False"):
+            with self.assertRaisesRegex(ValueError, "boolean"):
+                render_release._monthly_plan(home)
+        with patch.object(render_release, "PRO_MONTHLY_OPEN", True):
+            with self.assertRaisesRegex(ValueError, "status and action"):
+                render_release._monthly_plan(home.replace('id="pro-status"', 'id="other"'))
 
 
 if __name__ == "__main__":

@@ -14,6 +14,21 @@ for C4 in this repository. Use the hosted Sites editor only for changes to
 the reader itself. Caches can take a little time to refresh. A Pages outage can
 also affect C4.
 
+## Pro Monthly enrollment
+
+The source homepage shows a sample checkup and a closed enrollment notice.
+The free Sky installer and the receipt links for existing lifetime licenses
+remain separate from membership. The homepage describes Pro Monthly as a
+section of the page. It does not advertise a purchasable software download
+or publish a checkout URL in its structured data.
+
+Once Payhip enrollment, activation emails, renewal and cancellation work,
+set `PRO_MONTHLY_OPEN = True` in `scripts/render_release.py`. Run the two
+offline tests below and publish that change through the existing Pages workflow.
+Check the enrollment notice, terms and Payhip link at `#pro` on both domains.
+To close enrollment links on both sites, publish the switch as `False` again.
+This switch does not change Payhip visibility, subscriptions or app checkout.
+
 ## Free Windows downloads
 
 Run `python -I -B scripts/test_verified_release.py -v` and
