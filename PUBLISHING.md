@@ -18,9 +18,11 @@ also affect C4.
 
 Run `python -I -B scripts/test_verified_release.py -v` and
 `node scripts/test_checker.cjs` locally. The checker tests use synthetic data.
-For Preview 12, attach the optional `Windows-Easy-Setup.txt` once the standalone
-installer is available. It supersedes the original command-line guide on the
-website. Review both the printed version names and the Payhip checksum when
+The reissue `v0.1.0-preview.12.signed` takes precedence over the original
+Preview 12 and ranks below Preview 13. Only this tag uses the signed suffix.
+The verifier pins the reviewed ZIP and EXE digests for this release.
+Include `Windows-Easy-Setup.txt` for Preview 12. It supersedes the original
+command-line guide on the website. Review both the printed version names and the Payhip checksum when
 either edition changes. Never include a paid package in the public site.
 
 1. Prepare a draft GitHub release using `vX.Y.Z-preview.N` or `vX.Y.Z`.

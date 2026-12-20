@@ -13,9 +13,10 @@ body:
     id: release
     attributes:
       label: Icarus Sky setup version
-      description: Preview 12 includes the same app as Preview 11. Choose the version of the setup package you downloaded.
+      description: Choose the package you downloaded. The signed installer lists C4 Industries 26 LLC under Properties → Digital Signatures.
       options:
-        - Preview 12
+        - Preview 12 (signed)
+        - Preview 12 (earlier unsigned build)
         - Preview 11
         - Preview 10
         - Another version or unsure

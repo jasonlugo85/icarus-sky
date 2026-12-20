@@ -160,7 +160,8 @@ class WindowsRelease(unittest.TestCase):
         guide = manifest["html"]["guides/windows/index.html"]
         self.assertIn(f'id="sky-sha256">{self.digest}</code>', guide)
         self.assertIn(f'id="exe-sha256">{self.direct_hash}</code>', guide)
-        self.assertIn("Icarus Pro Preview 10 is unsigned", guide)
+        self.assertIn("Icarus Pro Preview 12", guide)
+        self.assertNotIn("Icarus Pro Preview 12 is unsigned", guide)
         self.assertIn('accept=".exe,.zip"', guide)
         self.assertLess(guide.index('id="verify"'), guide.index('id="start-demo"'))
 
@@ -190,6 +191,70 @@ class WindowsRelease(unittest.TestCase):
         self.publish_fixture(self.digest)
         with self.assertRaisesRegex(ValueError, "requested tag missing"):
             release.latest("v1.0.0")
+
+    def test_signed_reissue_order_and_exact_spelling(self):
+        self.assertEqual(release.SIGNED_TAG, "v0.1.0-preview.12.signed")
+        ordered = [release.FLOOR, self.tag, release.SIGNED_TAG, "v0.1.0-preview.13", "v0.1.0"]
+        self.assertEqual(sorted(reversed(ordered), key=release._key), ordered)
+        for tag in ("v0.1.0-preview.12-signed", "v0.1.0-preview.13.signed", "v0.1.0.signed"):
+            with self.assertRaisesRegex(ValueError, "unsupported"):
+                release.latest(tag)
+
+    def test_signed_reissue_requires_both_reviewed_hashes(self):
+        self.tag = release.SIGNED_TAG
+        self.publish_fixture(self.digest)
+        with patch.object(release, "SIGNED_ZIP_SHA256", self.digest):
+            with self.assertRaisesRegex(ValueError, "reviewed signed"):
+                release.latest()  # No direct installer.
+            with ZipFile(io.BytesIO(self.archive)) as archive:
+                self.add_direct(archive.read(release.INSTALLER))
+            with self.assertRaisesRegex(ValueError, "reviewed signed"):
+                release.latest()  # Correct ZIP only.
+        with patch.object(release, "SIGNED_EXE_SHA256", self.direct_hash):
+            with self.assertRaisesRegex(ValueError, "reviewed signed"):
+                prepare_site.build(self.commit)  # Correct installer only.
+        self.assertFalse(Path("_site").exists())
+
+    def test_signed_reissue_updates_both_sites_and_preserves_payhip(self):
+        original_tag, self.tag = self.tag, release.SIGNED_TAG
+        self.publish_fixture(self.digest)
+        with ZipFile(io.BytesIO(self.archive)) as archive:
+            self.add_direct(archive.read(release.INSTALLER))
+        records = json.loads(self.responses[release.API])
+        records.insert(0, {"tag_name": original_tag, "draft": False})
+        self.responses[release.API] = json.dumps(records).encode()
+        with patch.object(release, "SIGNED_ZIP_SHA256", self.digest), \
+                patch.object(release, "SIGNED_EXE_SHA256", self.direct_hash):
+            self.assertEqual(release.latest(self.tag)["tag"], self.tag)
+            prepare_site.build(self.commit)
+        manifest = json.loads(Path("_site/sky-release.json").read_bytes())
+        self.assertEqual(manifest["windows"], {"tag": self.tag, "sha256": self.digest,
+                                               "direct_sha256": self.direct_hash})
+        for route in ("", "guides/windows/"):
+            page = manifest["html"][route + "index.html"]
+            self.assertIn("C4 Industries 26 LLC", page)
+            self.assertIn("Icarus-Pro-Preview-12-Signed.zip", page)
+            self.assertNotIn("unsigned", page.lower())
+            self.assertNotIn("Unknown publisher", page)
+            self.assertNotIn(original_tag + "/", page)
+            for origin in check_live.ROOTS:
+                markup = page if origin == check_live.IO else page.replace(check_live.IO, check_live.COM)
+                check_live.check(origin, route, markup.encode(), self.commit,
+                                 manifest["files"], manifest["windows"])
+        home = manifest["html"]["index.html"]
+        self.assertIn('"softwareVersion": "0.1.0 Preview 12"', home)
+        self.assertIn(f'"downloadUrl": "{release.DOWNLOAD}{self.tag}/{release.DIRECT}"', home)
+        guide = manifest["html"]["guides/windows/index.html"]
+        self.assertIn('id="pro-sha256">56b79fa4967a1dcc5468e34ce55e7ce49772924efac3c45698e08452d050ede1</code>', guide)
+
+    def test_later_preview_does_not_inherit_a_signed_claim(self):
+        self.tag = "v0.1.0-preview.13"
+        self.publish_fixture(self.digest)
+        prepare_site.build(self.commit)
+        page = Path("_site/guides/windows/index.html").read_text(encoding="utf-8")
+        self.assertIn("Sky Preview 13", page)
+        self.assertIn("signing status", page)
+        self.assertNotIn("Sky Preview 13 is signed", page)
 
 
 if __name__ == "__main__":

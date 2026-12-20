@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security review focuses on [Icarus Sky Setup Preview 12 for Windows](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.12). This unsigned installer updates the documentation and notices. It includes the same app components as Preview 11. Please tell us which setup package you used and whether the issue affects setup or the installed app.
+Security review focuses on [Icarus Sky Setup Preview 12 for Windows](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.12.signed). The signed Preview 12 installers and uninstallers for Sky and Pro identify C4 Industries 26 LLC as the publisher. See [how to check the file and publisher](https://c4industries26.com/guides/windows/#verify). Please tell us which setup package you used and whether the issue affects setup or the installed app.
 
 ## Report a vulnerability privately
 

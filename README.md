@@ -6,9 +6,9 @@ Icarus Sky helps you answer “Which devices has my Windows PC detected on my ho
 
 On a **Windows 11 x64** PC, use the free download button, then [check the file in your browser](https://c4industries26.com/guides/windows/#verify). You only need one download. There are no commands to type. Sky is free and needs no activation code.
 
-**What changed in Preview 12?** The free Windows installer now includes corrected setup instructions, the WebView2 loader license and third-party notices. The app and its features are unchanged from Preview 11. If you already use Preview 11, you can keep using it.
+**Signed Preview 12 is available for Sky and Pro.** C4 Industries 26 LLC signed the Windows installers and uninstallers for both editions. This release replaces the earlier unsigned Sky Preview 12 download. Existing Pro customers can use their original Payhip receipt and activation code.
 
-**The Windows installers are unsigned.** Windows may show **Unknown publisher**. If Windows blocks setup, stop and leave its protections on.
+**Check the publisher before installing.** Extract the ZIP first if you chose that option. Right-click the installer and open **Properties → Digital Signatures**. Select **C4 Industries 26 LLC**, choose **Details**, and look for “This digital signature is OK.” Stop if the signature is missing or invalid, the publisher differs, or Windows blocks setup. Leave Windows protections on.
 
 Setup includes the components the app needs. You can keep Chrome as your default browser. [Windows requirements and setup help](https://c4industries26.com/guides/windows/)
 
@@ -28,7 +28,7 @@ The Wi-Fi meter covers this PC, including local traffic. An open app connection 
 2. Look for a match for your edition and version. The check runs on your device. It compares your file with the published copy and cannot confirm who published it or scan it for malware.
 3. If the check fails or shows the wrong edition, leave the file closed. Get a fresh copy from the free download page or your original Payhip receipt for Pro. [Get help](https://c4industries26.com/about/#orders)
 
-[Preview 12 release notes](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.12) · [Repository tags](https://github.com/jasonlugo85/icarus-sky/tags)
+[Preview 12 release notes](https://github.com/jasonlugo85/icarus-sky/releases/tag/v0.1.0-preview.12.signed) · [Repository tags](https://github.com/jasonlugo85/icarus-sky/tags)
 
 ## Try Demo mode
 
@@ -62,7 +62,7 @@ Preview 4 passed both lookups on a physical Android phone connected to Xfinity W
 - **Review a network change.** Compare DNS evidence from the same device before and after a change. See what the later test confirmed, what to check again, and save a report with optional packet totals.
 - **Capture Comparison.** Compare two saved captures to see which groups of connections appeared or disappeared and how their packet and byte counts changed.
 
-Open the link in your Payhip receipt. Download only **Icarus-Pro-Windows-Setup-Preview10.zip** and keep the page open for your activation code. [Check the ZIP](#verify-the-windows-download), right-click it and choose **Extract All**. Open **Install Icarus Pro.exe** in the new folder. After setup, open **License** in Pro, paste your code, choose **Activate** and look for **Activated**. [Step-by-step Pro setup](https://c4industries26.com/guides/windows/#pro-setup)
+Open the link in your Payhip receipt. Download only **Icarus-Pro-Preview-12-Signed.zip** and keep the page open for your activation code. [Check the ZIP](#verify-the-windows-download), right-click it and choose **Extract All**. Open **Install Icarus Pro.exe** in the new folder. After setup, open **License** in Pro, paste your code, choose **Activate** and look for **Activated**. [Step-by-step Pro setup](https://c4industries26.com/guides/windows/#pro-setup)
 
 ## Help test the preview
 

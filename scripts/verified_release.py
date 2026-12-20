@@ -21,6 +21,11 @@ INSTALLER = "Install Icarus Sky.exe"
 DIRECT = "Icarus-Sky-Setup.exe"
 DIRECT_SUM = DIRECT + ".sha256"
 FLOOR = "v0.1.0-preview.11"
+# Only this reviewed reissue has a signed suffix. Never infer the publisher
+# from an arbitrary release name or an uploader-supplied checksum.
+SIGNED_TAG = "v0.1.0-preview.12.signed"
+SIGNED_ZIP_SHA256 = "25696e0d6633253d671a3bce1ff5a15c2cd66e366b962dc1c4720f7202d8a00d"
+SIGNED_EXE_SHA256 = "2a385565742d967187c5c5dcfe14bd7d07587cf897c0e5d4c22fb11782bbfc33"
 NUMBER = r"(0|[1-9][0-9]*)"
 TAG = re.compile(rf"v{NUMBER}\.{NUMBER}\.{NUMBER}(?:-preview\.{NUMBER})?")
 HASH_LINE = re.compile(rb"([0-9a-fA-F]{64})  " + re.escape(ZIP.encode()) + rb"(?:\r?\n)?")
@@ -68,12 +73,21 @@ def _get(url, limit):
     return data
 
 
+def _match(tag):
+    return TAG.fullmatch(tag.removesuffix(".signed") if tag == SIGNED_TAG else tag)
+
+
 def _key(tag):
-    match = TAG.fullmatch(tag)
+    match = _match(tag)
     if not match:
         raise ValueError("unsupported Icarus Sky release tag")
     major, minor, patch, preview = match.groups()
-    return int(major), int(minor), int(patch), preview is None, int(preview or 0)
+    return int(major), int(minor), int(patch), preview is None, int(preview or 0), tag == SIGNED_TAG
+
+
+def check_signed_pair(tag, archive_hash, installer_hash):
+    if tag == SIGNED_TAG and (archive_hash != SIGNED_ZIP_SHA256 or installer_hash != SIGNED_EXE_SHA256):
+        raise ValueError(f"{tag} requires the reviewed signed ZIP and standalone installer")
 
 
 def _asset(tag, assets, name, limit):
@@ -112,19 +126,19 @@ def _verify_zip(data):
 
 def latest(required_tag=""):
     """Verify the highest eligible version, even when triggered by an older release."""
-    if required_tag and not TAG.fullmatch(required_tag):
-        raise ValueError("expected a vX.Y.Z or vX.Y.Z-preview.N tag")
+    if required_tag and not _match(required_tag):
+        raise ValueError("unsupported Icarus Sky release tag")
     records = json.loads(_get(API, 8 * 1024 * 1024))
     if not isinstance(records, list):
         raise ValueError("invalid GitHub release list")
     releases = {r["tag_name"]: r for r in records
-                if not r["draft"] and TAG.fullmatch(r["tag_name"])}
+                if not r["draft"] and _match(r["tag_name"])}
     if required_tag and required_tag not in releases:
         raise ValueError("requested tag missing from supported public GitHub releases")
     tag = max(releases, key=_key, default=None)
     if not tag or _key(tag) < _key(FLOOR):
         raise ValueError("no public Icarus Sky release at or above " + FLOOR)
-    major, minor, patch, stable, preview = _key(tag)
+    major, minor, patch, stable, preview, _ = _key(tag)
     assets = {item["name"]: item for item in releases[tag]["assets"]}
     if len(assets) != len(releases[tag]["assets"]):
         raise ValueError(f"{tag} contains duplicate asset names")
@@ -146,6 +160,7 @@ def latest(required_tag=""):
             raise ValueError(f"{tag} standalone setup differs from the verified ZIP or checksum")
         result["direct_sha256"] = direct_hash
         result["direct_size"] = len(direct)
+    check_signed_pair(tag, digest, result.get("direct_sha256"))
     return result
 
 

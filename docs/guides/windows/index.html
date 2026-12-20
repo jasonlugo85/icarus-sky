@@ -115,7 +115,7 @@
                             </svg>
                             <div>
                                 <strong>Windows download check</strong>
-                                <span id="zip-editions">Sky Preview 11 · Pro Preview 10</span>
+                                <span id="zip-editions">Sky Preview 11 · Pro Preview 12</span>
                             </div>
                         </div>
                         <div class="zip-actions">
@@ -129,7 +129,13 @@
                         <a id="zip-next" hidden></a>
                     </div>
                     <p id="zip-fallback">The file checker couldn’t start. Open this guide in an up-to-date version of Chrome or Edge with JavaScript enabled, or <a href="../../about/#orders">contact C4 for help</a>.</p>
-                    <p>A match means you have an exact copy of the published file. This check can’t verify the publisher or scan for malware. <strong>If Windows blocks setup, stop and leave its protections on.</strong> <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">About Windows warnings</a></p>
+                    <p>A match means your file is identical to the published copy. This check does not scan for malware. To verify who signed the installer, follow the steps below. <strong>If Windows blocks setup, stop and leave its protections on.</strong> <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">About Windows warnings</a></p>
+                    <h3 id="publisher">Check the publisher before opening setup</h3>
+                    <ol>
+                        <li>If you downloaded a ZIP, right-click it and choose <strong>Extract All</strong>. Open the new folder.</li>
+                        <li>Right-click the installer, choose <strong>Properties → Digital Signatures</strong> and select <strong>C4 Industries 26 LLC</strong>.</li>
+                        <li>Choose <strong>Details</strong>. Look for “This digital signature is OK.” Stop if the tab is missing, the name differs or the signature is invalid.</li>
+                    </ol>
                     <details class="guide-note" id="manual-check">
                         <summary>Technical details and SHA-256 checksums</summary>
                         <p>The checker calculates a digital fingerprint for your file and compares it with the values below. There’s no need to download a separate checksum file.</p>
@@ -137,9 +143,9 @@
                         <!-- direct-fingerprint -->
                         <p><a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.zip">Sky ZIP</a> · <a href="https://github.com/jasonlugo85/icarus-sky/releases/download/v0.1.0-preview.11/Icarus-Sky-Windows-Setup.sha256">ZIP checksum</a></p>
                         <pre><code id="sky-sha256">046067854e2a73751665b72fbc47f930c22e19e284b3babc042366bda33fb130</code></pre>
-                        <h3 id="pro-release">Icarus Pro Preview 10</h3>
-                        <p>Expected SHA-256 from <code>Icarus-Pro-Windows-Setup-Preview10.sha256</code> on your Payhip download page</p>
-                        <pre><code id="pro-sha256">a533571f4efa3ab2ae2372c7832c43352be22821a7d14b74d31ec357ff8aef4e</code></pre>
+                        <h3 id="pro-release">Icarus Pro Preview 12</h3>
+                        <p>Expected SHA-256 from <code>Icarus-Pro-Preview-12-Signed.sha256</code> on your Payhip download page</p>
+                        <pre><code id="pro-sha256">56b79fa4967a1dcc5468e34ce55e7ce49772924efac3c45698e08452d050ede1</code></pre>
                     </details>
                 </section>
 
@@ -157,9 +163,9 @@
 
                 <section id="pro-setup" aria-labelledby="pro-setup-heading">
                     <h2 id="pro-setup-heading">Set up Icarus Pro</h2>
-                    <p>Open the download link in your Payhip receipt. Choose just <strong>Icarus-Pro-Windows-Setup-Preview10.zip</strong>. You can skip the older ZIPs and the files ending in <code>.sha256</code>. Keep the page open for your activation code.</p>
+                    <p>Open the download link in your Payhip receipt. Choose just <strong>Icarus-Pro-Preview-12-Signed.zip</strong>. You can skip the older ZIPs and the files ending in <code>.sha256</code>. Keep the page open for your activation code.</p>
 
-                    <p><strong>Icarus Pro Preview 10 is unsigned.</strong> Windows may show “Unknown publisher.” <a href="#verify">Check the Pro ZIP</a> before installing. Stop if the file doesn’t match or Windows blocks setup.</p>
+                    <p><strong>C4 Industries 26 LLC signed Icarus Pro Preview 12.</strong> <a href="#verify">Check the Pro ZIP and the publisher</a> before installing. Updating Pro? Close it first, then run setup from the same Windows account. Keep your existing activation code.</p>
 
                     <h3>Install, then open Demo</h3>
                     <ol>

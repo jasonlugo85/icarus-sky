@@ -24,7 +24,7 @@ function boot({ direct = true, crypto = webcrypto, sky = fingerprint('sky') } = 
   const fallback = { hidden: false };
   const ids = {
     'zip-file': input, 'zip-status': status, 'zip-check': panel, 'zip-next': next,
-    'zip-fallback': fallback, 'sky-release': text('Sky Preview 12'), 'pro-release': text('Pro Preview 10'),
+    'zip-fallback': fallback, 'sky-release': text('Sky Preview 12'), 'pro-release': text('Pro Preview 12'),
     'sky-sha256': text(sky), 'pro-sha256': text(fingerprint('pro')),
   };
   if (direct) Object.assign(ids, { 'exe-sha256': text(fingerprint('exe')), 'sky-zip': { closest: () => details } });
@@ -49,7 +49,7 @@ test('a match links to the steps for the actual edition and file type', async ()
   assert.equal(ui.fallback.hidden, true);
   for (const [bytes, filename, edition, step, target] of [
     ['exe', 'Sky (1).EXE', 'Sky Preview 12', /installer/i, '#start-demo'],
-    ['pro', 'renamed.zip', 'Pro Preview 10', /Extract All/, '#pro-setup'],
+    ['pro', 'Icarus-Pro-Preview-12-Signed.zip', 'Pro Preview 12', /Extract All/, '#pro-setup'],
     ['sky', 'Sky.ZIP', 'Sky Preview 12', /Extract All/, '#sky-zip'],
   ]) {
     await ui.choose(new File([bytes], filename));

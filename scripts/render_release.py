@@ -2,7 +2,7 @@
 
 import re
 
-from verified_release import DIRECT, DIRECT_SUM
+from verified_release import DIRECT, DIRECT_SUM, SIGNED_TAG, check_signed_pair
 
 
 BASE_TAG = "v0.1.0-preview.11"
@@ -33,9 +33,11 @@ def render(files, release):
     """Update the dict in memory after verified_release.latest() has checked the ZIP."""
     tag, digest, size = release["tag"], release["sha256"], release["size"]
     version, preview = release["version"], release["preview"]
+    signed = tag == SIGNED_TAG
+    expected_tag = "v" + version + (f"-preview.{preview}" if preview is not None else "")
     if (not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version)
             or (preview is not None and (type(preview) is not int or preview < 0))
-            or tag != "v" + version + (f"-preview.{preview}" if preview is not None else "")
+            or tag != expected_tag + (".signed" if signed else "")
             or not re.fullmatch(r"[0-9a-f]{64}", digest)
             or type(size) is not int or size <= 0):
         raise ValueError("Invalid verified Windows release metadata")
@@ -44,6 +46,7 @@ def render(files, release):
             raise ValueError("Preview 11 checksum differs from the reviewed release")
 
     direct = release.get("direct_sha256")
+    check_signed_pair(tag, digest, direct)
     if direct is not None and (not re.fullmatch(r"[0-9a-f]{64}", direct)
                                or not 0 < release["direct_size"] <= 128 * 1024 * 1024
                                or not {DIRECT, DIRECT_SUM} <= set(release["assets"])):
@@ -55,8 +58,18 @@ def render(files, release):
     downloads = DOWNLOAD + tag + "/"
     extras = _extras(tag, version, preview, release["assets"])
     notes_link = f'<a href="{notes}">release notes</a>'
-    unsigned_setup = tag in {BASE_TAG, "v0.1.0-preview.12"}
-    unsigned_notice = f"Icarus Sky {label} is unsigned. Windows may show “Unknown publisher.”"
+    if signed:
+        home_notice = ("Both Preview 12 installers are signed by <strong>C4 Industries 26 LLC</strong>. "
+                       "If Windows shows a publisher, check that the name matches.")
+        sky_notice = ("Icarus Sky Preview 12 is signed by <strong>C4 Industries 26 LLC</strong>. "
+                      "To check the publisher, right-click the installer and select "
+                      "<strong>Properties → Digital Signatures</strong>.")
+    elif tag in {BASE_TAG, "v0.1.0-preview.12"}:
+        sky_notice = f"Icarus Sky {label} is unsigned. Windows may show “Unknown publisher.”"
+        home_notice = sky_notice + " Icarus Pro Preview 12 is signed by C4 Industries 26 LLC."
+    else:
+        sky_notice = f"Check the {notes_link} for the Sky installer’s signing status."
+        home_notice = sky_notice + " Icarus Pro Preview 12 is signed by C4 Industries 26 LLC."
     changes = {}
     for path in (HOME, WINDOWS, "coverage/index.html", "demo/index.html"):
         text = files[path].decode("utf-8")
@@ -70,8 +83,7 @@ def render(files, release):
                 pattern = r"<br>\s*" + group
                 new = "<br>" + extras if extras else ""
                 text = text.replace("Both installers are unsigned. Windows may show “Unknown publisher.”",
-                                    unsigned_notice + " Icarus Pro is also unsigned." if unsigned_setup else
-                                    f"Check the {notes_link} for the latest Sky setup instructions.")
+                                    home_notice)
                 text = text.replace('"softwareVersion": "0.1.0 Preview 11"',
                                     f'"softwareVersion": "{software_version}"')
             else:
@@ -80,8 +92,7 @@ def render(files, release):
                        '<p>' + extras + '</p></details>') if extras else ""
                 text = text.replace(BASE_SHA256, digest)
                 text = text.replace("Icarus Sky Preview 11 is unsigned. Windows may show “Unknown publisher.”",
-                                    unsigned_notice if unsigned_setup else
-                                    f"Check the {notes_link} for the installer’s signing status.")
+                                    sky_notice)
             text, count = re.subn(pattern, new, text)
             if count != 1:
                 raise ValueError(f"{path}: review the optional Windows download links")
@@ -91,8 +102,7 @@ def render(files, release):
             text = text.replace("Preview 11 release notes", f"{label} release notes")
             text = text.replace("free Preview 11", f"free Sky {label}")
             required = [notes, downloads + SETUP + ".zip", downloads + SETUP + ".sha256"]
-            if unsigned_setup:
-                required.append(unsigned_notice)
+            required.append(home_notice if path == HOME else sky_notice)
             required.append(f'"softwareVersion": "{software_version}"' if path == HOME else digest)
             if direct:
                 url = downloads + DIRECT
