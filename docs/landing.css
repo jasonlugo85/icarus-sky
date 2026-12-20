@@ -78,6 +78,27 @@ details p { font-size:1.015rem; max-width:55ch; color:#364f49 }
 .field-copy p { max-width:42ch; color:#e6eee7; font-size:1.1rem }
 .outline { border:1px solid #fffcdf99; margin-top:1.8rem }
 .editions { padding-block:var(--pad) }
+#checkups { background:var(--sage); padding-block:var(--pad); scroll-margin-top:1rem }
+.repair-study { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); align-items:center; gap:7% }
+.repair-study h2 { margin-block:1rem; font-size:clamp(2.7rem,5.3vw,5.4rem); line-height:1.02 }
+.repair-study h2 em { color:#076557 }
+.repair-study p+p,.repair-study details,.repair-study details p { margin-top:1rem }
+.repair-study summary { font-weight:650; cursor:pointer; text-decoration:underline; text-underline-offset:.25em }
+.check-example { background:var(--night); color:var(--paper); min-width:0 }
+.check-example img { width:100%; height:clamp(10rem,18vw,15rem); object-fit:cover; object-position:50% 15% }
+.check-example fieldset { min-width:0; padding:0 clamp(1rem,2.1vw,2rem) 1.5rem; margin:1.6rem 0 0; border:0; position:relative }
+.check-example legend { font:560 clamp(1.55rem,2.5vw,2.1rem)/1.15 var(--serif); padding:0 }
+.check-example fieldset>p { margin:.35rem 0 1.1rem; font-size:1rem }
+.check-example input { position:absolute; width:1px; height:1px; clip-path:inset(50%) }
+.check-example label { display:inline-block; cursor:pointer; padding:.6rem .2rem; text-align:center; width:31%; color:var(--paper); border-bottom:1px solid #86a397; font-size:1rem }
+.check-example label:hover { color:var(--gold) }
+.check-example input:focus-visible+label { outline:3px solid var(--gold); outline-offset:3px }
+.check-example input:checked+label { background:var(--gold); color:var(--night); font-weight:700; border-color:var(--gold) }
+.check-results { min-height:8.6em; padding-top:1.1rem }
+.check-results p { display:none; margin:0!important }
+.check-results strong { color:var(--gold); display:block; margin-bottom:.25rem }
+#fix-today:checked~.check-results p:first-child,#fix-next:checked~.check-results p:nth-child(2),#fix-week:checked~.check-results p:last-child { display:block }
+@media(max-width:850px) { .repair-study { grid-template-columns:1fr; gap:2rem } .check-results { min-height:0 } }
 .versions,.help-inner { display:grid; grid-template-columns:1fr 1fr; gap:8% }
 .versions { padding-top:1.25rem }
 .versions article { display:flex; flex-direction:column; align-items:flex-start; border-top:2px solid var(--ink); padding-block:2.4rem .75rem; scroll-margin-top:2rem }
