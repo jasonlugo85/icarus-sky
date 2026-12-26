@@ -6,8 +6,13 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sky_hold import check_page
+from verified_release import approved_release
 
 
 IO = "https://jasonlugo85.github.io/icarus-sky/"
@@ -80,6 +85,8 @@ def manifest(data, commit, expected=None):
         raise ValueError("expected release commit not yet live")
     if expected and hashlib.sha256(data).hexdigest() != expected:
         raise ValueError("new website or Windows release not yet live")
+    if approved_release() is None and release.get("windows") != {"status": "paused"}:
+        raise ValueError("Expected the download hold on this site")
     files = release["files"]
     for path in PATHS:
         key = path + "index.html" if path in PAGES else path
@@ -98,7 +105,9 @@ def check(root, path, data, commit, files, windows):
             raise ValueError(f"expected canonical {canonical + path}")
         if not page.main or not page.heading:
             raise ValueError("main content or heading missing")
-        if windows and path in ("", "guides/windows/"):
+        if windows.get("status") == "paused":
+            check_page(path + "index.html", data.decode("utf-8"))
+        elif windows and path in ("", "guides/windows/"):
             for ext in ("zip","sha256"):
                 url = f'https://github.com/jasonlugo85/icarus-sky/releases/download/{windows["tag"]}/Icarus-Sky-Windows-Setup.{ext}'
                 if url.encode() not in data:

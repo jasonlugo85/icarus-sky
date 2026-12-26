@@ -11,8 +11,9 @@ from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verified_release import latest
+from verified_release import approved_release, latest
 from render_release import render
+from sky_hold import render_hold
 
 
 BASE = "https://jasonlugo85.github.io/icarus-sky/"
@@ -110,7 +111,7 @@ def check_reference(name, ref, files, pages):
         print(f"Check dynamic anchor in {name}: {ref!r}", file=sys.stderr)
 
 
-def check_metadata(files, pages):
+def check_metadata(files, pages, paused=False):
     text = files["sitemap.txt"].decode("utf-8-sig").splitlines()
     xml = ET.fromstring(files["sitemap.xml"])
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -123,14 +124,18 @@ def check_metadata(files, pages):
         raise ValueError("robots.txt must link to the Pages sitemap")
     pattern = re.compile(re.escape(RELEASES) + r"([A-Za-z0-9_-][A-Za-z0-9_.-]*)/Icarus-Sky-Windows-Setup\.(zip|sha256)")
     assets = {(m[1], m[2]) for link in pages["index.html"].links if (m := pattern.fullmatch(link))}
+    if paused:
+        if assets:
+            raise ValueError("Windows assets present during security hold")
+        return
     if len({tag for tag, _ in assets}) != 1 or {ext for _, ext in assets} != {"zip", "sha256"}:
         raise ValueError("Homepage must link to the Windows ZIP and checksum from one release")
 
 
-def build(commit):
-    if not re.fullmatch("[0-9a-f]{40}", commit):
-        raise ValueError("Expected a 40-character lowercase Git commit SHA")
-    files = read_source(Path("docs"))
+def render_windows(files):
+    if approved_release() is None:
+        render_hold(files)
+        return {"status": "paused"}
     release = latest()
     render(files, release)
     tag = release["tag"]
@@ -143,8 +148,16 @@ def build(commit):
     if digest.encode() not in files["guides/windows/index.html"]:
         raise ValueError("The public guide must include the verified checksum")
     print(f"Verified {tag}, SHA-256 {digest}")
+    return {key: release[key] for key in ("tag", "sha256", "direct_sha256") if key in release}
+
+
+def build(commit):
+    if not re.fullmatch("[0-9a-f]{40}", commit):
+        raise ValueError("Expected a 40-character lowercase Git commit SHA")
+    files = read_source(Path("docs"))
+    windows = render_windows(files)
     pages = {name: Page(name, data) for name, data in files.items() if name.endswith(".html")}
-    check_metadata(files, pages)
+    check_metadata(files, pages, windows.get("status") == "paused")
     marker = f'<meta name="icarus-release" content="{commit}">\n'.encode("ascii")
     for name, page in pages.items():
         for ref in page.refs:
@@ -164,9 +177,6 @@ def build(commit):
     # The custom domain needs a single, coherent read while CDN caches switch.
     # Include the exact tagged HTML so a fresh manifest never requires older pages.
     html = {name: files[name].decode("utf-8") for name in pages}
-    windows = {"tag": tag, "sha256": digest}
-    if "direct_sha256" in release:
-        windows["direct_sha256"] = release["direct_sha256"]
     manifest = json.dumps({"commit":commit, "files":hashes, "html":html,
                            "windows":windows},
                           ensure_ascii=False, sort_keys=True, indent=2) + "\n"

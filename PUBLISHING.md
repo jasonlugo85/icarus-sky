@@ -1,5 +1,27 @@
 # Publishing Icarus Sky
 
+## Temporary Windows security hold
+
+The committed `scripts/windows-release.txt` contains `paused`. The shared build emits
+the demo and Pro support pages without fetching a Windows release. The verification
+job reports the hold. The separate published-archive security scan is unchanged.
+Test the hold offline with
+`python -I -B scripts/test_hold.py -v` and `node scripts/test_checker.cjs`.
+
+If a release needs investigation, handle the GitHub release, Payhip download and
+other distribution channels separately. This policy only controls the website
+build and release workflows on the updated branch. Never publish the raw docs
+templates, which still contain historical release placeholders.
+
+To reopen after a security review, verify a replacement release newer than
+`v0.1.0-preview.12.signed.2`, check signing and reviewed hashes, update the
+publisher notice and README, then replace `paused` with that exact supported tag
+in the reviewed commit. Review the security scan results for that specific build
+before distribution. A missing, invalid or older tag blocks the
+build. The verifier refuses a different latest version even if the requested
+release disappears. Approve future releases by updating the file. To pause again
+restore `paused` and the README notice. Never roll back to a known blocked file.
+
 Edit the shared site in `docs/` and publish the signed change to `main`.
 Keep internal links relative to the page. Use the GitHub Pages project URL in
 canonical links, social metadata and both sitemaps. Include new pages in both

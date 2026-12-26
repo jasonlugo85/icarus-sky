@@ -7,6 +7,7 @@ import re
 import sys
 import time
 from urllib.error import HTTPError
+from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zipfile import ZipFile
@@ -144,8 +145,21 @@ def _verify_zip(data):
         raise ValueError(f"Invalid ZIP or missing valid {INSTALLER}") from None
 
 
+def approved_release():
+    # No environment override. The reviewed tag must be committed with the change.
+    value = Path(__file__).with_name("windows-release.txt").read_text("utf-8").strip()
+    if value == "paused":
+        return None
+    if not _match(value) or _key(value) <= _key(REFRESH_TAG):
+        raise ValueError("A reviewed replacement newer than the held release is required")
+    return value
+
+
 def latest(required_tag=""):
     """Verify the highest eligible version, even when triggered by an older release."""
+    approved = approved_release()
+    if approved is None:
+        raise ValueError("Sky Windows downloads paused for security review")
     if required_tag and not _match(required_tag):
         raise ValueError("unsupported Icarus Sky release tag")
     records = json.loads(_get(API, 8 * 1024 * 1024))
@@ -156,6 +170,8 @@ def latest(required_tag=""):
     if required_tag and required_tag not in releases:
         raise ValueError("requested tag missing from supported public GitHub releases")
     tag = max(releases, key=_key, default=None)
+    if tag != approved:
+        raise ValueError("Latest release differs from the approved replacement")
     if not tag or _key(tag) < _key(FLOOR):
         raise ValueError("no public Icarus Sky release at or above " + FLOOR)
     major, minor, patch, stable, preview, _ = _key(tag)
@@ -188,6 +204,9 @@ if __name__ == "__main__":
     if len(sys.argv) > 2:
         sys.exit("Usage: python3 -I -B scripts/verified_release.py [RELEASE_TAG]")
     try:
+        if approved_release() is None:
+            print("::warning::Windows download paused for security review. No release was fetched or verified.")
+            sys.exit(0)
         result = latest(sys.argv[1] if len(sys.argv) == 2 else "")
     except (ValueError, RuntimeError) as error:
         sys.exit(f"Release verification failed: {error}")

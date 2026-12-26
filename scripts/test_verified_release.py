@@ -74,6 +74,8 @@ class WindowsRelease(unittest.TestCase):
 
     def setUp(self):
         root = Path(__file__).resolve().parents[1]
+        for target in (release, prepare_site, check_live):
+            self.enterContext(patch.object(target, "approved_release", side_effect=lambda: self.tag))
         work = Path(self.enterContext(TemporaryDirectory()))
         shutil.copytree(root / "docs", work / "docs")
         self.enterContext(chdir(work))

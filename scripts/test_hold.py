@@ -1,0 +1,95 @@
+"""Exercise paused publishing with no network and no release files."""
+from contextlib import chdir
+import json
+from pathlib import Path
+import re
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import check_live
+import prepare_site
+import sky_hold
+import verified_release
+
+
+class Hold(unittest.TestCase):
+    def setUp(self):
+        self.block = self.enterContext(patch.object(verified_release, "_get", side_effect=AssertionError("release fetch during hold")))
+        self.enterContext(patch.object(check_live, "fetch", side_effect=AssertionError("live probe during offline test")))
+
+    def test_blocked_before_metadata_or_asset_fetch(self):
+        with patch.object(Path, "read_text", return_value="paused\n"):
+            for tag in ["", verified_release.SIGNED_TAG, verified_release.REFRESH_TAG, "v0.1.0-preview.13"]:
+                with self.assertRaisesRegex(ValueError, "paused"):
+                    verified_release.latest(tag)
+        self.block.assert_not_called()
+
+    def test_no_legacy_or_implicit_approval(self):
+        for value in ("", "open", "Paused", "false", verified_release.FLOOR, verified_release.SIGNED_TAG, verified_release.REFRESH_TAG):
+            with patch.object(Path, "read_text", return_value=value), self.assertRaises(ValueError):
+                verified_release.approved_release()
+        with patch.object(Path, "read_text", return_value="v0.1.0-preview.13"):
+            self.assertEqual(verified_release.approved_release(), "v0.1.0-preview.13")
+        with patch.object(verified_release, "approved_release", return_value="v0.1.0-preview.13"):
+            for wrong in (verified_release.SIGNED_TAG, verified_release.REFRESH_TAG, "v0.1.0-preview.14"):
+                data = json.dumps([dict(tag_name=wrong, draft=False)]).encode()
+                with patch.object(verified_release, "_get", return_value=data) as metadata:
+                    with self.assertRaisesRegex(ValueError, "approved replacement"):
+                        verified_release.latest()
+                    metadata.assert_called_once_with(verified_release.API, 8 * 1024 * 1024)
+
+    def test_all_routes_and_pro(self):
+        commit = "a" * 40
+        # Only text is used. Asset names stand in for art and fonts. Never deploy this test fixture.
+        root = ROOT / "docs"
+        fixture = {p.relative_to(root).as_posix(): p.read_text(encoding="utf-8").encode()
+                   if p.suffix in (".html", ".js", ".css", ".txt", ".xml", ".svg") else b"asset test placeholder"
+                   for p in root.rglob("*") if p.is_file() and p.name != ".nojekyll"}
+        names = ROOT / "asset-names-only.txt"
+        if names.is_file():
+            for name in names.read_text(encoding="utf-8").splitlines():
+                if not re.fullmatch("[a-zA-Z0-9_./-]+", name) or name.startswith("/") or ".." in name:
+                    self.fail("Unsafe test asset path")
+                fixture[name] = b"asset test placeholder"
+        with TemporaryDirectory() as folder, chdir(folder), \
+                patch.object(prepare_site, "approved_release", return_value=None), \
+                patch.object(check_live, "approved_release", return_value=None), \
+                patch.object(prepare_site, "read_source", return_value=fixture):
+            prepare_site.build(commit)
+            raw = Path("_site/sky-release.json").read_text(encoding="utf-8")
+            files, windows = check_live.manifest(raw.encode(), commit)
+            pages = json.loads(raw)["html"]
+            self.assertEqual(windows, {"status": "paused"})
+            self.assertEqual(len(pages), len(check_live.PAGES))
+            for route in check_live.PAGES:
+                html = pages[route+"index.html"]
+                self.assertNotIn("ZkY5D", html)
+                self.assertNotIn("2kTuZ", html)
+                for script in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+                    self.assertNotIn("downloadUrl", json.dumps(json.loads(script)))
+                for host in check_live.ROOTS:
+                    content = html if host == check_live.IO else html.replace(check_live.IO, check_live.COM)
+                    check_live.check(host, route, content.encode(), commit, files, windows)
+                for wrong in ('<a href="/releases/download/old/test.zip">Old</a>', 'data-sky-download', 'downloadUrl'):
+                    with self.assertRaises(ValueError):
+                        check_live.check(check_live.IO, route, (html+wrong).encode(), commit, files, windows)
+            home, guide = pages[sky_hold.HOME], pages[sky_hold.GUIDE]
+            self.assertNotIn("SoftwareApplication", home)
+            self.assertIn("original Payhip receipt", home)
+            self.assertIn("New enrollments aren’t open yet", home)
+            self.assertIn('href="guides/windows/#pro-setup"', home)
+            self.assertIn('id="pro-sha256"', guide)
+            self.assertIn('id="monthly-sha256"', guide)
+            self.assertIn('id="pro-monthly-setup"', guide)
+            self.assertNotIn("earlier signed release", guide)
+            with self.assertRaises(ValueError):
+                check_live.manifest(raw.replace('"paused"', '"available"').encode(), commit)
+        self.block.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -10,6 +10,10 @@ on:
       - 'scripts/verified_release.py'
       - 'scripts/test_verified_release.py'
       - 'scripts/render_release.py'
+      - 'scripts/windows-release.txt'
+      - 'scripts/sky_hold.py'
+      - 'scripts/test_hold.py'
+      - 'scripts/test_checker.cjs'
       - '.github/workflows/deploy-pages.yml'
       - '.github/workflows/sky-release.yml'
   # workflow_run starts from main, which is allowed by the Pages environment.
@@ -46,7 +50,11 @@ jobs:
           persist-credentials: false
       - name: Test release retries and credential handling offline
         run: python3 -I -B scripts/test_verified_release.py -v
-      - name: Verify the installer, prepare both sites and stamp the release
+      - name: Test security hold and Pro file checker offline
+        run: |
+          python3 -I -B scripts/test_hold.py -v
+          node scripts/test_checker.cjs
+      - name: Apply the Windows release policy and prepare both sites
         id: build
         env:
           RELEASE_METADATA_TOKEN: ${{ github.token }}

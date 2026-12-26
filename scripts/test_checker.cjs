@@ -11,11 +11,11 @@ const source = readFileSync(process.argv[2] || resolve(__dirname,
   '../docs/guides/windows/verify.js'), 'utf8');
 const fingerprint = bytes => createHash('sha256').update(bytes).digest('hex');
 
-function boot({ direct = true, crypto = webcrypto, sky = fingerprint('sky'), refresh = false,
+function boot({ direct = true, crypto = webcrypto, sky = fingerprint('sky'), refresh = false, proOnly = false,
   monthly = fingerprint('monthly') } = {}) {
   const events = {};
   const addEventListener = (type, handler) => { events[type] = handler; };
-  const panel = { dataset: {}, hidden: true };
+  const panel = { dataset: proOnly ? {proOnly: 'yes'} : {}, hidden: true };
   const input = { addEventListener };
   const next = { hidden: true, addEventListener(name, handler) { events['next-' + name] = handler; },
     get hash() { return this.href; }, removeAttribute(key) { delete this[key]; } };
@@ -48,6 +48,19 @@ function boot({ direct = true, crypto = webcrypto, sky = fingerprint('sky'), ref
     },
   };
 }
+
+test('when Sky is paused only existing Pro packages can reach setup', async () => {
+  const ui = boot({proOnly:true, refresh:true});
+  for (const [label, name] of [['sky','sky.zip'],['exe','setup.exe'],['earlier exe','setup.exe'],['earlier zip','pro.zip']]) {
+    await ui.choose(new File([label], name));
+    ui.result('stop');
+    assert.match(ui.status.textContent, /paused/);
+  }
+  for (const [label,target] of [['pro','#pro-setup'], ['monthly','#pro-monthly-setup']]) {
+    await ui.choose(new File([label], 'Pro.zip'));
+    ui.result('match', target);
+  }
+});
 
 test('a match links to the steps for the actual edition and file type', async () => {
   const ui = boot();

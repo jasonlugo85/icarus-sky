@@ -7,8 +7,10 @@
     const status = byId("zip-status");
     const next = byId("zip-next");
     // The manual instructions and the checker share the same release fingerprints.
-    const hasInstaller = Boolean(byId("exe-sha256"));
-    const releases = ["sky", "pro", ...(hasInstaller ? ["exe"] : [])].map(kind => ({
+    const proOnly = panel.dataset.proOnly === "yes";
+    const hasInstaller = !proOnly && Boolean(byId("exe-sha256"));
+    const kinds = proOnly ? ["pro"] : ["sky", "pro", ...(hasInstaller ? ["exe"] : [])];
+    const releases = kinds.map(kind => ({
         name: byId((kind === "pro" ? "pro" : "sky") + "-release").textContent.trim(),
         hash: byId(kind + "-sha256").textContent.trim(),
         extension: kind === "exe" ? ".exe" : ".zip",
@@ -17,7 +19,7 @@
             "Right-click this ZIP in Downloads and choose Extract All."
     }));
     // These rows are only present when the build includes the reviewed hashes.
-    if (byId("previous-release")) {
+    if (!proOnly && byId("previous-release")) {
         if (!hasInstaller || !byId("previous-zip-sha256") || !byId("previous-exe-sha256")) return;
         for (const type of ["zip", "exe"]) {
             releases.push({
@@ -65,6 +67,10 @@
         if (!file) return;
         const run = generation;
         const name = file.name.toLowerCase();
+        if (proOnly && !name.endsWith(".zip")) {
+            show("stop", "Leave this file closed.", "Sky downloads are paused for a security review. Choose your original Pro ZIP only.");
+            return;
+        }
         const candidates = releases.filter(r => name.endsWith(r.extension));
         if (!candidates.length) {
             show("stop", "Choose your download", hasInstaller ?
@@ -86,6 +92,10 @@
             const value = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("");
             const match = candidates.find(r => r.hash === value);
             if (!match) {
+                if (proOnly) {
+                    show("stop", "No Pro match. Keep this file closed.", "Sky downloads are paused. Find your Pro ZIP in your original Payhip receipt or member area.");
+                    return;
+                }
                 show("stop", "No match. Keep the file closed.", file.name + " doesn’t match a reviewed download. Get Sky from GitHub, lifetime Pro from your Payhip receipt or Pro Monthly from your member area.")
                 return;
             }
