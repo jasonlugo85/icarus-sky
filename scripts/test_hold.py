@@ -85,6 +85,20 @@ class Hold(unittest.TestCase):
             self.assertIn('id="pro-sha256"', guide)
             self.assertIn('id="monthly-sha256"', guide)
             self.assertIn('id="pro-monthly-setup"', guide)
+            family = home.split('<section id="checkups"', 1)[1].split('</section>', 1)[0]
+            self.assertEqual(family.count('name="family-task"'), 5)
+            for required in ('id="family-controls"', 'Apple Screen Time', 'Google Family Link',
+                             'Microsoft screen time', 'Xfinity Family Settings', 'In development',
+                             'href="guides/windows/#pro-monthly-setup"'):
+                self.assertIn(required, family)
+            self.assertNotIn("fictional tablet", home.lower())
+            self.assertIn('id="pro-action" href="#checkups"', home)
+            self.assertIn('$4.99 USD per month until canceled', home)
+            self.assertIn('Settings → Subscriptions', home)
+            monthly = guide.split('<section id="pro-monthly-setup"', 1)[1].split('</section>', 1)[0]
+            for step in ('Extract All', 'Open Icarus Pro when I finish', 'Paste key → Activate',
+                         'Set home Wi-Fi', 'Review devices', 'Edit device label'):
+                self.assertIn(step, monthly)
             self.assertNotIn("earlier signed release", guide)
             with self.assertRaises(ValueError):
                 check_live.manifest(raw.replace('"paused"', '"available"').encode(), commit)

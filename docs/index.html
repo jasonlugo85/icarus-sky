@@ -76,7 +76,7 @@
       "@id": "https://jasonlugo85.github.io/icarus-sky/#pro",
       "name": "Icarus Pro Monthly",
       "url": "https://jasonlugo85.github.io/icarus-sky/#pro",
-      "description": "Compare Icarus Sky with Pro Monthly for Windows 11. Find trial terms, monthly pricing, cancellation steps and help for existing Pro owners."
+      "description": "A guide for parents to Icarus Pro Monthly for Windows 11. Review Wi-Fi changes, follow up on connection problems, find family controls and check trial terms."
     }
   ]
 }</script>
@@ -86,13 +86,13 @@
   <link rel="preload" as="font" href="fonts/newsreader-latin-wght-italic.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/coast.jpg" fetchpriority="high">
   <link rel="stylesheet" href="type.css">
-  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="landing.css?v=family-1">
   <style>
     .horizon h1 { font-size:clamp(3.3rem,5.95vw,6.6rem) }
     @media(max-width:56rem) { .horizon h1 { font-size:clamp(3rem,6.8vw,4.15rem) } }
     @media(max-width:44rem) { .horizon h1 { font-size:clamp(2.2rem,10.1vw,5.1rem) } }
   </style>
-  <script src="landing.js" defer></script>
+  <script src="landing.js?v=family-1" defer></script>
   <script src="flight-art.js" defer></script>
 </head>
 <body>
@@ -103,7 +103,7 @@
       <nav id="primary" aria-label="Main navigation">
         <a href="#product">Product tour</a>
         <a href="demo/">Demo</a>
-        <a href="#pro">Icarus Pro</a>
+        <a href="#pro">Pro for parents</a>
         <a href="#support">Guides &amp; help</a>
       </nav>
       <a href="#download" class="get"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3l7-1v7H1zm9-1.3L19 .5V9h-9zM1 11h7v7l-7-1zm9 0h9v8.5l-9-1.2z"/></svg><span class="full">Get Icarus Sky</span><span class="compact">Download</span></a>
@@ -118,12 +118,12 @@
         <canvas data-flight-canvas width="960" height="640" hidden></canvas>
       </div>
       <div class="frame introduction">
-        <div class="kicker">Free home Wi-Fi monitor for Windows&nbsp;11</div>
+        <div class="kicker">Home Wi-Fi help for parents</div>
         <h1 id="headline">Icarus Sky<br> <em>Know your Wi-Fi.</em></h1>
         <p>Icarus Sky flags new devices your PC can see. That unfamiliar name could be your family’s TV. <a href="guides/unknown-device/" style="color:inherit;text-underline-offset:.18em">Check for a match</a> before you change everyone’s Wi-Fi password.</p>
         <div class="cta">
           <a class="btn sun" href="demo/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 2.8q0-1.5 1.4-.7l12 7q1.4.9 0 1.8l-12 7q-1.4.8-1.4-.7z" fill="currentColor"/></svg>Try the free demo</a>
-          <a class="inline" href="#pro">Explore <span class="full">Icarus </span>Pro</a>
+          <a class="inline" href="#pro">Pro for parents</a>
         </div>
         <p class="subnote"><a href="demo/#activity-lab">Try Activity Lab</a> · Sample data · No download</p>
       </div>
@@ -132,8 +132,8 @@
     <section id="product" class="frame tour" aria-labelledby="tour-title">
       <div class="tour-controls">
         <div class="kicker">For parents</div>
-        <h2 id="tour-title">Why should I have Icarus Sky?</h2>
-        <p style="margin:0 0 1.2em">You can check what changed on your Wi-Fi and see which apps on your PC stay connected after you close a video. <a href="families/">Explore the illustrated family tour</a>.</p>
+        <h2 id="tour-title">What changed on our Wi-Fi?</h2>
+        <p style="margin:0 0 1.2em">Find an unfamiliar device, check which apps on your PC are still connected and see where your router can help. <a href="families/">Explore the illustrated family tour</a>.</p>
         <div class="tour-options">
           <details open name="tour" data-image="dashboard-preview10.jpg" data-alt="Preview 10 dashboard with seven sample devices and two network changes to review." data-caption="Windows dashboard · Preview 10 · Sample data">
             <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="1"/><path d="M9 21h6M12 18v3M6 12h3l2-4 2 6 2-3h3"/></svg>Whose device is that?</summary>
@@ -177,7 +177,7 @@
 
     <section class="frame editions" id="download" aria-labelledby="edition-title">
       <div class="kicker">Windows 11 x64 · Sky Preview 11 · Pro Preview 12 for existing owners</div>
-      <h2 id="edition-title">Icarus Sky or Icarus Pro?</h2>
+      <h2 id="edition-title">What does Pro add for families?</h2>
       <div class="versions">
         <article>
           <h3>Icarus Sky</h3>
@@ -194,19 +194,19 @@
         </article>
         <article id="pro">
           <h3>Icarus Pro Monthly</h3>
-          <p class="price">90 days free <span>(about three months)</span></p>
-          <p><strong id="pro-status">New enrollments aren’t open yet.</strong> The trial starts at Payhip signup and requires payment details. After 90 days, it renews automatically at <strong>$4.99 USD per month until canceled</strong>.</p>
+          <p class="price">90 days free <span>(about three months)</span><br>Then $4.99 USD/month <span>· Cancel anytime</span></p>
+          <p><strong id="pro-status">New enrollments aren’t open yet.</strong> We’re building one place for parents to review changes at home, keep track of recurring problems and decide what to do next.</p>
           <ul>
-            <li>See what changed after a router reset by comparing two saved DNS tests or network captures.</li>
-            <li>Use Checkups to repeat the same task tomorrow and a week later. See whether the fix lasted.</li>
-            <li>Share a help report that leaves out device addresses and browsing history.</li>
+            <li><strong>Recognize a new device.</strong> See what your Windows PC detected and compare it with your router’s list.</li>
+            <li><strong>Follow up on connection problems.</strong> Log whether a school site or video call worked. Check again tomorrow and in a week.</li>
+            <li><strong>Know what needs attention.</strong> Get a monthly checklist from recorded warnings and share a summary without device addresses or browsing history.</li>
           </ul>
           <div class="monthly-terms">
-            <p id="pro-cancel">Cancel anytime in Payhip under <strong>Settings → Subscriptions</strong>. Cancel before the trial ends to avoid the first charge.</p>
-            <a class="btn green" id="pro-action" href="#checkups">Try a sample checkup</a>
+            <p id="pro-cancel">The trial starts at Payhip signup and requires payment details. After 90 days, it renews automatically at <strong>$4.99 USD per month until canceled</strong>. Enter the new code we email after each payment. Cancel anytime in Payhip under <strong>Settings → Subscriptions</strong>. Cancel before the trial ends to avoid the first charge.</p>
+            <a class="btn green" id="pro-action" href="#checkups">See how Pro helps parents</a>
           </div>
-          <p class="delivery"><strong>Already own Pro?</strong> Your lifetime license stays active without a subscription. Use your original Payhip receipt to download <strong>Icarus-Pro-Preview-12-Signed.zip</strong> and keep your existing activation code.</p>
-          <div class="edition-links"><a href="guides/windows/#pro-setup">Install your lifetime copy</a><a href="guides/windows/#verify">Check your ZIP</a><a href="about/#orders">Order help</a><a href="about/#refunds">Lifetime purchase refunds</a></div>
+          <p class="delivery"><strong>Own a lifetime copy?</strong> It still works without a subscription. Your original Payhip receipt has <strong>Icarus-Pro-Preview-12-Signed.zip</strong> and your code.</p>
+          <div class="edition-links"><a href="guides/windows/#pro-setup">Lifetime setup</a><a href="guides/windows/#pro-monthly-setup">Monthly setup</a><a href="about/#orders">Order help</a></div>
         </article>
       </div>
       <div class="save-setup" hidden>
@@ -221,35 +221,48 @@
     </section>
 
     <section id="checkups" aria-labelledby="checkups-title">
-      <div class="frame repair-study">
-        <div>
-          <div class="kicker">Pro Monthly · Sample checkup</div>
-          <h2 id="checkups-title">Did the fix <em>last?</em></h2>
-          <p>You restarted the router and the tablet plays videos again. Will it still work next week? The Checkups tool reminds you to repeat the same task on the same device after one day and one week.</p>
-          <p>Review the results before sharing them with someone you trust. The report leaves out device addresses and browsing history.</p>
-          <details>
-            <summary>What else is in the monthly plan?</summary>
-            <p>Look up the manufacturer’s security update period for supported device models. Practice spotting a fake support call with fictional examples.</p>
-            <p>Checkups and these exercises are part of the separate monthly app. Your existing lifetime license keeps working. <a href="#pro">Check enrollment status and pricing</a>.</p>
-          </details>
+      <div class="frame family-desk">
+        <div class="family-intro">
+          <div class="kicker">Inside Pro Monthly · In development</div>
+          <h2 id="checkups-title">Your family’s Wi-Fi,<br> <em>in one place.</em></h2>
+          <p>When a school website stops loading again, it helps to know when it last worked. <strong>Family home</strong> brings the devices your PC sees, your current checkup and a monthly to-do list together on Windows 11.</p>
+          <picture><source media="(max-width: 680px)" srcset="assets/icarus-signal-study-640.jpg"><img src="assets/icarus-signal-study-1140.jpg" width="1140" height="760" alt="" loading="lazy"></picture>
         </div>
-        <div class="check-example">
-          <img src="assets/icarus-signal-study-1140.jpg" alt="" width="1140" height="760" loading="lazy">
-          <fieldset>
-            <legend>Try a fictional tablet check</legend>
-            <p>Choose a day. This example never connects to your network.</p>
-            <input type="radio" name="check-day" value="0" id="fix-today" checked>
-            <label for="fix-today">Today</label>
-            <input type="radio" name="check-day" value="1" id="fix-next">
-            <label for="fix-next">Day 1</label>
-            <input type="radio" name="check-day" value="7" id="fix-week">
-            <label for="fix-week">Day 7</label>
-            <div class="check-results" aria-live="polite">
-              <p><strong>The video plays again.</strong> The tablet’s usual DNS lookup reached the expected service. DNS helps a device find the internet address for a name.</p>
-              <p><strong>The video still plays.</strong> This time the tester picked the DNS server manually. Repeat the test using the tablet’s usual settings to check its normal route.</p>
-              <p><strong>The usual lookup worked again.</strong> The video played on all three days. The usual DNS route was confirmed twice. Day 1 is still uncertain.</p>
-            </div>
-          </fieldset>
+        <div class="family-actions">
+          <h3>What do you need help with?</h3>
+          <details name="family-task" open>
+            <summary>My child can’t open a school website</summary>
+            <p>Try the same site on a second device using the same Wi-Fi. If it works there, start with the first device. If both fail, check another site before restarting your router.</p>
+            <p><strong>In Pro</strong> you record the result in Checkups. Pro reminds you to try the same task after one day and one week while the app is open. Track one task at a time. No extra DNS setup is needed for this check.</p>
+          </details>
+          <details name="family-task">
+            <summary>I don’t recognize a device</summary>
+            <p>Check your router’s connected devices with your family. Phones can use private Wi-Fi addresses that change, so a new entry may be a device you already own.</p>
+            <p><strong>In Pro</strong> you can label devices you recognize and review recorded changes over the past 24 hours, 7 days or 30 days. Your PC may miss sleeping devices and separate guest networks.</p>
+            <a href="guides/unknown-device/">Help me match a device</a>
+          </details>
+          <details name="family-task" id="family-controls">
+            <summary>I want to set a bedtime limit or a web filter</summary>
+            <p>Open <strong>Family controls</strong> in Pro or use the free guides below. Choose your family’s service and set limits there. Pro can’t pause another device or read private messages.</p>
+            <nav class="control-guides" aria-label="Official family settings guides">
+              <a href="https://support.apple.com/en-us/108806">Apple Screen Time</a>
+              <a href="https://families.google/familylink/">Google Family Link</a>
+              <a href="https://support.microsoft.com/en-us/family-safety/set-screen-time-limits-across-devices">Microsoft screen time</a>
+              <a href="https://support.microsoft.com/en-us/family-safety/filter-websites-and-searches-using-microsoft-family-safety">Microsoft web filters</a>
+              <a href="https://www.xfinity.com/support/articles/managing-devices-with-xfi-faqs">Xfinity Family Settings</a>
+            </nav>
+          </details>
+          <details name="family-task">
+            <summary>Does our device still get security updates?</summary>
+            <p>Find the exact model on the device or in its settings. <strong>Device support</strong> lists the manufacturer’s published support period for selected US models. Check the manufacturer for models outside the list.</p>
+            <p>A support date can’t confirm which update is installed. Check the device’s own update screen for that.</p>
+          </details>
+          <details name="family-task">
+            <summary>I need to explain the problem to support</summary>
+            <p><strong>Help report</strong> puts the task, dates and results into a summary you can review before you share it. It leaves out device addresses and browsing history. You choose who gets it.</p>
+            <p>With optional Live DNS, you can also compare two saved checks from the same device. <a href="guides/dns-logs/">What a DNS lookup can tell you</a></p>
+          </details>
+          <a class="setup-path" href="guides/windows/#pro-monthly-setup">How to set up Pro Monthly <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -260,6 +273,8 @@
           <div class="kicker">Guides &amp; help</div>
           <h2 id="help-title">Home Wi-Fi guides.</h2>
           <nav aria-label="Setup guides" class="guides">
+            <a href="#checkups">Family Wi-Fi help and parental controls</a>
+            <a href="guides/windows/#pro-monthly-setup">Pro Monthly download and activation</a>
             <a href="guides/unknown-device/">Who’s connected to my Wi-Fi?</a>
             <a href="guides/dns-logs/">Do DNS logs show browsing history?</a>
             <a href="guides/windows/">Install Icarus Sky on Windows 11</a>
@@ -272,8 +287,9 @@
           <details><summary>Can’t I just ask AI?</summary><p>An AI assistant can help explain a device name. Icarus Sky shows you what your own PC has spotted. You can compare the Wi-Fi address in your TV’s settings with the one in your router app to see if they match. The Windows monitor works without a cloud account. <a href="guides/unknown-device/">See how to check a device</a>.</p></details>
           <details><summary>Does it work with my internet provider?</summary><p>Yes. You can monitor your home Wi-Fi with any provider. Your router, guest network, and device settings affect which devices your PC can see.</p></details>
           <details><summary>Can I try it without installing anything?</summary><p>Yes. The <a href="demo/">browser demo</a> lets you connect fictional devices, generate sample requests and test a router change. It doesn’t scan your network.</p></details>
-          <details><summary>Do I need Pro to check a new device?</summary><p>No. The free Windows app flags new devices your PC detects. Using Sky or the demo never starts a trial or a subscription. <a href="demo/#pro-change-example">Try a sample Pro comparison</a>.</p></details>
-          <details><summary>How does Pro Monthly work?</summary><p><a href="#pro">Check enrollment status and pricing</a>. The trial starts when you sign up through Payhip. Install the separate app from your member area. In <strong>License</strong>, enter your private trial code and select <strong>Activate</strong>. Enter a new code after each monthly payment. The app shows when your access expires.</p></details>
+          <details><summary>Do I need Pro to check a new device?</summary><p>No. Start with the connected devices list in your router app. Pro helps you look back at changes over time and keep a record of follow-up checks. <a href="guides/unknown-device/">Identify a device for free</a>.</p></details>
+          <details><summary>Can Pro see everything my child does online?</summary><p>No. Your PC sees part of your home network. Optional DNS records show domain requests from participating devices, including background activity. They don’t reveal private messages, a full browsing history or who was using the device. <a href="#family-controls">Find your family’s controls</a>.</p></details>
+          <details><summary>How does Pro Monthly work?</summary><p><a href="#pro">Check pricing and availability</a>. When enrollment opens, you’ll use one Windows app. Download it from your Payhip member area and activate with the private code sent to your checkout email. After each payment, enter your new monthly code. You don’t need to install Sky first. <a href="guides/windows/#pro-monthly-setup">See the setup steps</a>.</p></details>
           <details><summary>How do I cancel Pro Monthly?</summary><p>In Payhip, open <strong>Settings → Subscriptions</strong> and cancel anytime. Cancel before the 90-day trial ends to avoid the first charge. Canceling ends access to the Payhip member area. An activated desktop code can keep working until its displayed expiry date. Uninstalling the app doesn’t cancel billing.</p></details>
           <details><summary>What does AdGuard Home show?</summary><p>DNS translates a website name into a network address. AdGuard Home is an optional service you run at home to handle those requests. Live DNS shows domain names sent to that service. Apps also make requests in the background. A lookup alone can’t tell you which pages someone visited. <a href="https://adguard-dns.io/kb/adguard-home/overview/">Read about AdGuard Home</a>.</p></details>
           <details><summary>Do I need Docker?</summary><p>No. Docker gives programs separate spaces called containers. If you use the optional Docker tools, Icarus Sky can check whether its test container is isolated from the network. <a href="https://docs.docker.com/learn/content/what-is-a-container/">How containers work</a>.</p></details>

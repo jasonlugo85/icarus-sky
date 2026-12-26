@@ -78,3 +78,17 @@
     }
   });
 })();
+
+// Make deep links to a specific parent task reveal its instructions.
+(() => {
+  function revealTask() {
+    if (location.hash !== '#family-controls') return;
+    const task = document.getElementById('family-controls');
+    task.open = true;
+    task.scrollIntoView({block: 'start'});
+  }
+  window.addEventListener('hashchange', revealTask);
+  document.querySelectorAll('a[href="#family-controls"]').forEach(link =>
+    link.addEventListener('click', () => { document.getElementById('family-controls').open = true; }));
+  revealTask();
+})();

@@ -21,7 +21,7 @@ PRO_MONTHLY_URL = "https://shop.c4industries26.com/b/2kTuZ"
 
 def _monthly_plan(home):
     status = '<strong id="pro-status">New enrollments aren’t open yet.</strong>'
-    trial = '<a class="btn green" id="pro-action" href="#checkups">Try a sample checkup</a>'
+    trial = '<a class="btn green" id="pro-action" href="#checkups">See how Pro helps parents</a>'
     if home.count(status) != 1 or home.count(trial) != 1 or PRO_MONTHLY_URL in home:
         raise ValueError("Review the Pro Monthly status and action before publishing")
     if PRO_MONTHLY_OPEN is False:

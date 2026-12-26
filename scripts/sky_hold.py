@@ -31,10 +31,15 @@ def home_page(html):
     html = html.replace("Windows 11 x64 · Sky Preview 11 · Pro Preview 12 for existing owners", "Windows 11 · Download status and Pro support")
     html = html.replace('<p class="price">Free</p>', '<p class="price">Free browser demo</p>')
     html = section(html, "<p>Start here if you’ve spotted", "</article>", f"""<p id="sky-download-hold"><strong>{NOTICE}</strong> If you already downloaded the installer or ZIP, leave it closed. Keep Windows protections on.</p>
+          <ul>
+            <li><strong>Check a device.</strong> <a href="guides/unknown-device/">Compare it with your router’s list</a> before changing the family password.</li>
+            <li><strong>Find parental controls.</strong> <a href="#family-controls">Choose your family’s service</a> for screen time, schedules or web filters.</li>
+            <li><strong>See what your setup supports.</strong> <a href="coverage/">Check your coverage</a> without installing anything.</li>
+          </ul>
           <a class="btn green" href="demo/">Try the free browser demo</a>
           <p class="delivery">Explore a fictional home network, add a tablet and investigate a Wi-Fi change. No account or installation needed.</p>
         """)
-    html = section(html, '<p class="install-note">', '</section>', '''<p class="install-note">Already own Pro? Find the activation code and download in your original Payhip receipt. <a href="guides/windows/#verify">Check your Pro ZIP</a>.</p>
+    html = section(html, '<p class="install-note">', '</section>', '''<p class="install-note">Have a Pro ZIP? <a href="guides/windows/#verify">Check the file on your PC</a> before installing. <a href="about/#orders">Get order help</a> or <a href="about/#refunds">check lifetime refund terms</a>.</p>
     ''')
     html = html.replace("On your phone? Copy the setup link to open later on your Windows PC.", "Save the Windows status and Pro setup guide for later.")
     html = html.replace("Copy setup link", "Copy guide link").replace("Install Icarus Sky on Windows 11", "Windows download status and Pro setup")
@@ -51,7 +56,8 @@ def windows_guide(html):
                 <p>The free demo runs in your browser with fictional devices. Lifetime Pro customers can still use their original Payhip receipt and activation code.</p>
                 <div class="guide-actions">
                     <a class="button button-warm" href="../../demo/">Try the browser demo</a>
-                    <a class="utility-link" href="#pro-setup">Set up Pro</a>
+                    <a class="utility-link" href="#pro-setup">Lifetime setup</a>
+                    <a class="utility-link" href="#pro-monthly-setup">Monthly setup</a>
                 </div>
             </div>
             """)
