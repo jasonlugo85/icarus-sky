@@ -4,9 +4,9 @@ Icarus Sky helps you answer “Which devices has my Windows PC detected on my ho
 
 **The free Icarus Sky Windows download is paused for a security review.** Leave any previous Sky installer or ZIP closed. Keep Windows protections on.
 
-**[Try the free browser demo](https://c4industries26.com/demo/)** | [Windows download status](https://c4industries26.com/#download) | [Help for existing Pro customers](https://c4industries26.com/guides/windows/#pro-setup)
+**[Try the free browser demo](https://c4industries26.com/demo/)** | [Windows status and Pro Monthly](https://c4industries26.com/#pro) | [Monthly setup](https://c4industries26.com/guides/windows/#pro-monthly-setup) | [Lifetime setup](https://c4industries26.com/guides/windows/#pro-setup)
 
-Already own Pro? Keep your activation code and use the original Payhip receipt to access your Pro ZIP. You do not need to buy again.
+Already own lifetime Pro? Keep your activation code and use the original Payhip receipt to access your Pro ZIP. You do not need to buy again.
 
 [![Icarus Sky Preview 10 dashboard with fictional Wi-Fi devices and network changes](docs/assets/dashboard-preview10.jpg)](https://jasonlugo85.github.io/icarus-sky/demo/)
 
@@ -14,7 +14,7 @@ Already own Pro? Keep your activation code and use the original Payhip receipt t
 
 The free Windows app includes Activity Lab, introduced in Preview 11. [Run the fictional browser experiment](https://jasonlugo85.github.io/icarus-sky/demo/#activity-lab) to compare a laptop before, during and after a video. Turn off DNS estimates and repeat the experiment. Switch to the TV to see how little an online status can tell you.
 
-In the free Windows desktop monitor, open **Activity Lab → This PC** to check Wi-Fi rates and app connection counts. **Pin reading** holds one sample on screen. In **Run a comparison**, start with **Replay example**, then repeat one task on your own PC.
+In Pro on Windows, open **Activity Lab → This PC** to check Wi-Fi rates and app connection counts. **Pin reading** holds one sample on screen. Choose **Run a comparison** to measure a task on your own PC.
 
 The Wi-Fi meter covers this PC, including local traffic. An open app connection and a simultaneous lookup alone cannot identify which app requested a domain. Review reports only for your own devices or with permission. [Read the Activity Lab guide](https://jasonlugo85.github.io/icarus-sky/guides/windows/#activity-lab)
 
@@ -28,7 +28,7 @@ Open [Check your Pro ZIP](https://c4industries26.com/guides/windows/#verify) in 
 
 ## Monitor your home Wi‑Fi
 
-Close Demo and open **Icarus Sky (Setup Preview)** from the Windows Start menu. Choose **Set home Wi-Fi** to review and approve the baseline for the network you manage. **Network → Live DNS → Set up Live DNS** offers a PC-only trial, setup for home devices, and a connection to an existing local AdGuard Home resolver. Live DNS shows domain lookups from clients using the resolver. [Windows setup guide](https://jasonlugo85.github.io/icarus-sky/guides/windows/)
+In an activated copy of Pro, choose **Set home Wi-Fi** to review the network you manage. Save the details only if they match your router. **Network → Live DNS → Set up Live DNS** offers a PC-only trial, setup for home devices, and a connection to an existing local AdGuard Home resolver. Live DNS shows domain lookups from clients using the resolver. [Windows setup guide](https://jasonlugo85.github.io/icarus-sky/guides/windows/)
 
 Open **Network → Live DNS → Device coverage** to verify a second device. First run the generated lookup with the listed resolver specified. Then run the new lookup using the device's normal DNS settings. The coverage table records the result and the time of the test. Follow the [Windows and Linux computer steps](https://jasonlugo85.github.io/icarus-sky/guides/windows/#second-computer) or the [Android steps](https://jasonlugo85.github.io/icarus-sky/guides/android/).
 
@@ -42,9 +42,15 @@ Preview 4 passed both lookups on a physical Android phone connected to Xfinity W
 
 **Both editions** include Packet Viewer. Open a saved capture to inspect the headers of individual packets, the small pieces of data that devices exchange. [Inspect sample packets in the demo](https://jasonlugo85.github.io/icarus-sky/demo/#sample-packets)
 
+**Used Pro before?** If you have a lifetime license, a Pro code saved on this Windows account or an email address used for a previous trial, [contact C4 before signing up](https://shop.c4industries26.com/contact). A new trial can’t replace saved access. Monthly codes can’t replace a lifetime key. We can’t send a second trial code to the same email address.
+
 **Icarus Pro Monthly** includes 90 days free (about three months) from signup, then renews automatically at **$4.99 USD per month until canceled**. Payhip requires payment details at signup. Cancel anytime under **Settings → Subscriptions** in Payhip. Cancel before the trial ends to avoid the first charge. Free Sky never starts a subscription. [Check enrollment status and membership details](https://c4industries26.com/#pro)
 
-The monthly app adds Checkups to repeat a task after one day and one week. Members use the separate installer from their Payhip member area and enter a private code in **License** for the trial and each paid month.
+**Family home** brings together device changes, a monthly checklist and links to official family settings guides. Use **Checkups** to record whether a school website or video call worked. Open Pro the next day and one week later to repeat the task yourself. You can review and share a summary without device addresses or browsing history. Screen-time limits and filters are set in your family’s own service.
+
+Monthly members use **Icarus Pro Monthly for Windows → Start here** in Payhip to download **Icarus-Pro-Preview-12-Trial-Signed.zip**. Check the ZIP and signature before installing. Enter the code from your separate email in **License** for the trial and after each successful payment. Canceling closes Payhip member access immediately. An activated offline code works until its displayed end date. Removing the app does not cancel billing. [Monthly installation and activation](https://c4industries26.com/guides/windows/#pro-monthly-setup)
+
+**Confirm monthly access.** After activation, **Family home** opens. Under **License**, check for **Trial active** or, for a paid month, **Activated** with an end date. If you see a one-time license or no end date, keep your existing key and [contact C4](https://shop.c4industries26.com/contact). A failed activation doesn’t cancel Payhip billing.
 
 **What can I do with Pro?**
 

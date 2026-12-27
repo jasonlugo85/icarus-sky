@@ -35,6 +35,9 @@ REFRESH_PINS = {
     "exe": "225a6cdfc720a7d6b2e8ff1dd4d33947910321151655ae33e0626d0e00cd6632",
     "monthly": "e220138b00a7739e862e8131361f88db4e00c1d53e65a162a44d0d315e26ef67",
 }
+# Signed Family home member ZIP. Preserve the historical pins above.
+PARENT_MONTHLY_SHA256 = "04a209b9f2733e313604a70336266db4c9cfaec7b185813487e3b9f3c6dd8c55"
+LIFETIME_SHA256 = "56b79fa4967a1dcc5468e34ce55e7ce49772924efac3c45698e08452d050ede1"
 NUMBER = r"(0|[1-9][0-9]*)"
 TAG = re.compile(rf"v{NUMBER}\.{NUMBER}\.{NUMBER}(?:-preview\.{NUMBER})?")
 HASH_LINE = re.compile(rb"([0-9a-fA-F]{64})  " + re.escape(ZIP.encode()) + rb"(?:\r?\n)?")
@@ -100,6 +103,18 @@ def check_refresh_pins():
                    for value in REFRESH_PINS.values())
             or len(set(REFRESH_PINS.values()) | {SIGNED_ZIP_SHA256, SIGNED_EXE_SHA256}) != 5):
         raise ValueError("Reviewed Sky and Pro Monthly release hashes are missing or ambiguous")
+
+
+def check_monthly_pin(enrollment_open):
+    check_refresh_pins()
+    blocked = {REFRESH_PINS["zip"], REFRESH_PINS["exe"], SIGNED_ZIP_SHA256,
+               SIGNED_EXE_SHA256, LIFETIME_SHA256, "0" * 64}
+    if (not isinstance(PARENT_MONTHLY_SHA256, str)
+            or not re.fullmatch("[0-9a-f]{64}", PARENT_MONTHLY_SHA256)
+            or PARENT_MONTHLY_SHA256 in blocked):
+        raise ValueError("Invalid or reused Pro Monthly ZIP checksum")
+    if enrollment_open and PARENT_MONTHLY_SHA256 == REFRESH_PINS["monthly"]:
+        raise ValueError("Review the Family home ZIP checksum before opening enrollment")
 
 
 def check_signed_pair(tag, archive_hash, installer_hash):

@@ -37,7 +37,7 @@
             name: byId("monthly-release").textContent.trim(),
             hash: byId("monthly-sha256").textContent.trim(),
             extension: ".zip", target: "#pro-monthly-setup",
-            step: "Use the member instructions. Checking a ZIP doesn’t start a trial."
+            step: "Right-click the ZIP, choose Extract All and check the C4 Industries 26 LLC signature before setup. Checking a ZIP doesn’t start a trial."
         });
     }
     if (!window.crypto?.subtle || !window.File?.prototype.arrayBuffer ||
@@ -93,7 +93,7 @@
             const match = candidates.find(r => r.hash === value);
             if (!match) {
                 if (proOnly) {
-                    show("stop", "No Pro match. Keep this file closed.", "Sky downloads are paused. Find your Pro ZIP in your original Payhip receipt or member area.");
+                    show("stop", "No Pro match. Keep this file closed.", "Sky downloads are paused. For Pro Monthly, get the current ZIP from Start here in your Payhip member area. For lifetime Pro, use your original receipt.");
                     return;
                 }
                 show("stop", "No match. Keep the file closed.", file.name + " doesn’t match a reviewed download. Get Sky from GitHub, lifetime Pro from your Payhip receipt or Pro Monthly from your member area.")

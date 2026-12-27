@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from verified_release import approved_release, latest
-from render_release import render
+from render_release import finish_membership, render
 from sky_hold import render_hold
 
 
@@ -156,6 +156,7 @@ def build(commit):
         raise ValueError("Expected a 40-character lowercase Git commit SHA")
     files = read_source(Path("docs"))
     windows = render_windows(files)
+    finish_membership(files)
     pages = {name: Page(name, data) for name, data in files.items() if name.endswith(".html")}
     check_metadata(files, pages, windows.get("status") == "paused")
     marker = f'<meta name="icarus-release" content="{commit}">\n'.encode("ascii")

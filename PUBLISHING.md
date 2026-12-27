@@ -38,18 +38,48 @@ also affect C4.
 
 ## Pro Monthly enrollment
 
-The source homepage shows a sample checkup and a closed enrollment notice.
-The free Sky installer and the receipt links for existing lifetime licenses
-remain separate from membership. The homepage describes Pro Monthly as a
-section of the page. It does not advertise a purchasable software download
-or publish a checkout URL in its structured data.
+The free Sky download hold, existing lifetime licenses and new monthly
+enrollment are independent. Keep the raw HTML templates closed. The shared
+build updates the home, Windows, About and family pages together. Only the
+homepage plan card links to checkout. The other pages direct users there
+to read the terms. Members can sign in and check their ZIP in either state.
 
-Once Payhip enrollment, activation emails, renewal and cancellation work,
-set `PRO_MONTHLY_OPEN = True` in `scripts/render_release.py`. Run the two
-offline tests below and publish that change through the existing Pages workflow.
-Check the enrollment notice, terms and Payhip link at `#pro` on both domains.
-To close enrollment links on both sites, publish the switch as `False` again.
-This switch does not change Payhip visibility, subscriptions or app checkout.
+1. Leave `scripts/windows-release.txt` set to `paused` during the Sky hold.
+   Keep `PRO_MONTHLY_OPEN = False` while preparing membership. Verify the
+   Family home build, signatures, installation and activation on Windows.
+   Check that the member area delivers the same signed
+   `Icarus-Pro-Preview-12-Trial-Signed.zip` and the setup instructions agree.
+2. Set `PARENT_MONTHLY_SHA256` in `scripts/verified_release.py` to the reviewed
+   lowercase SHA-256 string for that member ZIP. Preserve the historical
+   `REFRESH_PINS` and `LIFETIME_SHA256`. An open build rejects the previous
+   monthly ZIP. The customer checker uses this same pin for its match.
+3. Verify the Payhip plan, member login, private trial and renewal emails,
+   monthly activation, cancellation and order support before opening enrollment.
+   Confirm the trial starts at signup with payment details and renews automatically
+   at $4.99 USD each month after 90 days. A discounted test order alone cannot
+   demonstrate successful paid renewal or license delivery. Check the returning
+   customer notice on Payhip as well as both websites before accepting orders.
+   A second trial with the same email requires support. A new trial cannot
+   replace saved access and monthly codes cannot replace a lifetime license.
+   Confirm activation opens Family home and License shows an end date.
+4. Set `PRO_MONTHLY_OPEN = True` in `scripts/render_release.py` when ready.
+   Run all three offline suites and build in a clean checkout. These tests use
+   synthetic files and do not contact Payhip or test real customer billing.
+
+```sh
+python -I -B scripts/test_verified_release.py -v
+python -I -B scripts/test_hold.py -v
+node scripts/test_checker.cjs
+python -I -B scripts/prepare_site.py "$(git rev-parse HEAD)"
+```
+
+Publish only through the shared Pages workflow. Check the terms at `#pro`,
+the monthly and lifetime ZIP results at `guides/windows/#verify`, and the
+absence of any Sky download while paused. Check both domains and www.
+To pause new memberships, close enrollment on Payhip and republish with
+`PRO_MONTHLY_OPEN = False`. Retain the current monthly pin for existing
+members. This switch only controls the websites. It does not affect existing
+subscriptions, app activation or Payhip product settings.
 
 ## Free Windows downloads
 
@@ -65,10 +95,10 @@ installer and the separate Pro Monthly member ZIP. The publisher and
 timestamps of both installers and both embedded uninstallers are verified
 on the Windows build PC before these digests are recorded.
 
-Only the monthly ZIP's fingerprint goes on the website. Never upload the
-Pro archive or an activation code to GitHub. Check that the guide identifies
-both signed Sky installers and ZIPs, lifetime Pro and monthly Pro. Confirm
-the correct setup steps for each. This update leaves enrollment closed.
+For each Pro edition, only publish the ZIP fingerprint and member instructions.
+Never upload a Pro archive or an activation code to GitHub. When the Sky
+download hold ends, review the replacement release and confirm the guide
+still distinguishes the free and paid editions.
 Include `Windows-Easy-Setup.txt` for Preview 12. It supersedes the original
 command-line guide on the website. Review both the printed version names and the Payhip checksum when
 either edition changes. Never include a paid package in the public site.

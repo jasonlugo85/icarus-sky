@@ -15,8 +15,11 @@ HOME = "index.html"
 WINDOWS = "guides/windows/index.html"
 
 # Both domains use this build-time switch. Keep the source page safe on its own.
-PRO_MONTHLY_OPEN = False
+PRO_MONTHLY_OPEN = True
 PRO_MONTHLY_URL = "https://shop.c4industries26.com/b/2kTuZ"
+PLAN_PAGES = (WINDOWS, "families/index.html", "about/index.html")
+CLOSED_NOTICE = '<strong data-pro-enrollment>New enrollment is closed.</strong>'
+OPEN_NOTICE = '<strong data-pro-enrollment>Enrollment is open.</strong>'
 
 
 def _monthly_plan(home):
@@ -25,12 +28,102 @@ def _monthly_plan(home):
     if home.count(status) != 1 or home.count(trial) != 1 or PRO_MONTHLY_URL in home:
         raise ValueError("Review the Pro Monthly status and action before publishing")
     if PRO_MONTHLY_OPEN is False:
+        if release_checks.PARENT_MONTHLY_SHA256 == release_checks.REFRESH_PINS["monthly"]:
+            home = home.replace("Inside Pro Monthly · Family home", "Inside Pro Monthly · In development")
         return home
     if PRO_MONTHLY_OPEN is not True:
         raise ValueError("PRO_MONTHLY_OPEN must be a boolean")
+    release_checks.check_monthly_pin(True)
     return home.replace(status, '<strong id="pro-status">Enrollment is open.</strong>').replace(
         trial, f'<a class="btn green" id="pro-action" href="{PRO_MONTHLY_URL}" '
-               'aria-describedby="pro-cancel">Review Pro Monthly on Payhip</a>')
+               'aria-describedby="pro-eligibility pro-cancel">Review the 90-day trial on Payhip</a>')
+
+
+def check_membership(page, text):
+    """Apply the same enrollment and edition checks before and after deployment."""
+    active = PRO_MONTHLY_OPEN
+    if type(active) is not bool:
+        raise ValueError("PRO_MONTHLY_OPEN must be a boolean")
+    if text.count("2kTuZ") != int(active and page == HOME) or "ZkY5D" in text:
+        raise ValueError(f"{page}: unexpected checkout link")
+    if page not in (HOME, *PLAN_PAGES):
+        return
+    required = ["Settings → Subscriptions", "$4.99 USD per month", "renews automatically",
+                "requires payment details", "before the trial ends"]
+    warning = text.partition('<p id="pro-eligibility">')[2].partition("</p>")[0]
+    if (text.count('id="pro-eligibility"') != 1 or any(item not in warning for item in (
+            "lifetime license", "Pro code saved on this Windows account",
+            "email address used for a previous trial", "second trial code to the same email address",
+            'href="https://shop.c4industries26.com/contact">contact C4 before signing up</a>'))):
+        raise ValueError(f"{page}: missing returning customer warning or support link")
+    if page in (HOME, WINDOWS) and any(item not in warning for item in (
+            "A new trial can’t replace saved access", "Monthly codes can’t replace a lifetime key")):
+        raise ValueError(f"{page}: missing license restrictions")
+    if page == HOME:
+        target = PRO_MONTHLY_URL if active else "#checkups"
+        label = "Enrollment is open." if active else "New enrollments aren’t open yet."
+        required.extend([f'<strong id="pro-status">{label}</strong>',
+                         f'id="pro-action" href="{target}"', "90 days free",
+                         "Icarus-Pro-Preview-12-Signed.zip"])
+        if active:
+            required.append('aria-describedby="pro-eligibility pro-cancel"')
+        card = text.partition('<article id="pro">')[2].partition('</article>')[0]
+        terms, action, _ = card.partition('id="pro-action"')
+        if (not action or any(value not in terms for value in (
+                "90 days free", "$4.99 USD/month", "requires payment details",
+                "renews automatically", "$4.99 USD per month until canceled",
+                "Cancel anytime", "Settings → Subscriptions", "before the trial ends",
+                "after each successful monthly payment", 'id="pro-eligibility"'))):
+            raise ValueError("Missing or inconsistent terms before Pro checkout")
+        if (text.count('id="pro-action"') != 1 or text.count('id="pro-status"') != 1
+                or not 0 < text.find('id="pro-cancel"') < text.find('id="pro-action"')):
+            raise ValueError("Review the Pro terms and action")
+    else:
+        required.append(OPEN_NOTICE if active else CLOSED_NOTICE)
+        if text.count("data-pro-enrollment") != 1:
+            raise ValueError(f"{page}: ambiguous enrollment notice")
+        link = 'href="../../#pro"' if page == WINDOWS else 'href="../#pro"'
+        if not 0 < text.find('id="pro-eligibility"') < text.find(link):
+            raise ValueError(f"{page}: show eligibility before the plan link")
+    if page == WINDOWS:
+        release_checks.check_monthly_pin(active)
+        for kind, digest in (("monthly", release_checks.PARENT_MONTHLY_SHA256),
+                             ("pro", release_checks.LIFETIME_SHA256)):
+            if (text.count(f'id="{kind}-sha256"') != 1
+                    or f'id="{kind}-sha256">{digest}</code>' not in text):
+                raise ValueError(f"{page}: missing or stale {kind} checksum")
+        required.extend(['id="pro-setup"', 'id="pro-monthly-setup"', "Paste key → Activate",
+                         'href="https://payhip.com/C4Industries/users/login"',
+                         "Icarus-Pro-Preview-12-Trial-Signed.zip", "Icarus-Pro-Preview-12-Signed.zip"])
+        confirmation = text.partition('<li id="pro-access">')[2].partition("</li>")[0]
+        if any(item not in confirmation for item in (
+                "Family home", "License", "Trial active", "Activated</strong> with an end date",
+                "one-time license or no end date", "contact C4")):
+            raise ValueError("Missing instructions to confirm Pro Monthly access")
+    if any(term not in text for term in required):
+        raise ValueError(f"{page}: missing Pro Monthly terms, setup or status")
+    if active and re.search(r"new enrollment(s)? (is closed|aren’t open)|in development|"
+                            r"being built|when enrollment opens|coming in family home|"
+                            r"we’re building|planned subscription", text, re.I):
+        raise ValueError(f"{page}: stale Pro Monthly launch language")
+    if not active and "Enrollment is open." in text:
+        raise ValueError(f"{page}: enrollment must be closed")
+
+
+def finish_membership(files):
+    """Update support pages once, independently of the free Windows release."""
+    for page in PLAN_PAGES:
+        text = files[page].decode("utf-8")
+        if text.count(CLOSED_NOTICE) != 1:
+            raise ValueError(f"{page}: expected one closed Pro Monthly placeholder")
+        if PRO_MONTHLY_OPEN:
+            text = text.replace(CLOSED_NOTICE, OPEN_NOTICE)
+        elif release_checks.PARENT_MONTHLY_SHA256 == release_checks.REFRESH_PINS["monthly"]:
+            text = text.replace(CLOSED_NOTICE, CLOSED_NOTICE + " Family home is in development.")
+        files[page] = text.encode("utf-8")
+    for page, data in files.items():
+        if page.endswith(".html"):
+            check_membership(page, data.decode("utf-8"))
 
 
 def _checker_details(tag):
@@ -41,12 +134,11 @@ def _checker_details(tag):
             '<p>These checksums identify the original signed installer and ZIP. The download above is newer.</p>'
             f'<p>Installer</p><pre><code id="previous-exe-sha256">{release_checks.SIGNED_EXE_SHA256}</code></pre>'
             f'<p>ZIP</p><pre><code id="previous-zip-sha256">{release_checks.SIGNED_ZIP_SHA256}</code></pre>')
-    if release_checks.REFRESH_PINS:
-        release_checks.check_refresh_pins()
-        notes.append(
-            '<h3 id="monthly-release">Icarus Pro Monthly Preview 12</h3>'
-            '<p><code>Icarus-Pro-Preview-12-Trial-Signed.zip</code> is the member download. A match identifies the file only. It does not start a trial or confirm a subscription.</p>'
-            f'<pre><code id="monthly-sha256">{release_checks.REFRESH_PINS["monthly"]}</code></pre>')
+    release_checks.check_monthly_pin(PRO_MONTHLY_OPEN)
+    notes.append(
+        '<h3 id="monthly-release">Icarus Pro Monthly Preview 12</h3>'
+        '<p><code>Icarus-Pro-Preview-12-Trial-Signed.zip</code> is the member download. A match identifies the file only. It does not start a trial or confirm a subscription.</p>'
+        f'<pre><code id="monthly-sha256">{release_checks.PARENT_MONTHLY_SHA256}</code></pre>')
     return "\n".join(notes)
 
 
@@ -135,7 +227,7 @@ def render(files, release):
                     text = text.replace('<!-- sky-zip-help -->',
                                         '<p>In the latest Sky update, <strong>Learn → Try Pro</strong> '
                                         'explains the optional plan. Viewing it never starts a trial. '
-                                        '<a href="../../#pro">Check enrollment status</a>.</p><!-- sky-zip-help -->')
+                                        '<a href="#pro-monthly-setup">Check enrollment status</a>.</p><!-- sky-zip-help -->')
                 text = text.replace("Icarus Sky Preview 11 is unsigned. Windows may show “Unknown publisher.”",
                                     sky_notice)
             text, count = re.subn(pattern, new, text)

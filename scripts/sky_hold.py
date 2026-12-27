@@ -50,7 +50,6 @@ def windows_guide(html):
     html = html.replace("Install Icarus Sky or Icarus Pro on Windows 11. Check your download in your browser, try Demo mode and set up home Wi-Fi monitoring.",
                         NOTICE + " Try the browser demo or check your existing Pro download.")
     html = html.replace("Install Icarus Sky or Icarus Pro on Windows 11", "Icarus Sky download status and Icarus Pro setup")
-    html = html.replace("verify.js?v=12-2", "verify.js?v=pro-check-1")
     html = section(html, "<h1>Set up Icarus Sky", '<figure class="guide-intro-art">', f"""<h1>Windows download status and Pro setup</h1>
                 <p id="sky-download-hold"><strong>{NOTICE}</strong> Do not run a previously downloaded Sky installer or extract its ZIP. Keep Windows protections on.</p>
                 <p>The free demo runs in your browser with fictional devices. Lifetime Pro customers can still use their original Payhip receipt and activation code.</p>
@@ -103,7 +102,6 @@ def render_hold(files):
         elif page == "about/index.html":
             text = text.replace("Where to get <em>the apps</em>", "Windows <em>availability</em>")
             text = text.replace("We distribute both apps online. ", "")
-            text = text.replace("The plan includes 90 days free", "New enrollment is closed. The planned subscription includes 90 days free")
             text = text.replace("Find Icarus Sky and Icarus Pro downloads", "Check Icarus Sky availability and access Icarus Pro")
             text = text.replace("Find official downloads", "Check Windows availability")
             text = text.replace("Download the free Windows app from our GitHub release. Check for unfamiliar devices your PC can see and find out which apps stay connected after you close a video.",

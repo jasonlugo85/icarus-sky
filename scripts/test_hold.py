@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import check_live
 import prepare_site
+import render_release
 import sky_hold
 import verified_release
 
@@ -42,7 +43,31 @@ class Hold(unittest.TestCase):
                         verified_release.latest()
                     metadata.assert_called_once_with(verified_release.API, 8 * 1024 * 1024)
 
-    def test_all_routes_and_pro(self):
+    def test_open_build_rejects_the_old_monthly_package(self):
+        root = ROOT / "docs"
+        with patch.object(render_release, "PRO_MONTHLY_OPEN", True), \
+                patch.object(verified_release, "PARENT_MONTHLY_SHA256", verified_release.REFRESH_PINS["monthly"]), \
+                patch.object(prepare_site, "approved_release", return_value=None), \
+                patch.object(prepare_site, "read_source", return_value=prepare_site.read_source(root)), \
+                TemporaryDirectory() as folder, chdir(folder):
+            with self.assertRaisesRegex(ValueError, "Family home ZIP checksum"):
+                prepare_site.build("a" * 40)
+            self.assertFalse(Path("_site").exists())
+        self.block.assert_not_called()
+
+    def test_closed_on_legacy_monthly_zip(self):
+        self.check_all_routes(False, verified_release.REFRESH_PINS["monthly"])
+
+    def test_open_on_family_zip(self):
+        self.check_all_routes(True, "a1" * 32)
+
+    def test_pause_membership_without_withdrawing_family_setup(self):
+        self.check_all_routes(False, "a1" * 32)
+
+    def check_all_routes(self, active, monthly_pin):
+        self.enterContext(patch.object(render_release, "PRO_MONTHLY_OPEN", active))
+        self.enterContext(patch.object(verified_release, "PARENT_MONTHLY_SHA256", monthly_pin))
+        legacy = monthly_pin == verified_release.REFRESH_PINS["monthly"]
         commit = "a" * 40
         # Only text is used. Asset names stand in for art and fonts. Never deploy this test fixture.
         root = ROOT / "docs"
@@ -68,9 +93,13 @@ class Hold(unittest.TestCase):
             for route in check_live.PAGES:
                 html = pages[route+"index.html"]
                 self.assertNotIn("ZkY5D", html)
-                self.assertNotIn("2kTuZ", html)
+                self.assertEqual(html.count("2kTuZ"), int(active and route == ""))
+                if route + "index.html" in render_release.PLAN_PAGES:
+                    self.assertIn(render_release.OPEN_NOTICE if active else render_release.CLOSED_NOTICE, html)
+                    self.assertEqual("in development" in html, legacy)
                 for script in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
                     self.assertNotIn("downloadUrl", json.dumps(json.loads(script)))
+                    self.assertNotIn("2kTuZ", script)
                 for host in check_live.ROOTS:
                     content = html if host == check_live.IO else html.replace(check_live.IO, check_live.COM)
                     check_live.check(host, route, content.encode(), commit, files, windows)
@@ -80,25 +109,59 @@ class Hold(unittest.TestCase):
             home, guide = pages[sky_hold.HOME], pages[sky_hold.GUIDE]
             self.assertNotIn("SoftwareApplication", home)
             self.assertIn("original Payhip receipt", home)
-            self.assertIn("New enrollments aren’t open yet", home)
+            self.assertEqual("New enrollments aren’t open yet" in home, not active)
+            self.assertEqual("Enrollment is open." in home, active)
             self.assertIn('href="guides/windows/#pro-setup"', home)
             self.assertIn('id="pro-sha256"', guide)
-            self.assertIn('id="monthly-sha256"', guide)
+            self.assertIn(f'id="monthly-sha256">{monthly_pin}</code>', guide)
             self.assertIn('id="pro-monthly-setup"', guide)
             family = home.split('<section id="checkups"', 1)[1].split('</section>', 1)[0]
             self.assertEqual(family.count('name="family-task"'), 5)
             for required in ('id="family-controls"', 'Apple Screen Time', 'Google Family Link',
-                             'Microsoft screen time', 'Xfinity Family Settings', 'In development',
+                             'Microsoft screen time', 'Xfinity Family Settings',
                              'href="guides/windows/#pro-monthly-setup"'):
                 self.assertIn(required, family)
             self.assertNotIn("fictional tablet", home.lower())
-            self.assertIn('id="pro-action" href="#checkups"', home)
+            self.assertEqual("In development" in family, legacy)
+            target = render_release.PRO_MONTHLY_URL if active else "#checkups"
+            self.assertIn(f'id="pro-action" href="{target}"', home)
             self.assertIn('$4.99 USD per month until canceled', home)
             self.assertIn('Settings → Subscriptions', home)
+            self.assertLess(home.index('id="pro-eligibility"'), home.index('id="pro-action"'))
+            if active:
+                self.assertIn('aria-describedby="pro-eligibility pro-cancel"', home)
             monthly = guide.split('<section id="pro-monthly-setup"', 1)[1].split('</section>', 1)[0]
             for step in ('Extract All', 'Open Icarus Pro when I finish', 'Paste key → Activate',
-                         'Set home Wi-Fi', 'Review devices', 'Edit device label'):
+                         'Set home Wi-Fi', 'Review devices', 'Edit device label', 'Save home Wi-Fi',
+                         'Record recheck', 'Start follow-up', 'Replace license', 'Help report',
+                         'Trial active', 'Activated</strong> with an end date',
+                         'A failed activation doesn’t cancel Payhip billing'):
                 self.assertIn(step, monthly)
+            self.assertNotIn("demo", monthly.lower())
+            for route, invalid in (
+                    ("", home.replace("requires payment details", "is free forever")),
+                    ("", home.replace("$4.99 USD/month", "$19.99 USD/month")),
+                    ("", home.replace("Settings → Subscriptions", "account", 1)),
+                    ("", home.replace("email address used for a previous trial", "email")),
+                    ("", home.replace("Monthly codes can’t replace a lifetime key", "")),
+                    ("", home.replace("contact C4 before signing up", "contact C4 later")),
+                    ("guides/windows/", guide.replace("Activated</strong> with an end date", "Activated</strong>")),
+                    ("guides/windows/", guide.replace("Pro code saved on this Windows account", "code")),
+                    ("families/", pages["families/index.html"].replace("second trial code", "code")),
+                    ("about/", pages["about/index.html"].replace('id="pro-eligibility"', 'id="other"')),
+                    ("", home + render_release.PRO_MONTHLY_URL),
+                    ("", home.replace(target + '"', 'https://example.org/"')),
+                    ("", home.replace("id=\"pro-cancel\"", "id=\"hidden\"")),
+                    ("guides/windows/", guide.replace(monthly_pin, "b2" * 32)),
+                    ("guides/windows/", guide.replace(verified_release.LIFETIME_SHA256, monthly_pin)),
+                    ("families/", pages["families/index.html"].replace("data-pro-enrollment", "missing")),
+                    ("about/", pages["about/index.html"].replace("$4.99", "$19.99")),
+                    ("demo/", pages["demo/index.html"] + render_release.PRO_MONTHLY_URL)):
+                with self.subTest(route=route), self.assertRaises(ValueError):
+                    check_live.check(check_live.IO, route, invalid.encode(), commit, files, windows)
+            if active:
+                with self.assertRaises(ValueError):
+                    check_live.check(check_live.IO, "", (home + "When enrollment opens").encode(), commit, files, windows)
             self.assertNotIn("earlier signed release", guide)
             with self.assertRaises(ValueError):
                 check_live.manifest(raw.replace('"paused"', '"available"').encode(), commit)

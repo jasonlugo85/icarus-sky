@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sky_hold import check_page
+from render_release import check_membership
 from verified_release import approved_release
 
 
@@ -105,6 +106,7 @@ def check(root, path, data, commit, files, windows):
             raise ValueError(f"expected canonical {canonical + path}")
         if not page.main or not page.heading:
             raise ValueError("main content or heading missing")
+        check_membership(path + "index.html", data.decode("utf-8-sig"))
         if windows.get("status") == "paused":
             check_page(path + "index.html", data.decode("utf-8"))
         elif windows and path in ("", "guides/windows/"):

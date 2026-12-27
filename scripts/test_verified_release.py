@@ -74,6 +74,7 @@ class WindowsRelease(unittest.TestCase):
 
     def setUp(self):
         root = Path(__file__).resolve().parents[1]
+        self.enterContext(patch.object(render_release, "PRO_MONTHLY_OPEN", False))
         for target in (release, prepare_site, check_live):
             self.enterContext(patch.object(target, "approved_release", side_effect=lambda: self.tag))
         work = Path(self.enterContext(TemporaryDirectory()))
@@ -273,6 +274,7 @@ class WindowsRelease(unittest.TestCase):
 
     def test_signed_refresh_keeps_previous_hashes_and_separate_member_instructions(self):
         pins = self.refresh_fixture()
+        self.enterContext(patch.object(release, "PARENT_MONTHLY_SHA256", pins["monthly"]))
         with patch.object(release, "REFRESH_PINS", pins), patch.object(render_release, "PRO_MONTHLY_OPEN", False):
             self.assertEqual(release.latest(release.SIGNED_TAG)["tag"], self.tag)
             prepare_site.build(self.commit)
@@ -305,6 +307,7 @@ class WindowsRelease(unittest.TestCase):
         self.assertNotIn("Sky Preview 13 is signed", page)
 
     def check_monthly(self, active):
+        self.enterContext(patch.object(release, "PARENT_MONTHLY_SHA256", sha256(b"family build").hexdigest()))
         self.tag = release.SIGNED_TAG
         self.publish_fixture(self.digest)
         with ZipFile(io.BytesIO(self.archive)) as archive:
@@ -320,6 +323,11 @@ class WindowsRelease(unittest.TestCase):
         self.assertNotIn("ZkY5D", combined)
         self.assertNotIn("19.99", combined)
         self.assertEqual(combined.count(url), 1 if active else 0)
+        self.assertEqual(combined.count(render_release.OPEN_NOTICE), 3 if active else 0)
+        self.assertEqual(combined.count(render_release.CLOSED_NOTICE), 0 if active else 3)
+        self.assertNotIn("in development", combined.lower())
+        self.assertNotIn("when enrollment opens", combined.lower())
+        self.assertNotIn("being built", combined.lower())
         for domain in (check_live.IO, check_live.COM):
             home = pages["index.html"].replace(check_live.IO, domain)
             graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',
@@ -339,6 +347,11 @@ class WindowsRelease(unittest.TestCase):
                          "without a subscription", "Icarus-Pro-Preview-12-Signed.zip"):
                 self.assertIn(term, card)
             self.assertLess(card.index("Settings → Subscriptions"), card.index('id="pro-action"'))
+            for required in ("Pro code saved on this Windows account", "email address used for a previous trial",
+                             "contact C4 before signing up", "Monthly codes can’t replace a lifetime key",
+                             "second trial code to the same email address"):
+                self.assertLess(card.index(required), card.index('id="pro-action"'))
+            self.assertEqual('aria-describedby="pro-eligibility pro-cancel"' in card, active)
             self.assertEqual("New enrollments aren’t open yet." in card, not active)
             self.assertEqual("Enrollment is open." in card, active)
             self.assertIn(f'id="pro-action" href="{url if active else "#checkups"}"', card)
@@ -362,6 +375,15 @@ class WindowsRelease(unittest.TestCase):
         with patch.object(render_release, "PRO_MONTHLY_OPEN", True):
             with self.assertRaisesRegex(ValueError, "status and action"):
                 render_release._monthly_plan(home.replace('id="pro-status"', 'id="other"'))
+
+    def test_enrollment_needs_a_distinct_reviewed_family_zip(self):
+        for digest in (None, "", "a" * 63, "0" * 64, release.SIGNED_ZIP_SHA256,
+                       release.SIGNED_EXE_SHA256, *release.REFRESH_PINS.values(), release.LIFETIME_SHA256):
+            with self.subTest(digest=digest), patch.object(release, "PARENT_MONTHLY_SHA256", digest):
+                with self.assertRaisesRegex(ValueError, "checksum"):
+                    release.check_monthly_pin(True)
+        with patch.object(release, "PARENT_MONTHLY_SHA256", release.REFRESH_PINS["monthly"]):
+            release.check_monthly_pin(False)
 
 
 if __name__ == "__main__":

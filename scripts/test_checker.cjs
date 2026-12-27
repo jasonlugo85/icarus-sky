@@ -62,6 +62,24 @@ test('when Sky is paused only existing Pro packages can reach setup', async () =
   }
 });
 
+test('the paused checker rejects a superseded monthly ZIP even with the expected name', async () => {
+  const ui = boot({proOnly: true, refresh: true});
+  const name = 'Icarus-Pro-Preview-12-Trial-Signed.zip';
+  await ui.choose(new File(['old monthly'], name));
+  ui.result('stop');
+  assert.match(ui.status.textContent, /Start here/);
+  await ui.choose(new File(['monthly'], name));
+  ui.result('match', '#pro-monthly-setup');
+  assert.match(ui.status.textContent, /Extract All.*signature/);
+  await ui.choose(new File(['pro'], name));
+  ui.result('match', '#pro-setup');
+  for (const monthly of ['a', fingerprint('pro')]) {
+    const bad = boot({proOnly: true, refresh: true, monthly});
+    assert.equal(bad.panel.hidden, true);
+    assert.equal(bad.fallback.hidden, false);
+  }
+});
+
 test('a match links to the steps for the actual edition and file type', async () => {
   const ui = boot();
   assert.equal(ui.panel.hidden, false);
