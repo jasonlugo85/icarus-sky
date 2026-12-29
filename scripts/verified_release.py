@@ -36,7 +36,7 @@ REFRESH_PINS = {
     "monthly": "e220138b00a7739e862e8131361f88db4e00c1d53e65a162a44d0d315e26ef67",
 }
 # Signed Family home member ZIP. Preserve the historical pins above.
-PARENT_MONTHLY_SHA256 = "6a52b80c84ff8a506a76a5f8a68517ce72044b57fa72e5b07d843339476dccb6"
+PARENT_MONTHLY_SHA256 = "53c59a27d0f0ba6a976dde4b7380b7d9e8470cb32a60baa5b1283f3a4e2ad147"
 LIFETIME_SHA256 = "56b79fa4967a1dcc5468e34ce55e7ce49772924efac3c45698e08452d050ede1"
 NUMBER = r"(0|[1-9][0-9]*)"
 TAG = re.compile(rf"v{NUMBER}\.{NUMBER}\.{NUMBER}(?:-preview\.{NUMBER})?")

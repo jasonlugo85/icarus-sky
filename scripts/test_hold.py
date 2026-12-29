@@ -140,6 +140,8 @@ class Hold(unittest.TestCase):
             self.assertNotIn("demo", monthly.lower())
             for route, invalid in (
                     ("", home.replace("requires payment details", "is free forever")),
+                    ("", home.replace("renews your access automatically", "requires a replacement code")),
+                    ("guides/windows/", guide.replace("latest backup code", "monthly code")),
                     ("", home.replace("$4.99 USD/month", "$19.99 USD/month")),
                     ("", home.replace("Settings → Subscriptions", "account", 1)),
                     ("", home.replace("email address used for a previous trial", "email")),

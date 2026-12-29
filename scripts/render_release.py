@@ -73,7 +73,7 @@ def check_membership(page, text):
                 "90 days free", "$4.99 USD/month", "requires payment details",
                 "renews automatically", "$4.99 USD per month until canceled",
                 "Cancel anytime", "Settings → Subscriptions", "before the trial ends",
-                "after each successful monthly payment", 'id="pro-eligibility"'))):
+                "renews your access automatically after each successful monthly payment", 'id="pro-eligibility"'))):
             raise ValueError("Missing or inconsistent terms before Pro checkout")
         if (text.count('id="pro-action"') != 1 or text.count('id="pro-status"') != 1
                 or not 0 < text.find('id="pro-cancel"') < text.find('id="pro-action"')):
@@ -93,6 +93,7 @@ def check_membership(page, text):
                     or f'id="{kind}-sha256">{digest}</code>' not in text):
                 raise ValueError(f"{page}: missing or stale {kind} checksum")
         required.extend(['id="pro-setup"', 'id="pro-monthly-setup"', "Paste key → Activate",
+                         "How does automatic renewal work?", "latest backup code",
                          'href="https://payhip.com/C4Industries/users/login"',
                          "Icarus-Pro-Preview-12-Trial-Signed.zip", "Icarus-Pro-Preview-12-Signed.zip"])
         confirmation = text.partition('<li id="pro-access">')[2].partition("</li>")[0]
