@@ -134,6 +134,11 @@ class Hold(unittest.TestCase):
             for step in ('Extract All', 'Open Icarus Pro when I finish', 'Paste key → Activate',
                          'Set home Wi-Fi', 'Review devices', 'Edit device label', 'Save home Wi-Fi',
                          'Record recheck', 'Start follow-up', 'Replace license', 'Help report',
+                         '2026.12.29.1', 'Help me choose', 'Family home → Home routine',
+                         'only in this Windows profile', 'each calendar month',
+                         'Install signed Pro updates when I close the app',
+                         'Automatic updates are on by default', 'T2</strong> or <strong>M2',
+                         'Close Pro normally', 'More tools +', 'Fewer tools −',
                          'Trial active', 'Activated</strong> with an end date',
                          'A failed activation doesn’t cancel Payhip billing'):
                 self.assertIn(step, monthly)
@@ -142,6 +147,11 @@ class Hold(unittest.TestCase):
                     ("", home.replace("requires payment details", "is free forever")),
                     ("", home.replace("renews your access automatically", "requires a replacement code")),
                     ("guides/windows/", guide.replace("latest backup code", "monthly code")),
+                    ("guides/windows/", guide.replace("Install signed Pro updates when I close the app", "")),
+                    ("guides/windows/", guide.replace("C4’s signature", "the filename")),
+                    ("", home.replace("Home routine", "old checklist")),
+                    ("about/", pages["about/index.html"].replace('id="update-privacy"', 'id="other"')),
+                    ("families/", pages["families/index.html"].replace("Help me choose", "Help")),
                     ("", home.replace("$4.99 USD/month", "$19.99 USD/month")),
                     ("", home.replace("Settings → Subscriptions", "account", 1)),
                     ("", home.replace("email address used for a previous trial", "email")),

@@ -64,6 +64,7 @@ def check_membership(page, text):
         label = "Enrollment is open." if active else "New enrollments aren’t open yet."
         required.extend([f'<strong id="pro-status">{label}</strong>',
                          f'id="pro-action" href="{target}"', "90 days free",
+                         "Help me choose", "Home routine", 'href="guides/windows/#pro-updates"',
                          "Icarus-Pro-Preview-12-Signed.zip"])
         if active:
             required.append('aria-describedby="pro-eligibility pro-cancel"')
@@ -85,6 +86,11 @@ def check_membership(page, text):
         link = 'href="../../#pro"' if page == WINDOWS else 'href="../#pro"'
         if not 0 < text.find('id="pro-eligibility"') < text.find(link):
             raise ValueError(f"{page}: show eligibility before the plan link")
+    if page == "about/index.html":
+        required.extend(['id="update-privacy"', "separate ID derived from your activation code",
+                         "Cloudflare sees your IP address", 'href="../guides/windows/#pro-updates"'])
+    if page == "families/index.html":
+        required.extend(["Help me choose", "Home routine", 'href="../guides/windows/#pro-updates"'])
     if page == WINDOWS:
         release_checks.check_monthly_pin(active)
         for kind, digest in (("monthly", release_checks.PARENT_MONTHLY_SHA256),
@@ -94,6 +100,9 @@ def check_membership(page, text):
                 raise ValueError(f"{page}: missing or stale {kind} checksum")
         required.extend(['id="pro-setup"', 'id="pro-monthly-setup"', "Paste key → Activate",
                          "How does automatic renewal work?", "latest backup code",
+                         'id="pro-updates"', "Install signed Pro updates when I close the app",
+                         "once a day", "C4’s signature", 'href="../../about/#update-privacy"',
+                         "Family home → Home routine", "Help me choose", "More tools +",
                          'href="https://payhip.com/C4Industries/users/login"',
                          "Icarus-Pro-Preview-12-Trial-Signed.zip", "Icarus-Pro-Preview-12-Signed.zip"])
         confirmation = text.partition('<li id="pro-access">')[2].partition("</li>")[0]
