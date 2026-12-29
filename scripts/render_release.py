@@ -50,6 +50,12 @@ def check_membership(page, text):
         return
     required = ["Settings → Subscriptions", "$4.99 USD per month", "renews automatically",
                 "requires payment details", "before the trial ends"]
+    # All four plan pages must describe the same benefits, even when Sky is paused.
+    required.extend(["Family extras", "Checkup history", "Prepare a call",
+                     "Family agreement", "Device reminders"])
+    if page in (HOME, WINDOWS):
+        required.extend(["Only versions older than 2026.12.29.1 need a one-time upgrade from Payhip.",
+                         "<strong>2026.12.29.2</strong>"])
     warning = text.partition('<p id="pro-eligibility">')[2].partition("</p>")[0]
     if (text.count('id="pro-eligibility"') != 1 or any(item not in warning for item in (
             "lifetime license", "Pro code saved on this Windows account",
@@ -65,6 +71,7 @@ def check_membership(page, text):
         required.extend([f'<strong id="pro-status">{label}</strong>',
                          f'id="pro-action" href="{target}"', "90 days free",
                          "Help me choose", "Home routine", 'href="guides/windows/#pro-updates"',
+                         'href="guides/windows/#family-extras"',
                          "Icarus-Pro-Preview-12-Signed.zip"])
         if active:
             required.append('aria-describedby="pro-eligibility pro-cancel"')
@@ -88,9 +95,11 @@ def check_membership(page, text):
             raise ValueError(f"{page}: show eligibility before the plan link")
     if page == "about/index.html":
         required.extend(['id="update-privacy"', "separate ID derived from your activation code",
-                         "Cloudflare sees your IP address", 'href="../guides/windows/#pro-updates"'])
+                         "Cloudflare sees your IP address", 'href="../guides/windows/#pro-updates"',
+                         'id="family-privacy"', "Windows may save or sync your clipboard"])
     if page == "families/index.html":
-        required.extend(["Help me choose", "Home routine", 'href="../guides/windows/#pro-updates"'])
+        required.extend(["Help me choose", "Home routine", 'href="../guides/windows/#pro-updates"',
+                         'href="../guides/windows/#family-extras"'])
     if page == WINDOWS:
         release_checks.check_monthly_pin(active)
         for kind, digest in (("monthly", release_checks.PARENT_MONTHLY_SHA256),
@@ -103,6 +112,10 @@ def check_membership(page, text):
                          'id="pro-updates"', "Install signed Pro updates when I close the app",
                          "once a day", "C4’s signature", 'href="../../about/#update-privacy"',
                          "Family home → Home routine", "Help me choose", "More tools +",
+                         'id="family-extras"', 'href="../../about/#family-privacy"',
+                         "Repeat this task", "Copy preview", "Save printable card", "Remove reminder",
+                         "guidance more than 30 days old", "Updates may continue after the listed date",
+                         "You don’t need to reinstall. That version introduced automatic updates.",
                          'href="https://payhip.com/C4Industries/users/login"',
                          "Icarus-Pro-Preview-12-Trial-Signed.zip", "Icarus-Pro-Preview-12-Signed.zip"])
         confirmation = text.partition('<li id="pro-access">')[2].partition("</li>")[0]
